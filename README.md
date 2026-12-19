@@ -1,20 +1,27 @@
-# Microprocessors Assignment — 8051 Calculator
+# 8051 Calculator — two AT89S52 linked by UART
 
 UGEA2633 Microprocessor & Microcontroller System, June 2026 session (UTAR), Group 19.
 
-A keypad-and-LCD calculator for the **AT89S52** (8051 family) at **11.0592 MHz**,
-written in 8051 assembly (about 8,000 lines across three programs) and built on
-breadboards. The assembly code was written with AI coding tools; see *My role*.
+A keypad-and-LCD calculator built from **two AT89S52 microcontrollers** (8051 family),
+as the assignment required. The two chips talk over a **UART** link: Board A reads the
+keypad and does all the maths, and Board B drives the LCD, menus and LEDs. Both run at
+**11.0592 MHz**. Everything is written in 8051 assembly (about 8,000 lines across three
+programs) and built on breadboards. The assembly code was written with AI coding tools;
+see *My role*.
+
+As an extra, I also made a **single-board version** that runs everything on one AT89S52.
+It is not the main design.
 
 <p>
   <img src="photos/two-board-35x5.jpg" width="49%" alt="Two-board calculator showing 35x5=175 on the LCD">
   <img src="photos/single-board-welcome.jpg" width="49%" alt="Single-board calculator showing ACCESS GRANTED / WELCOME BACK">
 </p>
+<p><em>Left: the two-board (two-8051) calculator, the main design. Right: the extra single-board version.</em></p>
 
 ## Features
 
-- **Two-board design**: a keypad/compute board and a display board, linked over a
-  two-wire **UART** (one wire each way)
+- **Two 8051 chips, as the brief requires**: a keypad/compute board and a display
+  board, each with its own AT89S52, linked over a two-wire **UART** (one wire each way)
 - **16-bit arithmetic**: + − × ÷, modulus, x<sup>y</sup>, square, square root, 10<sup>x</sup>,
   with overflow and divide-by-zero checks
 - **Bitwise logic**: AND, OR, XOR, NAND, NOR, XNOR, NOT
@@ -22,7 +29,7 @@ breadboards. The assembly code was written with AI coding tools; see *My role*.
 - **Scrolling menus** on a 16×2 LCD, with custom CGRAM characters
 - **Password lock**, a lockout after three wrong tries, and a power-save sleep
 - **Status LEDs** and eight specific error messages
-- A **single-board version** that runs everything on one AT89S52
+- Extra: a **single-board version** that runs everything on one AT89S52
 
 ## My role
 
@@ -40,10 +47,17 @@ submitted slides.
 
 ## The code
 
+**Main design: two boards, two AT89S52**
+
 | File | What it is | Slides (Appendix iii) |
 |---|---|---|
 | [`two-board/input_latest.asm`](two-board/input_latest.asm) | Board A: keypad + all the maths. No LCD; sends everything over UART | pp. 155–264 |
 | [`two-board/output_latest.asm`](two-board/output_latest.asm) | Board B: LCD display, menus, password, power save, LEDs | pp. 265–348 |
+
+**Extra: single board, one AT89S52**
+
+| File | What it is | Slides (Appendix iii) |
+|---|---|---|
 | [`single-board/combined_calculator.asm`](single-board/combined_calculator.asm) | Everything on one AT89S52 (keypad + LCD) | pp. 349–454 |
 
 Each `.asm` has its assembled `.hex` next to it — that is the file to burn.
@@ -60,7 +74,7 @@ The forward wire carries the equation and the answer; the back wire tells the
 keypad board when the display is locked or asleep. Both boards must use the same
 11.0592 MHz crystal.
 
-### Single-board wiring
+### Single-board wiring (extra version)
 
 ```
 LCD D0..D7    P1.0..P1.7      LCD RS/RW/E   P3.5 / P3.6 / P3.7
