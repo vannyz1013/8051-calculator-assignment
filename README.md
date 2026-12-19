@@ -3,8 +3,8 @@
 UGEA2633 Microprocessor & Microcontroller System, June 2026 session (UTAR), Group 19.
 
 A keypad-and-LCD calculator for the **AT89S52** (8051 family) at **11.0592 MHz**,
-written from scratch in 8051 assembly (about 8,000 lines across three programs)
-and built on breadboards.
+written in 8051 assembly (about 8,000 lines across three programs) and built on
+breadboards. The assembly code was written with AI coding tools; see *My role*.
 
 <p>
   <img src="photos/two-board-35x5.jpg" width="49%" alt="Two-board calculator showing 35x5=175 on the LCD">
@@ -28,12 +28,12 @@ and built on breadboards.
 
 Group project with one teammate. My part:
 
-- Assembly code development, and integrating the input and
-  output programs into the two-board system
-- Debugging and bug fixing across both boards
-- Output circuit design and construction; combined circuit construction
-- Simulation in MCU 8051 IDE, screenshots and demo video
-- Slide deck design, documentation and appendices
+- Came up with the calculator's features and how they work
+- Designed and built the output (display) circuit, and built the combined two-board circuit
+- Tested both boards on real hardware and in MCU 8051 IDE, and reported the bugs I found
+
+The assembly code and the HTML docs were produced with AI coding tools (Claude Code)
+under my direction.
 
 These are the final versions of the programs printed in **Appendix (iii)** of the
 submitted slides.
