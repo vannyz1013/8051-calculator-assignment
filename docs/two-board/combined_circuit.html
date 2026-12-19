@@ -1,0 +1,1146 @@
+<title>Two-Board Calculator Combined Circuit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+
+<style>
+:root{
+  --bg:#EDEFEA; --surface:#F8F9F5; --surface-2:#E1E6DF; --sunk:#E7EAE3;
+  --ink:#16211B; --ink-2:#495650; --ink-3:#77857B;
+  --rule:#C9D1C8; --rule-2:#B3BEB2;
+  --copper:#A2551F; --copper-soft:#F1E2D4;
+  --teal:#15645A; --teal-soft:#D8E7E2;
+  --red:#B93526; --orange:#B87415; --green:#2C7F41; --blue:#2A64A8;
+  --shadow:0 1px 0 rgba(22,33,27,.05), 0 8px 24px -18px rgba(22,33,27,.45);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1310; --surface:#141C17; --surface-2:#1C2621; --sunk:#101815;
+    --ink:#E1E8E1; --ink-2:#A2B0A6; --ink-3:#7A8A80;
+    --rule:#28342E; --rule-2:#374540;
+    --copper:#DA8B4C; --copper-soft:#2C1F17;
+    --teal:#5FC4AF; --teal-soft:#132A25;
+    --red:#E4614F; --orange:#E0A03E; --green:#57BC6E; --blue:#5D9BE0;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 30px -20px #000;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1310; --surface:#141C17; --surface-2:#1C2621; --sunk:#101815;
+  --ink:#E1E8E1; --ink-2:#A2B0A6; --ink-3:#7A8A80;
+  --rule:#28342E; --rule-2:#374540;
+  --copper:#DA8B4C; --copper-soft:#2C1F17;
+  --teal:#5FC4AF; --teal-soft:#132A25;
+  --red:#E4614F; --orange:#E0A03E; --green:#57BC6E; --blue:#5D9BE0;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 30px -20px #000;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Newsreader",Georgia,"Times New Roman",serif;
+  font-size:17.5px; line-height:1.62;
+  margin:0; padding:0 20px 90px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto}
+
+header.mast{border-bottom:2px solid var(--ink); padding:44px 0 18px}
+.eyebrow{
+  font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11.5px;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); margin:0 0 18px;
+}
+h1{
+  font-family:"Chakra Petch",system-ui,sans-serif; font-weight:700;
+  font-size:clamp(34px,6.2vw,58px); line-height:1.03; letter-spacing:-.015em;
+  margin:0 0 16px; text-wrap:balance;
+}
+h1 .thin{color:var(--copper)}
+.standfirst{font-size:20px;color:var(--ink-2);max-width:63ch;margin:0 0 24px}
+.metastrip{
+  display:flex; flex-wrap:wrap; gap:0 28px; row-gap:6px;
+  font-family:"JetBrains Mono",ui-monospace,monospace; font-size:11.5px;
+  letter-spacing:.05em; color:var(--ink-3); padding-bottom:6px;
+}
+.metastrip b{color:var(--ink-2);font-weight:600}
+
+section{padding-top:62px}
+.shead{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--rule);padding-top:14px;margin-bottom:24px}
+.snum{
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;font-size:13px;
+  color:var(--copper);letter-spacing:.08em;padding-top:6px;flex:none;
+}
+h2{
+  font-family:"Chakra Petch",system-ui,sans-serif;font-weight:600;
+  font-size:clamp(25px,3.6vw,33px);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance;
+}
+h3{
+  font-family:"Chakra Petch",system-ui,sans-serif;font-weight:600;
+  font-size:19px;margin:36px 0 10px;color:var(--ink);
+}
+h4{
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;font-size:11.5px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin:30px 0 10px;
+}
+p{margin:0 0 15px;max-width:70ch}
+ul,ol{max-width:70ch;padding-left:20px;margin:0 0 15px}
+li{margin-bottom:7px}
+strong{font-weight:600}
+em{font-style:italic;color:var(--ink-2)}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.83em;background:var(--surface-2);padding:.12em .38em;border-radius:3px;color:var(--ink)}
+a{color:var(--copper)}
+
+.figwide{width:min(95vw,1400px);margin-left:50%;transform:translateX(-50%)}
+@media (max-width:1120px){.figwide{width:auto;margin-left:0;transform:none}}
+figure{margin:32px 0;background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:22px 22px 0;box-shadow:var(--shadow)}
+figure .svgbox{overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto;min-width:560px;color:var(--ink)}
+figcaption{
+  border-top:1px solid var(--rule);margin-top:16px;padding:12px 0 16px;
+  font-size:14.5px;color:var(--ink-2);max-width:80ch;
+}
+figcaption b{font-family:"Chakra Petch",sans-serif;font-weight:600;color:var(--ink)}
+
+.tablebox{overflow-x:auto;margin:24px 0;border:1px solid var(--rule);border-radius:2px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th{
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;text-align:left;color:var(--ink-3);font-weight:600;
+  padding:11px 14px;border-bottom:1px solid var(--rule-2);white-space:nowrap;
+}
+td{padding:9px 14px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:none}
+td:first-child{color:var(--ink)}
+td.m,th.m{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.note{border-left:3px solid var(--copper);background:var(--copper-soft);padding:15px 18px;margin:26px 0;border-radius:0 3px 3px 0;max-width:76ch}
+.note p:last-child{margin-bottom:0}
+.note .tag{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--copper);margin-bottom:6px;font-weight:600}
+.spec{border-left:3px solid var(--teal);background:var(--teal-soft);padding:15px 18px;margin:26px 0;border-radius:0 3px 3px 0;max-width:76ch}
+.spec p:last-child{margin-bottom:0}
+.spec .tag{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;font-weight:600}
+
+.demo{margin:4px 0 14px}
+.demo li{margin-bottom:9px;color:var(--ink-2)}
+.demo li::marker{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--teal)}
+.fine{font-size:13.5px;color:var(--ink-3);max-width:70ch}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:14px;margin:26px 0}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:16px 17px}
+.card h5{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:15.5px;margin:0 0 7px;color:var(--ink)}
+.card p{font-size:14.5px;color:var(--ink-2);margin:0;max-width:none;line-height:1.5}
+.leddot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.pre{
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.68;
+  background:var(--sunk);border:1px solid var(--rule);border-radius:2px;
+  padding:14px 16px;overflow-x:auto;margin:22px 0;color:var(--ink-2);white-space:pre;
+}
+hr.end{border:none;border-top:2px solid var(--ink);margin:70px 0 0}
+.foot{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);padding-top:14px}
+
+/* ---- print / PDF: keep figures, tables and cards off page seams ---- */
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff;color:#000}
+  figure,table,.tablebox,.card,.callout,pre{break-inside:avoid;page-break-inside:avoid}
+  figcaption{break-before:avoid;page-break-before:avoid}
+  h1,h2,h3{break-after:avoid;page-break-after:avoid}
+  section{break-before:page;page-break-before:always}
+  section:first-of-type{break-before:auto;page-break-before:auto}
+  svg{max-width:100%;height:auto}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em}
+}
+</style>
+
+<div class="wrap">
+<header class="mast">
+  <p class="eyebrow">UGEA2633 &middot; Microprocessor &amp; Microcontroller System &middot; Part 2</p>
+  <h1>The Combined Circuit<br><span class="thin">Two AT89S52 boards, three wires.</span></h1>
+  <p class="standfirst">Topic 1 owns the keypad, and with it every calculation, the password and the power-save clock. Topic 2 owns the LCD and the four indicator LEDs, and lights them when Topic 1 asks. Neither board can finish a sum alone &mdash; this is the design document for the pair, from the wiring up to the flowcharts.</p>
+  <div class="metastrip">
+    <span><b>MCU</b> AT89S52 &times;2</span>
+    <span><b>Clock</b> 11.0592 MHz</span>
+    <span><b>Link</b> UART 9600 8N1</span>
+    <span><b>Source</b> input_latest.asm / output_latest.asm</span>
+    <span><b>Revised</b> 28 Aug 2026</span>
+  </div>
+</header>
+
+<!-- ============================= 01 ============================= -->
+<section id="considerations">
+  <div class="shead"><span class="snum">01</span><h2>Circuit considerations</h2></div>
+
+  <p>The two halves of the assignment were built as two independent boards rather than one, and almost every decision below follows from that one choice. The rule that governs the pair is simple: <strong>each board owns a whole port</strong>, and the only thing they share is a serial link and a ground.</p>
+
+  <h3>Why the work splits across two chips at all</h3>
+  <p>The AT89S52 has four 8-bit ports, but two of them are effectively spoken for on any real board. A 16&times;2 character LCD driven in 8-bit mode needs a full byte-wide data bus plus three control lines; a 4&times;4 matrix keypad needs four drive lines and four sense lines, which is another full port. Putting both on one chip leaves P0 &mdash; the only remaining full port &mdash; carrying a bus that is open-drain and needs eight pull-ups. Splitting the design gives each function a clean, dedicated port:</p>
+
+  <div class="cards">
+    <div class="card"><h5>Board A &mdash; Input &amp; Computing</h5><p>P1 is the keypad matrix, whole and undivided. P3.0/P3.1 are the link. P0 and P2 are not wired to anything.</p></div>
+    <div class="card"><h5>Board B &mdash; Display</h5><p>P1 is the LCD data bus. P3.5&ndash;P3.7 are RS / RW / E. P2.0&ndash;P2.3 drive the four indicator LEDs. P3.0/P3.1 are the link.</p></div>
+  </div>
+
+  <h3>Every indicator is on one board, and the other board still needs them</h3>
+  <p>The four LEDs are wired to Board B because that is where the user is looking. But three of the four now report on events that happen on <em>Board A</em> &mdash; a password refused, a lockout counting down, a password accepted &mdash; because the lock moved to the board that holds the keys. Board A has no LED of its own to use: <code>P0</code> and <code>P2</code> are both left unwired.</p>
+  <p>Rather than add a fifth wire or a second set of LEDs, Board A <strong>asks</strong>. Four protocol bytes exist for nothing else: <code>01DH</code> / <code>01EH</code> turn orange on and off through the lockout countdown, <code>016H</code> buys one red blink for a refused password, and <code>01FH</code> one green flash for an accepted one. The wiring stays as it is, and the LEDs still mean exactly what the user manual says they mean.</p>
+  <div class="cards">
+    <div class="card"><h5><span class="leddot" style="background:var(--red)"></span>P2.0 &mdash; Red</h5><p>Any error, held about 2&nbsp;s. Lit by Board B itself for a result beginning <code>ERR</code>, and on request for a refused password.</p></div>
+    <div class="card"><h5><span class="leddot" style="background:var(--orange)"></span>P2.1 &mdash; Orange</h5><p>Waiting for an answer after <code>=</code>. Also blinks once per second of the cooling-off period, on request from Board A.</p></div>
+    <div class="card"><h5><span class="leddot" style="background:var(--green)"></span>P2.2 &mdash; Green</h5><p>Success, about 1&nbsp;s. A finished calculation, or an accepted password on request from Board A.</p></div>
+    <div class="card"><h5><span class="leddot" style="background:var(--blue)"></span>P2.3 &mdash; Blue</h5><p>Powered and listening. Set once at <code>MAIN</code> and never cleared, so it is the first thing to check on the bench.</p></div>
+  </div>
+
+  <h3>The crystal is a link specification, not a board specification</h3>
+  <p>Both boards must run <strong>11.0592&nbsp;MHz</strong>. This is not a preference. Timer 1 in mode 2 with a reload of <code>0FDH</code> divides 11.0592&nbsp;MHz into exactly 9600&nbsp;baud with SMOD&nbsp;=&nbsp;0. The same reload on a 12&nbsp;MHz crystal produces roughly 8929&nbsp;baud &mdash; about 7&nbsp;% error, which is far outside the ~2&nbsp;% a UART can tolerate, and every character arrives corrupted. If one board is built with a 12&nbsp;MHz crystal and the other with 11.0592&nbsp;MHz, the display shows garbage and the fault looks like a software bug.</p>
+
+  <div class="note">
+    <span class="tag">Build check</span>
+    <p>Read the number printed on the crystal can of <em>both</em> boards before powering up. This is the single most common cause of a two-board serial project that will not talk.</p>
+  </div>
+
+  <h3>Three wires, not two</h3>
+  <p>The link is a direct TTL connection with the data lines crossed over &mdash; each board's TxD goes to the other board's RxD &mdash; plus a shared ground:</p>
+  <div class="pre">Board A pin 11 (TxD, P3.1)  ---->  Board B pin 10 (RxD, P3.0)   equation + result
+Board A pin 10 (RxD, P3.0)  &lt;----  Board B pin 11 (TxD, P3.1)   status back-channel
+Board A pin 20 (GND)        -----  Board B pin 20 (GND)          MANDATORY</div>
+  <p><strong>The ground wire is not optional.</strong> Two boards on separate power supplies with no common ground have no shared reference for what a logic 1 is; the receiver sees noise. If both boards are fed from the same 5&nbsp;V supply the grounds are already common, but the link cable should still carry its own ground conductor beside the two signal wires so the return current has a short path.</p>
+  <p>No MAX232 or level shifter appears anywhere in this circuit. Both ends are 5&nbsp;V TTL, so the pins connect directly. The cost of that simplicity is <strong>distance</strong>: unbuffered TTL over a long unshielded run picks up noise. Keep the link under about 30&nbsp;cm, which is the length of a bench demonstration anyway.</p>
+
+  <h3>The back-channel earns its wire</h3>
+  <p>The forward wire alone satisfies the assignment. The return wire exists because the two chips leave reset at the same instant, and without it they disagree about who owns the first few keys of the session. Three bytes travel back and nothing else:</p>
+  <div class="tablebox"><table>
+    <thead><tr><th class="m">Byte</th><th>Name</th><th>Meaning to Board A</th></tr></thead>
+    <tbody>
+      <tr><td class="m">001H</td><td>BK_HOLD</td><td>I am locked or asleep. Keep forwarding keys, but change nothing of your own.</td></tr>
+      <tr><td class="m">002H</td><td>BK_RUN</td><td>I am back. Resume exactly as you were; abandon any open menu.</td></tr>
+      <tr><td class="m">003H</td><td>BK_CLEAR</td><td>I have just come up. Throw your working line away and start the session again.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Only two of the three are sent in normal running, and both of them at power-up. Board B raises <code>BK_HOLD</code> in <code>MAIN</code>, before its own splash, so Board A is already holding rather than sending into a board still running <code>LCD_INIT</code>; it sends <code>BK_CLEAR</code> when it reaches <code>MAIN_OPEN</code> and the screen is genuinely ready.</p>
+  <p><code>BK_RUN</code> and the rest of the hold-and-resume path belong to <em>Board B&rsquo;s own</em> lock and power-save screens, and those are deliberately dormant in this build: <code>PW_DEFAULT</code> is <code>000H</code> and <code>TICK_IDLE</code> is a bare <code>RET</code>. Both features moved to the board that holds the keys. The code is left in place and still works &mdash; deleting that one <code>RET</code> hands the idle timing back &mdash; but <strong>only one board may own a timeout</strong>, and it has to be the one that can also swallow the waking key and ask for a password. With both timers running, whichever expired first won the race, and pressing <code>1</code> on the home screen printed a <code>1</code> instead of asking for the password.</p>
+
+  <h3>Power-up race</h3>
+  <p>Both chips leave reset at the same instant. A byte sent by one before the other has finished <code>SER_INIT</code> lands on a receiver that is not yet listening, and is lost silently. The circuit cannot prevent this; the firmware absorbs it. Board A waits roughly 500&nbsp;ms (two 250&nbsp;ms delays) before sending its first byte. Board B goes the other way and speaks <em>first</em>: <code>LINK_HOLD</code> runs near the top of <code>MAIN</code> &mdash; after <code>PORT_INIT</code> and <code>SER_INIT</code>, but ahead of <code>LCD_INIT</code>, the CGRAM load and the four-second splash &mdash; so the hold is already standing by the time Board A stops waiting. <code>BK_CLEAR</code> then follows several seconds later at <code>MAIN_OPEN</code>, by which point both receivers are certainly listening &mdash; which is what makes the sequence safe without a handshake.</p>
+  <p>This is the fault that made the session&rsquo;s first sum come out as <code>12341+1= 12342</code>: the four password digits were counted on Board A as an operand, because it was never told the screen had stopped being its own.</p>
+
+  <h3>Component notes</h3>
+  <div class="tablebox"><table>
+    <thead><tr><th>Item</th><th class="m">Value</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Crystal (both boards)</td><td class="m">11.0592 MHz</td><td>Exact 9600 baud from the timer 1 reload 0FDH.</td></tr>
+      <tr><td>Crystal load caps</td><td class="m">2 &times; 33 pF</td><td>XTAL1 (19) and XTAL2 (18) to ground. 22&ndash;33 pF is the usual range.</td></tr>
+      <tr><td>Reset capacitor</td><td class="m">10 &micro;F</td><td>VCC to RST (pin 9). Holds RST high past the oscillator start-up.</td></tr>
+      <tr><td>Reset pull-down</td><td class="m">10 k&Omega;</td><td>RST to ground; a push button across the capacitor gives a manual reset.</td></tr>
+      <tr><td>EA (pin 31)</td><td class="m">tie to VCC</td><td>Run from internal 8&nbsp;KB flash. Left floating, the chip tries to fetch from a non-existent external ROM and appears dead.</td></tr>
+      <tr><td>LED series resistors</td><td class="m">4 &times; 330 &Omega;</td><td>Board B, P2.0&ndash;P2.3. Active high: pin &rarr; resistor &rarr; LED anode, cathode to ground.</td></tr>
+      <tr><td>LCD contrast</td><td class="m">10 k&Omega; pot</td><td>Wiper to LCD pin 3 (V0). With no pot the screen is either blank or a row of solid blocks.</td></tr>
+      <tr><td>LCD backlight</td><td class="m">direct</td><td>LCD pin 15 (A) to +5&nbsp;V and pin 16 (K) to ground, as the wiring record shows. No series resistor is fitted on this board.</td></tr>
+      <tr><td>Keypad pull-ups</td><td class="m">none needed</td><td>P1.4&ndash;P1.7 have internal pull-ups, so the sense lines idle high on their own. <code>SCAN_ONCE</code> ORs <code>0F0H</code> into every drive pattern, so a 1 reaches the sense nibble before every read &mdash; a pin only reads back once a 1 has been written to it.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Keypad orientation &mdash; settled, and how it was settled</h3>
+  <p><code>SCAN_ONCE</code> drives the <em>low</em> nibble of P1 and senses the <em>high</em> nibble, forming <code>index = driven &times; 4 + sensed</code>. Which physical direction of the keypad sits on the low nibble therefore decides the lookup table. On this board it is the <strong>columns</strong>:</p>
+  <div class="pre">P1.0 &ndash; P1.3   pins 1&ndash;4   C1 C2 C3 C4   driven low, one at a time
+P1.4 &ndash; P1.7   pins 5&ndash;8   R1 R2 R3 R4   sensed, internal pull-ups
+
+index = column &times; 4 + row      &rarr;  KEYMAP is read DOWN the columns:
+  0..3   1 4 7 *        4..7   2 5 8 0        8..11  3 6 9 #        12..15  A B C D</div>
+  <p>That is not a guess. A transposed map is deceptive &mdash; index 0 and index 15 land on the same key either way, so <code>1</code> and <code>D</code> appear to work under both &mdash; but the fault that was actually observed decides it. A first sum of <code>1 + 1</code> once returned <strong>12342</strong>, meaning the four password digits <code>1 2 3 4</code> had gone into the operand as the characters <code>'1' '2' '3' '4'</code>. Under the other orientation the same four presses would have produced <code>1 4 7 2</code>, and <code>A</code> would have come out as <code>*</code> and cleared the line. 12342 could not have appeared.</p>
+  <p>So this board's columns are on the low nibble, the schematic on this page is right, and <code>KEYMAP EQU KEYMAP_COL</code> is the correct selection. The row-major table is kept beside it because one line is cheaper than an argument &mdash; the one-board version of this program drives its keypad from P2 with the rows on the low nibble and uses the other table, and both are self-consistent.</p>
+  <div class="note">
+    <span class="tag">Diagnosing a dead key</span>
+    <p>Because the orientation is settled, four dead keys that form a straight line are a <em>wiring</em> fault, not a map fault. The bottom row <code>* 0 # D</code> going dead together means the R4 sense line on P1.7 is open. Hold any key while pressing RESET to enter <code>KEY_TEST</code>, which prints the map on line 1 and marks the key actually detected on line 2 &mdash; if the mark lands under the wrong key, the map is wrong; if a whole row or column never marks at all, the wire is.</p>
+  </div>
+  <p>One further hardware trap: P1.5, P1.6 and P1.7 double as MOSI, MISO and SCK. <strong>An ISP programmer left plugged in holds SCK and kills one entire line of the matrix.</strong> Unplug the programmer before testing the keypad.</p>
+</section>
+
+<!-- ============================= 02 ============================= -->
+<section id="block">
+  <div class="shead"><span class="snum">02</span><h2>Block diagram</h2></div>
+  <p>The functional split, and the direction every signal travels. Note that arithmetic appears on one side of the link only, and pixels on the other &mdash; there is no duplicated capability anywhere in the pair.</p>
+
+  <figure>
+    <div class="svgbox">
+    <svg viewBox="0 0 940 470" role="img" aria-label="Block diagram: Board A takes a 4 by 4 keypad on port 1, performs expression building and 16-bit arithmetic, and sends equation and result bytes over a serial link to Board B, which drives a 16 by 2 LCD on port 1 and four indicator LEDs on port 2. A return wire carries hold, run and clear status back to Board A. Both boards share a common ground.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="currentColor"/>
+        </marker>
+        <marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="var(--copper)"/>
+        </marker>
+      </defs>
+      <g font-family="'JetBrains Mono',monospace" font-size="11" fill="currentColor">
+
+      <!-- Board A outline -->
+      <rect x="16" y="46" width="394" height="330" rx="4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4" opacity=".55"/>
+      <text x="28" y="38" font-size="12" font-weight="600" letter-spacing="1.4">BOARD A &mdash; TOPIC 1 &middot; INPUT &amp; COMPUTING</text>
+
+      <!-- keypad -->
+      <rect x="36" y="112" width="98" height="98" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="85" y="146" text-anchor="middle" font-size="11.5">4 &times; 4</text>
+      <text x="85" y="163" text-anchor="middle" font-size="11.5">MATRIX</text>
+      <text x="85" y="180" text-anchor="middle" font-size="11.5">KEYPAD</text>
+
+      <!-- MCU A -->
+      <rect x="196" y="76" width="196" height="270" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="294" y="98" text-anchor="middle" font-size="12.5" font-weight="600">AT89S52</text>
+      <text x="294" y="113" text-anchor="middle" font-size="10" opacity=".7">11.0592 MHz</text>
+      <line x1="210" y1="124" x2="378" y2="124" stroke="currentColor" opacity=".35"/>
+      <text x="294" y="145" text-anchor="middle" font-size="11">Key scan &amp; debounce</text>
+      <text x="294" y="167" text-anchor="middle" font-size="11">Expression builder</text>
+      <text x="294" y="189" text-anchor="middle" font-size="11">16-bit ALU</text>
+      <text x="294" y="211" text-anchor="middle" font-size="11">8-bit logic unit</text>
+      <text x="294" y="233" text-anchor="middle" font-size="11">Menus A / B / C</text>
+      <text x="294" y="255" text-anchor="middle" font-size="11">Password lock</text>
+      <text x="294" y="277" text-anchor="middle" font-size="11">Idle timer (T0)</text>
+      <line x1="210" y1="292" x2="378" y2="292" stroke="currentColor" opacity=".35"/>
+      <text x="294" y="313" text-anchor="middle" font-size="11" font-weight="600">UART &mdash; polled</text>
+      <text x="294" y="331" text-anchor="middle" font-size="10" opacity=".7">no interrupts used</text>
+
+      <!-- keypad to MCU -->
+      <line x1="134" y1="145" x2="192" y2="145" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)"/>
+      <line x1="192" y1="178" x2="134" y2="178" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)"/>
+      <text x="163" y="137" text-anchor="middle" font-size="9.5" opacity=".8">drive</text>
+      <text x="163" y="196" text-anchor="middle" font-size="9.5" opacity=".8">sense</text>
+      <text x="163" y="215" text-anchor="middle" font-size="9.5" font-weight="600">P1</text>
+
+      <!-- Board B outline -->
+      <rect x="530" y="46" width="394" height="330" rx="4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4" opacity=".55"/>
+      <text x="532" y="38" font-size="12" font-weight="600" letter-spacing="1.4">BOARD B &mdash; TOPIC 2 &middot; DISPLAY</text>
+
+      <!-- MCU B -->
+      <rect x="548" y="76" width="196" height="270" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="646" y="98" text-anchor="middle" font-size="12.5" font-weight="600">AT89S52</text>
+      <text x="646" y="113" text-anchor="middle" font-size="10" opacity=".7">11.0592 MHz</text>
+      <line x1="562" y1="124" x2="730" y2="124" stroke="currentColor" opacity=".35"/>
+      <text x="646" y="145" text-anchor="middle" font-size="11" font-weight="600">UART ISR + ring</text>
+      <text x="646" y="161" text-anchor="middle" font-size="10" opacity=".7">32 bytes, 80H&ndash;9FH</text>
+      <line x1="562" y1="176" x2="730" y2="176" stroke="currentColor" opacity=".35"/>
+      <text x="646" y="197" text-anchor="middle" font-size="11">Protocol decoder</text>
+      <text x="646" y="219" text-anchor="middle" font-size="11">Equation buffer (20)</text>
+      <text x="646" y="241" text-anchor="middle" font-size="11">Result buffer (96)</text>
+      <text x="646" y="263" text-anchor="middle" font-size="11">Scroll window</text>
+      <text x="646" y="285" text-anchor="middle" font-size="11">CGRAM patterns</text>
+      <text x="646" y="307" text-anchor="middle" font-size="11">LED signalling</text>
+      <text x="646" y="329" text-anchor="middle" font-size="11">1-row / 2-row layout</text>
+
+      <!-- LCD -->
+      <rect x="792" y="104" width="112" height="80" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="848" y="134" text-anchor="middle" font-size="11.5">16 &times; 2 LCD</text>
+      <text x="848" y="152" text-anchor="middle" font-size="11.5">HD44780</text>
+      <text x="848" y="170" text-anchor="middle" font-size="10" opacity=".7">8-bit bus</text>
+      <line x1="748" y1="130" x2="788" y2="130" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)"/>
+      <text x="768" y="122" text-anchor="middle" font-size="9.5" font-weight="600">P1</text>
+      <line x1="748" y1="158" x2="788" y2="158" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)"/>
+      <text x="768" y="176" text-anchor="middle" font-size="9.5">RS RW E</text>
+
+      <!-- LEDs -->
+      <rect x="792" y="216" width="112" height="128" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="848" y="242" text-anchor="middle" font-size="10" opacity=".75">INDICATORS</text>
+      <circle cx="806" cy="262" r="5" fill="var(--red)"/><text x="818" y="266" font-size="10">RED &mdash; error</text>
+      <circle cx="806" cy="284" r="5" fill="var(--orange)"/><text x="818" y="288" font-size="10">ORG &mdash; waiting</text>
+      <circle cx="806" cy="306" r="5" fill="var(--green)"/><text x="818" y="310" font-size="10">GRN &mdash; success</text>
+      <circle cx="806" cy="328" r="5" fill="var(--blue)"/><text x="818" y="332" font-size="10">BLU &mdash; power</text>
+      <line x1="748" y1="278" x2="788" y2="278" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)"/>
+      <text x="768" y="270" text-anchor="middle" font-size="9.5" font-weight="600">P2</text>
+
+      <!-- link forward -->
+      <line x1="394" y1="180" x2="544" y2="180" stroke="var(--copper)" stroke-width="2.2" marker-end="url(#ahc)"/>
+      <text x="469" y="160" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--copper)">TxD &rarr; RxD</text>
+      <text x="469" y="173" text-anchor="middle" font-size="9.5" fill="var(--copper)">equation + result</text>
+
+      <!-- link back -->
+      <line x1="544" y1="240" x2="394" y2="240" stroke="var(--copper)" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#ahc)"/>
+      <text x="469" y="262" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--copper)">RxD &larr; TxD</text>
+      <text x="469" y="275" text-anchor="middle" font-size="9.5" fill="var(--copper)">hold / run / clear</text>
+      <text x="469" y="212" text-anchor="middle" font-size="9.5" opacity=".75">9600 8N1</text>
+
+      <!-- common ground -->
+      <line x1="120" y1="410" x2="820" y2="410" stroke="currentColor" stroke-width="1.6"/>
+      <line x1="294" y1="376" x2="294" y2="410" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="646" y1="376" x2="646" y2="410" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="458" y1="410" x2="458" y2="424" stroke="currentColor" stroke-width="1.6"/>
+      <line x1="442" y1="424" x2="474" y2="424" stroke="currentColor" stroke-width="2"/>
+      <line x1="447" y1="431" x2="469" y2="431" stroke="currentColor" stroke-width="2"/>
+      <line x1="453" y1="438" x2="463" y2="438" stroke="currentColor" stroke-width="2"/>
+      <text x="330" y="402" font-size="10" opacity=".8">COMMON GROUND &mdash; pin 20 to pin 20</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption><b>Figure 1.</b> Every number on the LCD was computed on the other chip. Unplug the solid copper arrow mid-demonstration and Board B keeps running, simply stops being told anything &mdash; which is the clearest way to show where the boundary between the two halves actually lies.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================= 03 ============================= -->
+<section id="schematic">
+  <div class="shead"><span class="snum">03</span><h2>Schematic diagram</h2></div>
+  <p>Drawn as two sheets, because a single sheet at this pin count is unreadable. The link and the shared ground appear on both, and the full pin assignment is tabulated after the drawings.</p>
+
+  <h3>Sheet 1 &mdash; Board A, Input &amp; Computing</h3>
+  <figure class="figwide">
+    <div class="svgbox">
+    <svg viewBox="0 0 1040 780" role="img" aria-label="Schematic of Board A: an AT89S52 with a 4 by 4 keypad matrix, the four columns driven from P1.0 to P1.3 and the four rows sensed on P1.4 to P1.7, an 11.0592 MHz crystal with two 33 picofarad capacitors on pins 18 and 19, a 10 microfarad and 10 kilohm reset network on pin 9, EA on pin 31 tied to 5 volts, and TxD and RxD on pins 11 and 10 going to a three-way link connector.">
+      <defs>
+        <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="var(--copper)"/>
+        </marker>
+      </defs>
+      <g font-family="'JetBrains Mono',monospace" font-size="10.5" fill="currentColor" stroke-linecap="square">
+
+      <!-- ============ KEYPAD ============ -->
+      <text x="44" y="58" font-size="11" font-weight="600" letter-spacing="1.2">4 &times; 4 MATRIX KEYPAD</text>
+
+      <g font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".85">
+        <text x="150" y="90">P1.0</text><text x="198" y="90">P1.1</text>
+        <text x="246" y="90">P1.2</text><text x="294" y="90">P1.3</text>
+      </g>
+
+      <g stroke="currentColor" stroke-width="1.3">
+        <line x1="150" y1="100" x2="150" y2="320"/>
+        <line x1="198" y1="100" x2="198" y2="320"/>
+        <line x1="246" y1="100" x2="246" y2="320"/>
+        <line x1="294" y1="100" x2="294" y2="320"/>
+        <line x1="128" y1="120" x2="360" y2="120"/>
+        <line x1="128" y1="165" x2="360" y2="165"/>
+        <line x1="128" y1="210" x2="360" y2="210"/>
+        <line x1="128" y1="255" x2="360" y2="255"/>
+      </g>
+
+      <g fill="currentColor">
+        <circle cx="150" cy="120" r="3.4"/><circle cx="198" cy="120" r="3.4"/><circle cx="246" cy="120" r="3.4"/><circle cx="294" cy="120" r="3.4"/>
+        <circle cx="150" cy="165" r="3.4"/><circle cx="198" cy="165" r="3.4"/><circle cx="246" cy="165" r="3.4"/><circle cx="294" cy="165" r="3.4"/>
+        <circle cx="150" cy="210" r="3.4"/><circle cx="198" cy="210" r="3.4"/><circle cx="246" cy="210" r="3.4"/><circle cx="294" cy="210" r="3.4"/>
+        <circle cx="150" cy="255" r="3.4"/><circle cx="198" cy="255" r="3.4"/><circle cx="246" cy="255" r="3.4"/><circle cx="294" cy="255" r="3.4"/>
+      </g>
+
+      <g font-size="10" text-anchor="middle" fill="currentColor" opacity=".8">
+        <text x="166" y="111">1</text><text x="214" y="111">2</text><text x="262" y="111">3</text><text x="310" y="111">A</text>
+        <text x="166" y="156">4</text><text x="214" y="156">5</text><text x="262" y="156">6</text><text x="310" y="156">B</text>
+        <text x="166" y="201">7</text><text x="214" y="201">8</text><text x="262" y="201">9</text><text x="310" y="201">C</text>
+        <text x="166" y="246">*</text><text x="214" y="246">0</text><text x="262" y="246">#</text><text x="310" y="246">D</text>
+      </g>
+
+      <g font-size="9.5" text-anchor="end" fill="currentColor">
+        <text x="120" y="124">P1.4 &middot; pin 5</text>
+        <text x="120" y="169">P1.5 &middot; pin 6</text>
+        <text x="120" y="214">P1.6 &middot; pin 7</text>
+        <text x="120" y="259">P1.7 &middot; pin 8</text>
+      </g>
+      <g font-size="9" text-anchor="end" fill="currentColor" opacity=".75">
+        <text x="124" y="288">ROW SENSE R1&ndash;R4</text>
+        <text x="124" y="302">high nibble, pull-ups</text>
+      </g>
+
+      <!-- ============ BUS ROUTING ============ -->
+      <g stroke="currentColor" stroke-width="1.3">
+        <line x1="360" y1="120" x2="360" y2="255"/>
+        <line x1="360" y1="210" x2="436" y2="210"/>
+        <line x1="150" y1="320" x2="400" y2="320"/>
+        <line x1="400" y1="320" x2="400" y2="260"/>
+        <line x1="400" y1="260" x2="436" y2="260"/>
+      </g>
+      <text x="222" y="344" font-size="9" text-anchor="middle" opacity=".75">COLUMN DRIVE C1&ndash;C4 &mdash; pins 1&ndash;4</text>
+      <text x="396" y="202" font-size="9" text-anchor="middle" opacity=".7">4</text>
+      <text x="420" y="252" font-size="9" text-anchor="middle" opacity=".7">4</text>
+
+      <!-- ============ MCU ============ -->
+      <rect x="440" y="100" width="210" height="380" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="545" y="132" text-anchor="middle" font-size="13" font-weight="600">AT89S52</text>
+      <text x="545" y="150" text-anchor="middle" font-size="9.5" opacity=".7">U1 &middot; DIP-40</text>
+      <line x1="456" y1="166" x2="634" y2="166" stroke="currentColor" opacity=".3"/>
+
+      <g stroke="currentColor" stroke-width="1.3">
+        <line x1="436" y1="210" x2="440" y2="210"/>
+        <line x1="436" y1="260" x2="440" y2="260"/>
+        <line x1="380" y1="420" x2="440" y2="420"/>
+      </g>
+      <g font-size="9.5" text-anchor="start" fill="currentColor">
+        <text x="450" y="206">P1.4&ndash;P1.7</text>
+        <text x="450" y="256">P1.0&ndash;P1.3</text>
+        <text x="450" y="416">RST &middot; 9</text>
+      </g>
+
+      <!-- ============ RESET NETWORK ============ -->
+      <g stroke="currentColor" stroke-width="1.3" fill="none">
+        <line x1="380" y1="420" x2="380" y2="390"/>
+        <line x1="366" y1="390" x2="394" y2="390"/>
+        <line x1="366" y1="384" x2="394" y2="384"/>
+        <line x1="380" y1="384" x2="380" y2="360"/>
+        <line x1="380" y1="420" x2="380" y2="442"/>
+        <rect x="372" y="442" width="16" height="34"/>
+        <line x1="380" y1="476" x2="380" y2="700"/>
+      </g>
+      <text x="380" y="352" font-size="9.5" text-anchor="middle">+5 V</text>
+      <text x="358" y="392" font-size="9" text-anchor="end">10 &micro;F</text>
+      <text x="358" y="464" font-size="9" text-anchor="end">10 k</text>
+
+      <!-- ============ CRYSTAL &amp; GROUND PINS ============ -->
+      <g stroke="currentColor" stroke-width="1.3" fill="none">
+        <line x1="480" y1="480" x2="480" y2="560"/>
+        <line x1="560" y1="480" x2="560" y2="560"/>
+        <rect x="507" y="548" width="26" height="24"/>
+        <line x1="480" y1="560" x2="507" y2="560"/>
+        <line x1="533" y1="560" x2="560" y2="560"/>
+        <line x1="480" y1="560" x2="480" y2="596"/>
+        <line x1="468" y1="596" x2="492" y2="596"/><line x1="468" y1="602" x2="492" y2="602"/>
+        <line x1="480" y1="602" x2="480" y2="700"/>
+        <line x1="560" y1="560" x2="560" y2="596"/>
+        <line x1="548" y1="596" x2="572" y2="596"/><line x1="548" y1="602" x2="572" y2="602"/>
+        <line x1="560" y1="602" x2="560" y2="700"/>
+        <line x1="630" y1="480" x2="630" y2="700"/>
+      </g>
+      <g font-size="9" text-anchor="start" fill="currentColor">
+        <text x="488" y="502">XTAL2</text><text x="488" y="514" opacity=".7">pin 18</text>
+        <text x="568" y="502">XTAL1</text><text x="568" y="514" opacity=".7">pin 19</text>
+        <text x="638" y="502">GND</text><text x="638" y="514" opacity=".7">pin 20</text>
+        <text x="520" y="636" text-anchor="middle">11.0592 MHz</text>
+        <text x="520" y="660" opacity=".8" text-anchor="middle">2 &times; 33 pF</text>
+      </g>
+
+      <!-- ============ RIGHT-HAND PINS ============ -->
+      <g stroke="currentColor" stroke-width="1.3">
+        <line x1="650" y1="190" x2="792" y2="190"/>
+        <line x1="650" y1="240" x2="792" y2="240"/>
+        <line x1="650" y1="400" x2="760" y2="400"/>
+        <line x1="650" y1="450" x2="760" y2="450"/>
+        <line x1="760" y1="400" x2="760" y2="450"/>
+        <line x1="760" y1="425" x2="800" y2="425"/>
+        <line x1="800" y1="425" x2="800" y2="406"/>
+      </g>
+      <g font-size="9.5" text-anchor="start" fill="currentColor">
+        <text x="660" y="184">P3.1 TxD (11)</text>
+        <text x="660" y="234">P3.0 RxD (10)</text>
+        <text x="660" y="394">EA &middot; 31</text>
+        <text x="660" y="444">VCC &middot; 40</text>
+        <text x="810" y="410">+5 V</text>
+      </g>
+      <g stroke="var(--copper)" stroke-width="1.8" marker-end="url(#ah2)">
+        <line x1="700" y1="190" x2="792" y2="190"/>
+        <line x1="742" y1="240" x2="656" y2="240"/>
+      </g>
+
+      <!-- ============ LINK CONNECTOR ============ -->
+      <rect x="800" y="118" width="215" height="134" rx="3" fill="none" stroke="var(--copper)" stroke-width="1.6"/>
+      <g fill="var(--copper)" text-anchor="middle">
+        <text x="907" y="144" font-size="11" font-weight="600">LINK &mdash; J1</text>
+        <text x="907" y="172" font-size="9.5">1  TX out  &rarr;  B pin 10</text>
+        <text x="907" y="194" font-size="9.5">2  RX in   &larr;  B pin 11</text>
+        <text x="907" y="216" font-size="9.5">3  GND     &mdash;  B pin 20</text>
+        <text x="907" y="240" font-size="9" opacity=".85">3-way, keep &lt; 30 cm</text>
+      </g>
+      <line x1="880" y1="252" x2="880" y2="700" stroke="currentColor" stroke-width="1.3"/>
+
+      <!-- ============ GROUND ============ -->
+      <line x1="380" y1="700" x2="880" y2="700" stroke="currentColor" stroke-width="1.6"/>
+      <line x1="710" y1="700" x2="710" y2="716" stroke="currentColor" stroke-width="1.6"/>
+      <line x1="694" y1="716" x2="726" y2="716" stroke="currentColor" stroke-width="2"/>
+      <line x1="699" y1="723" x2="721" y2="723" stroke="currentColor" stroke-width="2"/>
+      <line x1="705" y1="730" x2="715" y2="730" stroke="currentColor" stroke-width="2"/>
+
+      <text x="44" y="762" font-size="10" text-anchor="start" opacity=".75">P0, P2 and P3.2&ndash;P3.7 are not wired on this board.</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption><b>Figure 2.</b> Board A. P1 is split down the middle &mdash; the low nibble drives the matrix one line at a time, the high nibble reads it back. Every drive pattern is <code>ORL</code>-ed with <code>0F0H</code> before it is written, so a 1 always goes to the sense half first &mdash; an 8051 pin only reads back correctly once a 1 has been written to it, and the sense lines must never be driven low by the port itself.</figcaption>
+  </figure>
+
+  <h3>Sheet 2 &mdash; Board B, Display</h3>
+  <figure class="figwide">
+    <div class="svgbox">
+    <svg viewBox="0 0 1100 780" role="img" aria-label="Schematic of Board B: an AT89S52 with port 1 driving the LCD data bus DB0 to DB7, P3.5, P3.6 and P3.7 driving RS, RW and E, four LEDs each through a 330 ohm resistor on P2.0 to P2.3, a 10 kilohm contrast potentiometer feeding LCD pin 3, and the same crystal, reset, EA and ground arrangement as Board A.">
+      <defs>
+        <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="var(--copper)"/>
+        </marker>
+      </defs>
+      <g font-family="'JetBrains Mono',monospace" font-size="10.5" fill="currentColor" stroke-linecap="square">
+
+      <!-- ============ LINK CONNECTOR ============ -->
+      <rect x="20" y="118" width="215" height="134" rx="3" fill="none" stroke="var(--copper)" stroke-width="1.6"/>
+      <g fill="var(--copper)" text-anchor="middle">
+        <text x="127" y="144" font-size="11" font-weight="600">LINK &mdash; J1</text>
+        <text x="127" y="172" font-size="9.5">1  RX in   &larr;  A pin 11</text>
+        <text x="127" y="194" font-size="9.5">2  TX out  &rarr;  A pin 10</text>
+        <text x="127" y="216" font-size="9.5">3  GND     &mdash;  A pin 20</text>
+        <text x="127" y="240" font-size="9" opacity=".85">crossover, not straight</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1.3">
+        <line x1="243" y1="190" x2="360" y2="190"/>
+        <line x1="243" y1="240" x2="360" y2="240"/>
+      </g>
+      <g stroke="var(--copper)" stroke-width="1.8" marker-end="url(#ah3)">
+        <line x1="243" y1="190" x2="356" y2="190"/>
+        <line x1="340" y1="240" x2="247" y2="240"/>
+      </g>
+      <g font-size="9.5" text-anchor="start" fill="currentColor">
+        <text x="254" y="184">RxD &middot; pin 10</text>
+        <text x="254" y="234">TxD &middot; pin 11</text>
+      </g>
+      <line x1="127" y1="252" x2="127" y2="700" stroke="currentColor" stroke-width="1.3"/>
+
+      <!-- ============ RESET NETWORK ============ -->
+      <g stroke="currentColor" stroke-width="1.3" fill="none">
+        <line x1="300" y1="420" x2="360" y2="420"/>
+        <line x1="300" y1="420" x2="300" y2="390"/>
+        <line x1="286" y1="390" x2="314" y2="390"/>
+        <line x1="286" y1="384" x2="314" y2="384"/>
+        <line x1="300" y1="384" x2="300" y2="360"/>
+        <line x1="300" y1="420" x2="300" y2="442"/>
+        <rect x="292" y="442" width="16" height="34"/>
+        <line x1="300" y1="476" x2="300" y2="700"/>
+      </g>
+      <text x="300" y="352" font-size="9.5" text-anchor="middle">+5 V</text>
+      <text x="278" y="392" font-size="9" text-anchor="end">10 &micro;F</text>
+      <text x="278" y="464" font-size="9" text-anchor="end">10 k</text>
+
+      <!-- ============ MCU ============ -->
+      <rect x="360" y="100" width="210" height="380" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="465" y="132" text-anchor="middle" font-size="13" font-weight="600">AT89S52</text>
+      <text x="465" y="150" text-anchor="middle" font-size="9.5" opacity=".7">U1 &middot; DIP-40</text>
+      <line x1="376" y1="166" x2="554" y2="166" stroke="currentColor" opacity=".3"/>
+      <text x="370" y="416" font-size="9.5" text-anchor="start">RST &middot; 9</text>
+
+      <!-- ============ CRYSTAL &amp; GROUND PINS ============ -->
+      <g stroke="currentColor" stroke-width="1.3" fill="none">
+        <line x1="400" y1="480" x2="400" y2="560"/>
+        <line x1="480" y1="480" x2="480" y2="560"/>
+        <rect x="427" y="548" width="26" height="24"/>
+        <line x1="400" y1="560" x2="427" y2="560"/>
+        <line x1="453" y1="560" x2="480" y2="560"/>
+        <line x1="400" y1="560" x2="400" y2="596"/>
+        <line x1="388" y1="596" x2="412" y2="596"/><line x1="388" y1="602" x2="412" y2="602"/>
+        <line x1="400" y1="602" x2="400" y2="700"/>
+        <line x1="480" y1="560" x2="480" y2="596"/>
+        <line x1="468" y1="596" x2="492" y2="596"/><line x1="468" y1="602" x2="492" y2="602"/>
+        <line x1="480" y1="602" x2="480" y2="700"/>
+        <line x1="545" y1="480" x2="545" y2="700"/>
+      </g>
+      <g font-size="9" text-anchor="start" fill="currentColor">
+        <text x="408" y="502">XTAL2</text><text x="408" y="514" opacity=".7">pin 18</text>
+        <text x="488" y="502">XTAL1</text><text x="488" y="514" opacity=".7">pin 19</text>
+        <text x="553" y="502">GND</text><text x="553" y="514" opacity=".7">pin 20</text>
+        <text x="440" y="636" text-anchor="middle">11.0592 MHz</text>
+        <text x="440" y="660" opacity=".8" text-anchor="middle">2 &times; 33 pF</text>
+      </g>
+
+      <!-- ============ LCD BUSES ============ -->
+      <g stroke="currentColor" stroke-width="1.6">
+        <line x1="570" y1="150" x2="696" y2="150"/>
+        <line x1="570" y1="210" x2="696" y2="210"/>
+      </g>
+      <g font-size="9.5" text-anchor="start" fill="currentColor">
+        <text x="578" y="170">P1.0&ndash;P1.7 (1&ndash;8)</text>
+        <text x="578" y="230">P3.5 P3.6 P3.7</text>
+        <text x="578" y="244">pins 15&ndash;17</text>
+      </g>
+      <text x="672" y="142" font-size="9" text-anchor="middle" opacity=".7">8</text>
+      <text x="672" y="202" font-size="9" text-anchor="middle" opacity=".7">3</text>
+
+      <!-- ============ LCD MODULE ============ -->
+      <rect x="700" y="88" width="330" height="236" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <text x="865" y="116" text-anchor="middle" font-size="11.5" font-weight="600">LCD 16 &times; 2 &middot; HD44780</text>
+      <line x1="716" y1="130" x2="1014" y2="130" stroke="currentColor" opacity=".3"/>
+      <g font-size="9.5" text-anchor="start" fill="currentColor">
+        <text x="720" y="154">pins 7&ndash;14</text><text x="820" y="154">DB0&ndash;DB7 data bus</text>
+        <text x="720" y="178">pin 4</text><text x="820" y="178">RS  register select</text>
+        <text x="720" y="202">pin 5</text><text x="820" y="202">RW  held low by code</text>
+        <text x="720" y="226">pin 6</text><text x="820" y="226">E   enable strobe</text>
+        <text x="720" y="250">pin 3</text><text x="820" y="250">V0  contrast</text>
+        <text x="720" y="274">pins 1 / 2</text><text x="820" y="274">GND / +5 V</text>
+        <text x="720" y="298">pins 15 / 16</text><text x="820" y="298">A / K   backlight</text>
+      </g>
+
+      <!-- ============ EA / VCC ============ -->
+      <g stroke="currentColor" stroke-width="1.3">
+        <line x1="570" y1="330" x2="640" y2="330"/>
+        <line x1="640" y1="330" x2="640" y2="312"/>
+      </g>
+      <text x="648" y="316" font-size="9.5" text-anchor="start">+5 V</text>
+      <text x="578" y="348" font-size="9.5" text-anchor="start">EA &middot; 31   VCC &middot; 40</text>
+
+      <!-- ============ LED BANK ============ -->
+      <text x="578" y="400" font-size="9.5" text-anchor="start">P2.0&ndash;P2.3 &middot; pins 21&ndash;24</text>
+      <g stroke="currentColor" stroke-width="1.3">
+        <line x1="570" y1="420" x2="600" y2="420"/>
+        <line x1="600" y1="420" x2="600" y2="540"/>
+        <line x1="600" y1="420" x2="628" y2="420"/>
+        <line x1="600" y1="460" x2="628" y2="460"/>
+        <line x1="600" y1="500" x2="628" y2="500"/>
+        <line x1="600" y1="540" x2="628" y2="540"/>
+        <line x1="662" y1="420" x2="691" y2="420"/>
+        <line x1="662" y1="460" x2="691" y2="460"/>
+        <line x1="662" y1="500" x2="691" y2="500"/>
+        <line x1="662" y1="540" x2="691" y2="540"/>
+        <line x1="705" y1="420" x2="730" y2="420"/>
+        <line x1="705" y1="460" x2="730" y2="460"/>
+        <line x1="705" y1="500" x2="730" y2="500"/>
+        <line x1="705" y1="540" x2="730" y2="540"/>
+        <line x1="730" y1="420" x2="730" y2="700"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="628" y="413" width="34" height="14"/>
+        <rect x="628" y="453" width="34" height="14"/>
+        <rect x="628" y="493" width="34" height="14"/>
+        <rect x="628" y="533" width="34" height="14"/>
+      </g>
+      <text x="645" y="570" font-size="9" text-anchor="middle" opacity=".85">330 &Omega; each</text>
+      <circle cx="698" cy="420" r="7" fill="var(--red)"/>
+      <circle cx="698" cy="460" r="7" fill="var(--orange)"/>
+      <circle cx="698" cy="500" r="7" fill="var(--green)"/>
+      <circle cx="698" cy="540" r="7" fill="var(--blue)"/>
+      <g font-size="9.5" text-anchor="start" fill="currentColor">
+        <text x="744" y="424">P2.0  RED &mdash; any error, ~2 s blink</text>
+        <text x="744" y="464">P2.1  ORANGE &mdash; waiting / lockout</text>
+        <text x="744" y="504">P2.2  GREEN &mdash; success, ~1 s</text>
+        <text x="744" y="544">P2.3  BLUE &mdash; powered, always on</text>
+      </g>
+
+      <!-- ============ CONTRAST POT ============ -->
+      <g stroke="currentColor" stroke-width="1.3" fill="none">
+        <rect x="942" y="590" width="16" height="40"/>
+        <line x1="950" y1="590" x2="950" y2="568"/>
+        <line x1="950" y1="630" x2="950" y2="700"/>
+        <line x1="958" y1="610" x2="986" y2="610"/>
+      </g>
+      <text x="950" y="560" font-size="9.5" text-anchor="middle">+5 V</text>
+      <text x="934" y="614" font-size="9" text-anchor="end">10 k</text>
+      <text x="992" y="614" font-size="9.5" text-anchor="start">V0 (LCD pin 3)</text>
+
+      <!-- ============ GROUND ============ -->
+      <line x1="127" y1="700" x2="960" y2="700" stroke="currentColor" stroke-width="1.6"/>
+      <line x1="840" y1="700" x2="840" y2="716" stroke="currentColor" stroke-width="1.6"/>
+      <line x1="824" y1="716" x2="856" y2="716" stroke="currentColor" stroke-width="2"/>
+      <line x1="829" y1="723" x2="851" y2="723" stroke="currentColor" stroke-width="2"/>
+      <line x1="835" y1="730" x2="845" y2="730" stroke="currentColor" stroke-width="2"/>
+      <text x="866" y="722" font-size="9.5" text-anchor="start" opacity=".8">common with Board A</text>
+
+      <text x="20" y="762" font-size="10" opacity=".75">LED anodes to the port pins through the resistors, cathodes to ground &mdash; the port drives them ACTIVE HIGH. P0 and P2.4&ndash;P2.7 unused.</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption><b>Figure 3.</b> Board B. RW is wired to a port pin rather than tied low, so the code could read the LCD busy flag; in practice it holds RW low and times the delays, which is why the display never stalls the serial interrupt.</figcaption>
+  </figure>
+
+  <h3>Complete pin assignment</h3>
+  <div class="tablebox"><table>
+    <thead><tr><th class="m">Pin</th><th class="m">Port</th><th>Board A &mdash; Input</th><th>Board B &mdash; Display</th></tr></thead>
+    <tbody>
+      <tr><td class="m">1&ndash;4</td><td class="m">P1.0&ndash;P1.3</td><td>Keypad <b>column</b> drive C1&ndash;C4</td><td>LCD DB0&ndash;DB3</td></tr>
+      <tr><td class="m">5&ndash;8</td><td class="m">P1.4&ndash;P1.7</td><td>Keypad <b>row</b> sense R1&ndash;R4</td><td>LCD DB4&ndash;DB7</td></tr>
+      <tr><td class="m">9</td><td class="m">RST</td><td>Reset network</td><td>Reset network</td></tr>
+      <tr><td class="m">10</td><td class="m">P3.0 RxD</td><td>&larr; Board B pin 11</td><td>&larr; Board A pin 11</td></tr>
+      <tr><td class="m">11</td><td class="m">P3.1 TxD</td><td>&rarr; Board B pin 10</td><td>&rarr; Board A pin 10</td></tr>
+      <tr><td class="m">12&ndash;14</td><td class="m">P3.2&ndash;P3.4</td><td>&mdash; (unwired)</td><td>&mdash; (unwired)</td></tr>
+      <tr><td class="m">15</td><td class="m">P3.5</td><td>&mdash;</td><td>LCD RS (pin 4)</td></tr>
+      <tr><td class="m">16</td><td class="m">P3.6</td><td>&mdash;</td><td>LCD RW (pin 5)</td></tr>
+      <tr><td class="m">17</td><td class="m">P3.7</td><td>&mdash;</td><td>LCD E (pin 6)</td></tr>
+      <tr><td class="m">18</td><td class="m">XTAL2</td><td>11.0592 MHz + 33 pF</td><td>11.0592 MHz + 33 pF</td></tr>
+      <tr><td class="m">19</td><td class="m">XTAL1</td><td>11.0592 MHz + 33 pF</td><td>11.0592 MHz + 33 pF</td></tr>
+      <tr><td class="m">20</td><td class="m">GND</td><td>Ground &mdash; joined to Board B</td><td>Ground &mdash; joined to Board A</td></tr>
+      <tr><td class="m">21&ndash;24</td><td class="m">P2.0&ndash;P2.3</td><td>&mdash; (unwired)</td><td>Red / orange / green / blue LEDs, active high</td></tr>
+      <tr><td class="m">25&ndash;28</td><td class="m">P2.4&ndash;P2.7</td><td>&mdash; (unwired)</td><td>&mdash; (unwired)</td></tr>
+      <tr><td class="m">29</td><td class="m">PSEN</td><td>&mdash; (unwired)</td><td>&mdash; (unwired)</td></tr>
+      <tr><td class="m">30</td><td class="m">ALE</td><td>&mdash; (unwired)</td><td>&mdash; (unwired)</td></tr>
+      <tr><td class="m">31</td><td class="m">EA</td><td>Tied to +5 V</td><td>Tied to +5 V</td></tr>
+      <tr><td class="m">32&ndash;39</td><td class="m">P0.7&ndash;P0.0</td><td>&mdash; (unwired)</td><td>&mdash; (unwired)</td></tr>
+      <tr><td class="m">40</td><td class="m">VCC</td><td>+5 V</td><td>+5 V</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============================= 04 ============================= -->
+<section id="program">
+  <div class="shead"><span class="snum">04</span><h2>Program considerations</h2></div>
+
+  <p>Two source files, two hex files, one protocol. The programs are not symmetrical: they were written against different constraints and they solve different problems.</p>
+
+  <h3>The protocol is the interface</h3>
+  <p>Everything the boards agree on is a single byte stream. Printable ASCII is text; the low control codes are framing. A partner board that sends only plain characters and <code>=</code> still produces a usable display, which is deliberate &mdash; the display degrades gracefully rather than blanking.</p>
+
+  <div class="tablebox"><table>
+    <thead><tr><th class="m">Byte</th><th>Direction</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="m">002H</td><td>A &rarr; B</td><td>Start a new equation; clear the screen</td></tr>
+      <tr><td class="m">20H&ndash;7EH</td><td>A &rarr; B</td><td>Printable character &mdash; append and show immediately</td></tr>
+      <tr><td class="m">007H</td><td>A &rarr; B</td><td>The next byte is TEXT whatever its value &mdash; how the CGRAM &radic; and &sup2; glyphs at 008H/009H cross a wire whose low codes are commands</td></tr>
+      <tr><td class="m">008H</td><td>A &rarr; B</td><td>Rub out the last equation character (the CLR key)</td></tr>
+      <tr><td class="m">003H &hellip; 00DH</td><td>A &rarr; B</td><td>The result, as text, between those two bytes</td></tr>
+      <tr><td class="m">004H &hellip; 00BH &hellip; 006H</td><td>A &rarr; B</td><td>A menu: title, separator, scrolling option list</td></tr>
+      <tr><td class="m">005H &hellip; 006H</td><td>A &rarr; B</td><td>A note for line 2 only; line 1 untouched</td></tr>
+      <tr><td class="m">00EH / 00FH</td><td>A &rarr; B</td><td>Scroll the line-2 window left / right</td></tr>
+      <tr><td class="m">012H</td><td>A &rarr; B</td><td>The menu is closed &mdash; put line 1 and line 2 back as they were</td></tr>
+      <tr><td class="m">00CH</td><td>A &rarr; B</td><td>Clear everything, show the home screen &mdash; also the 30&nbsp;s power-save timeout</td></tr>
+      <tr><td class="m">001H / 002H / 003H</td><td>B &rarr; A</td><td>Hold / run / clear &mdash; the entire back-channel</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>Above that sits a second group: bytes that carry no text at all. They exist because the <code>C</code> menu is <em>split</em>. Three of its options &mdash; C&nbsp;3 binary, C&nbsp;4 decimal, C&nbsp;5 hexadecimal &mdash; change how the answer text is <em>built</em>, and Board A owns the number, so those are applied locally in <code>FMT_TOGGLE</code> and never cross the wire. They are <strong>mutually exclusive</strong>: each writes <code>FMT_MODE</code> outright rather than toggling a bit, so exactly one base is live at a time and the answer line can never come back empty. The options that are purely about the screen are forwarded one byte each. The last four are Board A asking for an LED it cannot reach.</p>
+
+  <div class="tablebox"><table>
+    <thead><tr><th class="m">Byte</th><th>Key</th><th>What Board B does with it</th></tr></thead>
+    <tbody>
+      <tr><td class="m">010H / 011H</td><td>C&nbsp;1 / C&nbsp;2</td><td>Manual or automatic line-2 scrolling</td></tr>
+      <tr><td class="m">013H / 014H</td><td>C&nbsp;A</td><td>How a finished sum is laid out &mdash; one row (<code>12+34= 46</code>, bottom row switched off) or two rows, the default. Only the flag <code>F_1ROW</code> is set on arrival; the layout itself is applied by <code>RX_ANSEND</code> when the next result lands</td></tr>
+      <tr><td class="m">018H / 019H</td><td>C&nbsp;9 / C&nbsp;0</td><td>The one-line and two-line string screens. One line is real: the function set is re-sent with N&nbsp;=&nbsp;0, so the controller stops multiplexing the bottom row altogether</td></tr>
+      <tr><td class="m">01AH</td><td>C&nbsp;7</td><td>The prank screen, sent in place of an answer</td></tr>
+      <tr><td class="m">01DH / 01EH</td><td>&mdash;</td><td><span class="leddot" style="background:var(--orange)"></span>Orange on / off, one pair per second of the lockout countdown</td></tr>
+      <tr><td class="m">016H</td><td>&mdash;</td><td><span class="leddot" style="background:var(--red)"></span>One red blink &mdash; the password just typed was refused</td></tr>
+      <tr><td class="m">01FH</td><td>&mdash;</td><td><span class="leddot" style="background:var(--green)"></span>One green flash &mdash; the password was accepted</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note">
+    <span class="tag">Retired, but still understood</span>
+    <p>Four bytes are understood by Board B and sent by nobody, and they are retired in two different ways. <code>01BH</code> / <code>01CH</code> &mdash; &ldquo;Enter number&rdquo; and &ldquo;Enter 2nd value&rdquo; on line 2 &mdash; are gone from Board A entirely: even the <code>EQU</code> lines were deleted. They were dropped because after <code>12+</code> the next press is not necessarily a value &mdash; it can be another operator, CLR, a menu or <code>Ans</code> &mdash; so the screen was stating something untrue. <code>015H</code> (C&nbsp;6, lock now) and <code>017H</code> (C&nbsp;8, password on / off) still exist as <code>EQU</code>s on <em>both</em> boards but went silent when the lock moved to Board A: <strong>both keys still work</strong>, they simply act locally now &mdash; C&nbsp;6 calls <code>PW_ENTRY</code> on Board A, and C&nbsp;8 flips <code>F_PWON</code> and writes it through <code>PW_SAVE</code> so the RESET button remembers it. Board B still accepts all four, which costs nothing and keeps it compatible with an older partner board.</p>
+  </div>
+
+  <div class="spec">
+    <span class="tag">Design note &mdash; C&nbsp;A, the one lettered option</span>
+    <p><strong>Two rows is the default</strong>, and it is the layout that always works: the equation keeps line&nbsp;1 and the answer has the whole of line&nbsp;2 to itself, so nothing is ever squeezed off the screen. C&nbsp;A asks for the one-row form instead &mdash; <code>12+34= 46</code> as a single statement, with the bottom row switched off by <code>LCD_ONE</code> rather than left blank.</p>
+    <p>It is a <em>request</em>, not a command. <code>EQ_APPEND_ANS</code> measures the equation and the answer together first and copies all or nothing; if they will not fit in sixteen columns it returns carry&nbsp;=&nbsp;1 and <code>RX_ANSEND</code> falls back to two rows. Truncating would leave <code>= 4</code> where the answer was <code>46</code>, which is worse than not showing it on line&nbsp;1 at all. An <strong>error always takes two rows</strong> whatever the mode says &mdash; <code>ERR DIVIDE BY 0</code> is fifteen characters and would push the equation off the screen.</p>
+    <p>The setting lives on Board&nbsp;B, because that is where the layout decision is taken, so one byte crosses for it &mdash; but Board&nbsp;A keeps its own copy in <code>F_ROWS1</code> and <strong>C&nbsp;9 / C&nbsp;0 write that copy too</strong>. Without the interlock, C&nbsp;9 followed by C&nbsp;A turned one-line mode <em>on</em> a second time instead of off, because the toggle was working from a stale flag Board&nbsp;B had already changed. Nothing is sent at power-up: both boards start in the two-row form, so they agree without a byte having to arrive.</p>
+    <p class="fine">It is lettered rather than numbered because 1&nbsp;to&nbsp;0 were already spoken for, and <code>*</code> and <code>D</code> are reserved by <code>MENU_SHOW</code> for scrolling the list. Room for <code>A. Rows</code> came from dropping the old <code>&ldquo; Scroll: &rdquo;</code> heading in front of options 1 and 2 &mdash; which is what holds <code>CMENU_TEXT</code> at 91 characters, inside Board&nbsp;B&rsquo;s 96-byte <code>OUT_MAX</code>.</p>
+  </div>
+
+  <div class="spec">
+    <span class="tag">Design note &mdash; errors need no extra byte</span>
+    <p>An error travels as an ordinary result: <code>003H</code>, <code>"ERR DIVIDE BY 0"</code>, <code>00DH</code>. Board B reads the first three letters off the front of the buffer, recognises <code>ERR</code>, and lights the red LED. The error path and the answer path are the same code, so an error can never be shown in a way an answer cannot.</p>
+  </div>
+
+  <h3>Polling on one board, interrupts on the other</h3>
+  <p>This asymmetry is the most important program decision in the pair, and it follows directly from what each board does while it is busy.</p>
+  <div class="cards">
+    <div class="card"><h5>Board A &mdash; no interrupts at all</h5><p>It spends its life in a keypad scan loop and is never blocked for long. <code>RI</code> is polled once per scan inside <code>POLL_LINK</code>; the back-channel carries three bytes seconds apart and <code>RI</code> holds the last one until read, so nothing can be missed. All five vectors are left as a bare <code>RETI</code>. <code>TMOD</code> is <code>021H</code>: timer&nbsp;1 in mode&nbsp;2 for the baud rate, timer&nbsp;0 in mode&nbsp;1 free-running as the idle clock.</p></div>
+    <div class="card"><h5>Board B &mdash; serial ISR + ring buffer</h5><p>It blocks for whole seconds &mdash; the success signal, the pattern animation. At 9600 baud a byte lands every millisecond, so bytes <em>will</em> arrive while it is busy. <code>SER_ISR</code> collects them into a 32-slot ring at 80H&ndash;9FH and the main loop drains it at its own pace. <code>TMOD</code> is <code>020H</code>: timer&nbsp;1 only, because the idle clock is not its job.</p></div>
+  </div>
+  <p>The ISR saves ACC, PSW and R0 only &mdash; and R0 is pushed by its direct address <code>000H</code>, because there is no <code>PUSH R0</code> instruction. It uses the stack, not a register, for its one temporary, since every register belongs to the interrupted main program.</p>
+  <p><strong>One vector, two flags.</strong> Board B transmits as well as receives now, and on the 8051 <code>TI</code> and <code>RI</code> raise the <em>same</em> interrupt at 0023H. Both are tested on every entry, because one interrupt can be either or both, and a <code>TI</code> left standing would re-enter the ISR for ever. Clearing it there is also what lets <code>BACK_PUT</code> send a byte by waiting on the flag <code>F_TXDONE</code> instead of polling <code>TI</code> itself &mdash; so the receiver never has to be switched off, and a byte arriving mid-transmission is still collected into the ring exactly as before.</p>
+
+  <div class="note">
+    <span class="tag">Trap</span>
+    <p>Any blocking delay placed inside an LED signalling routine on Board B will latch that LED on while the next burst of serial data arrives. Keep the signalling routines short, or drive the LED timing from the same 1&nbsp;ms main-loop tick that already runs <code>TICK_SCROLL</code>. (<code>TICK_IDLE</code> is still called on that tick, but returns immediately &mdash; the idle clock belongs to Board A now.)</p>
+  </div>
+
+  <h3>The idle clock, and the arithmetic behind 30 seconds</h3>
+  <p>Board A&rsquo;s timer&nbsp;0 free-runs as a plain 16-bit counter, so <code>TF0</code> comes up every 65536 machine cycles. At 11.0592&nbsp;MHz that is one tick every <strong>71.11&nbsp;ms</strong>, and <code>TICK_IDLE</code> simply counts ticks:</p>
+  <div class="pre">65536 machine cycles &divide; (11.0592 MHz &divide; 12)  =  71.11 ms per tick
+30 s &divide; 0.07111 s  =  422 ticks  =  <b>01A6H</b>   &rarr;  IDLE_LIMIT_H/L
+
+422 ticks with no key pressed  &rarr;  set F_SLEEP, send 00CH (home screen)
+next key                       &rarr;  swallowed by GK_WAKE, then PW_ENTRY</div>
+  <p>The counter is cleared in four places and nowhere else: on every key in <code>GET_KEY</code>, at <code>NEW_LINE</code> when a fresh equation starts, and twice inside the password screen&rsquo;s own key loop &mdash; on entry to <code>PWE_GETKEY</code> and again at <code>PWG_HIT</code>. That last pair matters: the lock screen does <em>not</em> go through <code>GET_KEY</code>, so without its own copy of the counter a board left sitting on the password prompt would never time out at all.</p>
+  <p>Note that the waking key is <em>swallowed</em> &mdash; <code>GK_WAKE</code> never returns it to the caller &mdash; which is the whole reason this timer has to live on the keypad board. A board with no keys can notice that time has passed, but it cannot stop the key that wakes it from also being typed.</p>
+
+  <h3>Buffer sizing was measured, not guessed</h3>
+  <ul>
+    <li><strong>Result / menu buffer, 96 bytes</strong> at 0A0H&ndash;0FFH. Line 2 carries three different things &mdash; an answer, an error message and a menu list &mdash; and the longest is the C menu at <strong>91 characters</strong> (the A list is 66, the B list 61). An earlier 48-byte buffer silently truncated the C list, so options 8, 9 and 0 could never be scrolled to &mdash; a failure that was invisible, because what fell off the end could not be reached.</li>
+    <li><strong>Equation buffer, 20 bytes</strong> at 30H&ndash;43H, matching Board A's own 20-character line limit, so the two boards agree on when a line is full.</li>
+    <li><strong>Menu title, 16 bytes</strong> kept separate at 4BH&ndash;5AH. A menu can be opened half-way through typing, and the equation must survive it, so the title cannot borrow the equation buffer.</li>
+    <li><strong>Serial ring, 32 slots.</strong> 16 already passed every test; 32 is honest headroom, not a measured minimum. Say so in the viva rather than claiming it was necessary.</li>
+  </ul>
+
+  <h3>Who owns what state</h3>
+  <p>A split design fails when both halves believe they own the same fact. The ownership rules here are absolute:</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>State</th><th>Owner</th><th>Why it cannot live on the other board</th></tr></thead>
+    <tbody>
+      <tr><td>Operands, opcode, answer</td><td>Board A</td><td>Board B has no arithmetic at all</td></tr>
+      <tr><td>Password (code <code>1234</code>)</td><td>Board A</td><td>Whichever board holds the keys must own the password &mdash; otherwise the digits are counted as a number before the other board can object</td></tr>
+      <tr><td>Number base (DEC/HEX/BIN)</td><td>Board A</td><td>It changes how the answer <em>text</em> is built, and Board A owns the number</td></tr>
+      <tr><td>Idle / power-save timer</td><td>Board A</td><td>Only the board with the keypad knows when the last key was pressed</td></tr>
+      <tr><td>Scroll window, scroll mode</td><td>Board B</td><td>It is a property of the screen, not of the sum</td></tr>
+      <tr><td>LED state</td><td>Board B</td><td>The LEDs are physically on that board; Board A asks for them by protocol byte</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Arithmetic and range guards</h3>
+  <ul>
+    <li>Numbers are typed to the full 16-bit range, 0&ndash;65535. <code>APPEND_DIGIT</code> raises <code>ERR RANGE</code> the moment a digit would push past 65535 &mdash; before <code>=</code>, not after.</li>
+    <li>Logic operations are 8-bit. <code>IS_LOGIC_OP</code> guards the operand entry so <code>ERR 8-BIT ONLY</code> appears as soon as an over-wide operand meets a logic operator, and <code>EVALUATE</code> re-checks at evaluation time.</li>
+    <li><code>F_LOGRES</code> marks a result as having come from an 8-bit logic operation, so the binary and hex renderings show 8 bits rather than 16.</li>
+    <li>Division checks for a zero divisor before it starts; multiplication and <code>x^y</code> check for 16-bit overflow at every step.</li>
+  </ul>
+
+  <h3>Course conformance &mdash; observed in both files</h3>
+  <div class="pre">ORG 0000H / LJMP MAIN / ORG 0030H ... END        Ch2a directives
+A-F hex immediates always written with a leading 0  #0FFH, never #FFH
+every SUBB preceded by CLR C                        8051 has no plain SUB
+PUSH / POP by direct address                        PUSH ACC, never PUSH A
+only @R0 and @R1 used as pointers                   never @R2..@R7
+register bank 0 only, SP starts at 07H              stack at 08H cannot collide
+LCALL throughout rather than ACALL                  ACALL cannot leave its 2K page</div>
+</section>
+
+<!-- ============================= 05 ============================= -->
+<section id="flowcharts">
+  <div class="shead"><span class="snum">05</span><h2>Program flowchart</h2></div>
+  <p>Three views: what each board does on its own, and what the pair does together for a single sum.</p>
+
+  <h3>Board A &mdash; input and computing</h3>
+  <figure>
+    <div class="svgbox">
+    <svg viewBox="0 0 900 720" role="img" aria-label="Flowchart for Board A: start, initialise ports and UART, wait 500 milliseconds, test for a held key to enter key test mode, send the banner, ask for the password if enabled, then enter the main loop which polls the link, ticks the idle timer, scans the keypad, and dispatches on the key type to menus, clear, equals or digit entry, evaluating and transmitting the result before returning to the loop.">
+      <defs>
+        <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g font-family="'JetBrains Mono',monospace" font-size="10.5" fill="currentColor" text-anchor="middle">
+      <g stroke="currentColor" stroke-width="1.4" fill="none">
+
+      <!-- terminal -->
+      <rect x="330" y="20" width="140" height="34" rx="17"/>
+      <!-- init -->
+      <rect x="300" y="80" width="200" height="46"/>
+      <!-- delay -->
+      <rect x="320" y="152" width="160" height="34"/>
+      <!-- decision key held -->
+      <path d="M400 210 L484 244 L400 278 L316 244 Z"/>
+      <!-- key test -->
+      <rect x="530" y="226" width="185" height="36"/>
+      <!-- banner -->
+      <rect x="300" y="302" width="200" height="34"/>
+      <!-- decision password -->
+      <path d="M400 356 L484 390 L400 424 L316 390 Z"/>
+      <!-- pw entry -->
+      <rect x="530" y="372" width="185" height="36"/>
+      <!-- new line -->
+      <rect x="320" y="448" width="160" height="34"/>
+      <!-- main loop box -->
+      <rect x="290" y="506" width="220" height="60"/>
+      <!-- decision key ready -->
+      <path d="M400 592 L490 626 L400 660 L310 626 Z"/>
+      <!-- dispatch -->
+      <rect x="560" y="602" width="330" height="48"/>
+      </g>
+
+      <g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#fa)">
+        <line x1="400" y1="54" x2="400" y2="76"/>
+        <line x1="400" y1="126" x2="400" y2="148"/>
+        <line x1="400" y1="186" x2="400" y2="206"/>
+        <line x1="484" y1="244" x2="526" y2="244"/>
+        <line x1="400" y1="278" x2="400" y2="298"/>
+        <line x1="400" y1="336" x2="400" y2="352"/>
+        <line x1="484" y1="390" x2="526" y2="390"/>
+        <line x1="400" y1="424" x2="400" y2="444"/>
+        <line x1="400" y1="482" x2="400" y2="502"/>
+        <line x1="400" y1="566" x2="400" y2="588"/>
+        <line x1="490" y1="626" x2="556" y2="626"/>
+      </g>
+      <!-- pw entry back -->
+      <path d="M622 408 L622 430 L400 430" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#fa)"/>
+      <!-- no key loop back -->
+      <path d="M310 626 L250 626 L250 536 L286 536" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#fa)"/>
+      <!-- dispatch back -->
+      <path d="M725 650 L725 694 L200 694 L200 536 L286 536" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#fa)"/>
+
+      <g font-size="10.5">
+        <text x="400" y="42">RESET</text>
+        <text x="400" y="100">SP=07H, P1=0FFH</text>
+        <text x="400" y="116">SER_INIT, flags, PW_RESTORE</text>
+        <text x="400" y="174">wait ~500 ms for Board B</text>
+        <text x="400" y="248">key held?</text>
+        <text x="622" y="248">KEY_TEST (never returns)</text>
+        <text x="400" y="323">send 00CH banner, hold 3 s</text>
+        <text x="400" y="394">password on?</text>
+        <text x="622" y="394">PW_ENTRY (code 1234)</text>
+        <text x="400" y="469">RESET_STATE, send 002H</text>
+        <text x="400" y="530" font-weight="600">MAIN_LOOP</text>
+        <text x="400" y="546">POLL_LINK &middot; TICK_IDLE &middot; SCAN_ONCE</text>
+        <text x="400" y="630">key?</text>
+        <text x="725" y="622">A / B / C menu &middot; * clear &middot; # equals</text>
+        <text x="725" y="638">D Ans &middot; digit &rarr; APPEND_DIGIT</text>
+      </g>
+      <g font-size="9.5" opacity=".75">
+        <text x="518" y="238">yes</text>
+        <text x="414" y="294">no</text>
+        <text x="518" y="384">yes</text>
+        <text x="414" y="440">no</text>
+        <text x="512" y="618">yes</text>
+        <text x="278" y="618">no</text>
+      </g>
+
+      <!-- side note on evaluate -->
+      <g stroke="currentColor" stroke-width="1.2" fill="none" stroke-dasharray="4 3" opacity=".7">
+        <rect x="600" y="470" width="290" height="108"/>
+      </g>
+      <g font-size="9.5" opacity=".85" text-anchor="start">
+        <text x="614" y="492" font-weight="600">on the '=' key:</text>
+        <text x="614" y="512">EVALUATE &rarr; overflow, divide-by-0,</text>
+        <text x="614" y="528">range and 8-bit checks</text>
+        <text x="614" y="548">SEND_ANSWER &rarr; 003H text 00DH</text>
+        <text x="614" y="566">or 003H "ERR ..." 00DH</text>
+      </g>
+      <line x1="725" y1="598" x2="725" y2="582" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>
+      </g>
+    </svg>
+    </div>
+    <figcaption><b>Figure 4.</b> Board A never blocks waiting for the link. <code>POLL_LINK</code> and <code>TICK_IDLE</code> run on every pass of the keypad scan, so the back-channel and the power-save timer both advance while the board is apparently doing nothing.</figcaption>
+  </figure>
+
+  <h3>Board B &mdash; display</h3>
+  <figure>
+    <div class="svgbox">
+    <svg viewBox="0 0 900 660" role="img" aria-label="Flowchart for Board B: reset, port and LCD initialisation, CGRAM load, splash, a warm-or-cold password test, and the back-channel clear byte, then a main loop that reads a byte from the ring buffer if one is waiting, otherwise delays one millisecond and services the auto-scroll and idle timers. A byte is dispatched as a framing command or as text. Alongside, the serial interrupt service routine stores each arriving byte into the ring buffer.">
+      <defs>
+        <marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="currentColor"/>
+        </marker>
+        <marker id="fbc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="var(--copper)"/>
+        </marker>
+      </defs>
+      <g font-family="'JetBrains Mono',monospace" font-size="10.5" fill="currentColor" text-anchor="middle">
+      <g stroke="currentColor" stroke-width="1.4" fill="none">
+        <rect x="200" y="20" width="140" height="34" rx="17"/>
+        <rect x="170" y="80" width="200" height="60"/>
+        <rect x="190" y="166" width="160" height="46"/>
+        <rect x="150" y="238" width="240" height="48"/>
+        <rect x="160" y="298" width="220" height="34"/>
+        <path d="M270 358 L356 392 L270 426 L184 392 Z"/>
+        <rect x="130" y="462" width="170" height="52"/>
+        <rect x="422" y="452" width="246" height="74"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#fb)">
+        <line x1="270" y1="54" x2="270" y2="76"/>
+        <line x1="270" y1="140" x2="270" y2="162"/>
+        <line x1="270" y1="212" x2="270" y2="234"/>
+        <line x1="270" y1="286" x2="270" y2="294"/>
+        <line x1="270" y1="332" x2="270" y2="354"/>
+        <line x1="270" y1="426" x2="270" y2="458"/>
+      </g>
+      <path d="M356 392 L545 392 L545 448" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#fb)"/>
+      <path d="M210 514 L210 560 L110 560 L110 315 L156 315" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#fb)"/>
+      <path d="M668 489 L700 489 L700 592 L110 592 L110 560" fill="none" stroke="currentColor" stroke-width="1.4"/>
+
+      <g font-size="10.5">
+        <text x="270" y="42">RESET</text>
+        <text x="270" y="100">PORT_INIT, SER_INIT (ES+EA)</text>
+        <text x="270" y="116">LED_POWER on, LINK_HOLD</text>
+        <text x="270" y="132">SCR_MODE = MANUAL</text>
+        <text x="270" y="186">LCD_INIT, LCD_CGRAM</text>
+        <text x="270" y="202">8 custom characters</text>
+        <text x="270" y="257">SPLASH &middot; PW_TEST</text>
+        <text x="270" y="275">REDRAW &middot; LINK_CLEAR 003H</text>
+        <text x="270" y="319" font-weight="600">MAIN_LOOP &mdash; GET_BYTE</text>
+        <text x="270" y="396">byte waiting?</text>
+        <text x="210" y="484">DELAY_MS 1</text>
+        <text x="210" y="500">TICK_SCROLL / TICK_IDLE</text>
+        <text x="545" y="474" font-weight="600">ML_DISPATCH</text>
+        <text x="545" y="491">002H new eq &middot; 003H result &middot; 00DH end</text>
+        <text x="545" y="507">004H menu &middot; 00EH/00FH scroll</text>
+        <text x="545" y="521">printable &rarr; buffer + LCD</text>
+      </g>
+      <g font-size="9.5" opacity=".75">
+        <text x="398" y="372">yes</text>
+        <text x="286" y="446">no</text>
+      </g>
+
+      <!-- ISR -->
+      <g stroke="var(--copper)" stroke-width="1.5" fill="none">
+        <rect x="600" y="120" width="270" height="180" rx="3"/>
+        <rect x="626" y="162" width="218" height="40"/>
+        <path d="M735 208 L830 236 L735 264 L640 236 Z"/>
+      </g>
+      <g fill="var(--copper)">
+        <text x="735" y="146" font-size="11" font-weight="600">SER_ISR &mdash; vector 0023H</text>
+        <text x="735" y="181" font-size="10">PUSH ACC / PSW / 000H</text>
+        <text x="735" y="193" font-size="9">both TI and RI tested, then cleared</text>
+        <text x="735" y="240" font-size="10">ring full?</text>
+        <text x="735" y="288" font-size="10">no &rarr; store byte, advance head</text>
+      </g>
+      <line x1="735" y1="202" x2="735" y2="206" stroke="var(--copper)" stroke-width="1.4" marker-end="url(#fbc)"/>
+      <line x1="735" y1="264" x2="735" y2="276" stroke="var(--copper)" stroke-width="1.4" marker-end="url(#fbc)"/>
+      <path d="M600 236 L440 236 L440 380 L370 380" fill="none" stroke="var(--copper)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fbc)"/>
+      <text x="452" y="228" font-size="9.5" fill="var(--copper)" text-anchor="start">32-slot ring at 80H&ndash;9FH</text>
+      <text x="452" y="258" font-size="9.5" fill="var(--copper)" text-anchor="start">drained by GET_BYTE</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption><b>Figure 5.</b> Nothing in the main loop blocks on the link. The interrupt (copper) fills the ring in the background; the loop drains it whenever it gets round to it, which is what lets the board spend seconds inside an animation without losing the tail of a burst.</figcaption>
+  </figure>
+
+  <h3>The pair, end to end &mdash; keying <code>12 + 34 =</code></h3>
+  <figure>
+    <div class="svgbox">
+    <svg viewBox="0 0 900 470" role="img" aria-label="Sequence diagram for calculating 12 plus 34. The user presses keys on Board A, which sends a start byte then each character to Board B as it is typed. On equals, Board A sends the equals character, Board B shows Computing and lights the orange LED, Board A evaluates and sends the result 46 between framing bytes, and Board B displays it and lights the green LED.">
+      <defs>
+        <marker id="sq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="var(--copper)"/>
+        </marker>
+      </defs>
+      <g font-family="'JetBrains Mono',monospace" font-size="10.5" fill="currentColor">
+      <!-- lifelines -->
+      <rect x="60" y="24" width="120" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text x="120" y="44" text-anchor="middle" font-size="11" font-weight="600">USER</text>
+      <rect x="330" y="24" width="150" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text x="405" y="44" text-anchor="middle" font-size="11" font-weight="600">BOARD A</text>
+      <rect x="660" y="24" width="150" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <text x="735" y="44" text-anchor="middle" font-size="11" font-weight="600">BOARD B</text>
+      <g stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 5" opacity=".55">
+        <line x1="120" y1="54" x2="120" y2="440"/>
+        <line x1="405" y1="54" x2="405" y2="440"/>
+        <line x1="735" y1="54" x2="735" y2="440"/>
+      </g>
+
+      <g stroke="var(--copper)" stroke-width="1.6" marker-end="url(#sq)" fill="none">
+        <line x1="405" y1="96" x2="731" y2="96"/>
+        <line x1="122" y1="132" x2="401" y2="132"/>
+        <line x1="405" y1="160" x2="731" y2="160"/>
+        <line x1="122" y1="196" x2="401" y2="196"/>
+        <line x1="405" y1="224" x2="731" y2="224"/>
+        <line x1="122" y1="288" x2="401" y2="288"/>
+        <line x1="405" y1="316" x2="731" y2="316"/>
+        <line x1="405" y1="400" x2="731" y2="400"/>
+      </g>
+      <g font-size="10" fill="var(--copper)" text-anchor="middle">
+        <text x="568" y="88">002H &mdash; start a new equation</text>
+        <text x="568" y="152">'1'  '2'  &mdash; shown as they are typed</text>
+        <text x="568" y="216">'+'  '3'  '4'</text>
+        <text x="568" y="308">'='</text>
+        <text x="568" y="392">003H  '4'  '6'  00DH</text>
+      </g>
+      <g font-size="10" fill="currentColor" text-anchor="middle">
+        <text x="262" y="124">presses 1, 2</text>
+        <text x="262" y="188">presses +, 3, 4</text>
+        <text x="262" y="280">presses #  (equals)</text>
+      </g>
+      <!-- self actions -->
+      <g stroke="currentColor" stroke-width="1.3" fill="none">
+        <path d="M405 336 L455 336 L455 364 L409 364"/>
+        <path d="M735 336 L785 336 L785 364 L739 364"/>
+      </g>
+      <text x="462" y="352" font-size="9.5" text-anchor="start">EVALUATE</text>
+      <text x="792" y="346" font-size="9.5" text-anchor="start">"Computing..."</text>
+      <text x="792" y="360" font-size="9.5" text-anchor="start" fill="var(--orange)">orange LED on</text>
+      <g stroke="currentColor" stroke-width="1.3" fill="none">
+        <path d="M735 420 L785 420 L785 436 L739 436"/>
+      </g>
+      <text x="792" y="424" font-size="9.5" text-anchor="start">show 46</text>
+      <text x="792" y="438" font-size="9.5" text-anchor="start" fill="var(--green)">green LED ~1 s</text>
+      <text x="792" y="410" font-size="9.5" text-anchor="start" fill="var(--orange)">orange off</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption><b>Figure 6.</b> The equation crosses the wire as it is typed, character by character &mdash; not in one burst at the end. That is what makes the two boards look like one calculator, and it is why a disconnected wire is instantly visible rather than showing up only at the moment of the answer.</figcaption>
+  </figure>
+
+  <div class="spec">
+    <span class="tag">Demonstration order</span>
+    <ol class="demo">
+      <li>Power both boards. Blue is lit on Board B, the banner runs, and Board A asks for the password &mdash; a cold power-up always arms the lock, because <code>PW_STATE</code> and its mirror disagree.</li>
+      <li>Enter <code>1234</code>. Green flashes on Board B, asked for by Board A with <code>01FH</code>. Get it wrong first if you want the red blink and the orange countdown.</li>
+      <li>Key <code>12 + 34 #</code>. The equation appears on Board B <em>as it is typed</em>; orange lights on <code>=</code>, green when <code>46</code> lands.</li>
+      <li><code>8 / 0 #</code> for <code>ERR DIVIDE BY 0</code> and the red LED &mdash; recognised from the three letters <code>ERR</code>, with no extra protocol byte.</li>
+      <li><strong>Press <code>C</code> for the scrolling.</strong> The C menu is a 91-character option list in a 16-column window &mdash; <code>*</code> and <code>D</code> step it (manual), and C&nbsp;2 sets it marching by itself (auto). That is both marked scrolling features on one screen.</li>
+      <li>Leave it alone for 30 seconds to show the power save, then press any key: the screen comes back and that key is <em>not</em> typed.</li>
+      <li>Unplug the forward wire mid-equation. Board B keeps running and simply stops being told anything &mdash; the clearest way to show where the boundary between the two halves lies.</li>
+    </ol>
+    <p class="fine">Note for the viva: since the bases became mutually exclusive, an <em>answer</em> can no longer be more than 16 characters &mdash; 16 binary digits is the widest it gets, and that fills the line exactly. Scrolling is demonstrated on a menu, not on a result.</p>
+  </div>
+</section>
+
+<hr class="end">
+<p class="foot">Source: combined_latest / input_latest.asm &middot; output_latest.asm &mdash; AT89S52, MCU 8051 IDE</p>
+</div>

@@ -1,0 +1,4 @@
+*.asm text eol=crlf
+*.hex text eol=crlf
+*.pdf binary
+*.jpeg binary

@@ -1,0 +1,1266 @@
+<title>Display Board Function Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{
+  --paper:#f6f6f2; --surface:#fffffe; --sunk:#eeeee8;
+  --ink:#15181a; --ink2:#525a5e; --ink3:#7d858a;
+  --rule:#dcdcd3; --rule2:#c6c7bc;
+  --accent:#1d4e89; --accent-bg:#e7eef7;
+  --red:#ab3826; --amber:#9c710f; --green:#296f44; --blue:#2f6fb0;
+  --violet:#6a4a9c;
+  --shadow:0 1px 2px rgba(20,24,28,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#101315; --surface:#171b1e; --sunk:#1d2225;
+    --ink:#e9ebe6; --ink2:#a3abb0; --ink3:#798287;
+    --rule:#2a3034; --rule2:#394045;
+    --accent:#8ab4e8; --accent-bg:#1a2735;
+    --red:#e28270; --amber:#d9b05a; --green:#6fbb8d; --blue:#79aae0;
+    --violet:#b49ae4;
+    --shadow:0 1px 2px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101315; --surface:#171b1e; --sunk:#1d2225;
+  --ink:#e9ebe6; --ink2:#a3abb0; --ink3:#798287;
+  --rule:#2a3034; --rule2:#394045;
+  --accent:#8ab4e8; --accent-bg:#1a2735;
+  --red:#e28270; --amber:#d9b05a; --green:#6fbb8d; --blue:#79aae0;
+  --violet:#b49ae4;
+  --shadow:0 1px 2px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  font-size:15px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 96px}
+h1,h2,h3,.ui{font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif}
+code,.mono,.chip,.ln,td.num{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* ---- masthead ---- */
+header.top{border-bottom:2px solid var(--ink);margin-bottom:30px;padding:38px 0 20px}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink3);margin:0 0 14px
+}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 12px;font-weight:600;
+   letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:0;max-width:63ch;color:var(--ink2);font-size:16.5px}
+.lede code{color:var(--ink);font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;border-top:1px solid var(--rule)}
+.stat{flex:1 1 118px;padding:13px 16px 12px;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:20px;
+        font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat span{font-family:"IBM Plex Sans",sans-serif;font-size:10.5px;letter-spacing:.09em;
+           text-transform:uppercase;color:var(--ink3)}
+
+/* ---- search ---- */
+.tools{position:sticky;top:0;z-index:20;background:var(--paper);
+       padding:12px 0 14px;border-bottom:1px solid var(--rule);margin-bottom:34px}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);
+        border:1px solid var(--rule2);border-radius:2px;padding:9px 13px;box-shadow:var(--shadow)}
+.search svg{flex:none;stroke:var(--ink3)}
+.search input{flex:1;border:0;background:none;color:var(--ink);font-size:15px;
+              font-family:"IBM Plex Mono",monospace;outline:none;min-width:0}
+.search input::placeholder{color:var(--ink3);font-family:"IBM Plex Serif",serif}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.hint{font-family:"IBM Plex Sans",sans-serif;font-size:11px;color:var(--ink3);
+      white-space:nowrap;letter-spacing:.03em}
+#empty{display:none;padding:30px 0;color:var(--ink2);font-style:italic}
+
+/* ---- section headings ---- */
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);
+   font-weight:600;margin:52px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+h2:first-of-type{margin-top:0}
+.h2note{margin:0 0 20px;color:var(--ink2);font-size:14.5px;max-width:62ch}
+
+/* ---- jump table ---- */
+.tblwrap{overflow-x:auto;border:1px solid var(--rule);background:var(--surface);
+         box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:14px}
+thead th{font-family:"IBM Plex Sans",sans-serif;font-size:10.5px;letter-spacing:.09em;
+         text-transform:uppercase;color:var(--ink3);font-weight:600;text-align:left;
+         padding:10px 14px;border-bottom:1px solid var(--rule2);white-space:nowrap}
+tbody td{padding:9px 14px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--sunk)}
+td.num{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+td.byte{font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap}
+td.byte b{font-weight:500;color:var(--ink)}
+td.hex{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);
+       white-space:nowrap;font-variant-numeric:tabular-nums}
+td.runs{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink2)}
+td.runs a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+td.runs a:hover{border-bottom-color:var(--accent)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;
+     vertical-align:middle;transform:translateY(-1px)}
+.dot.red{background:var(--red)} .dot.amber{background:var(--amber)}
+.dot.green{background:var(--green)} .dot.blue{background:var(--blue)}
+
+/* ---- phase + section cards ---- */
+.phase{margin-top:38px}
+.phase-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+          border-bottom:1px solid var(--rule2);padding-bottom:7px;margin-bottom:4px}
+.phase-hd h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.phase-hd .rng{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink3);
+               letter-spacing:.02em}
+.phase-note{margin:0 0 16px;color:var(--ink2);font-size:14px;max-width:64ch}
+.sec{display:grid;grid-template-columns:46px 1fr;gap:0 16px;
+     padding:15px 0;border-bottom:1px solid var(--rule)}
+.sec:last-child{border-bottom:0}
+.sec{scroll-margin-top:78px}
+.sec-n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink3);
+       padding-top:3px;font-variant-numeric:tabular-nums}
+.sec-t{margin:0 0 3px;font-family:"IBM Plex Sans",sans-serif;font-size:15.5px;
+       font-weight:600;letter-spacing:-.005em}
+.sec-t .lines{font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:11.5px;
+              color:var(--ink3);margin-left:9px;letter-spacing:.02em;white-space:nowrap}
+.sec-d{margin:0;color:var(--ink2);font-size:14px;max-width:66ch}
+.sec.off .sec-t{color:var(--ink3)}
+.flag{display:inline-block;font-family:"IBM Plex Sans",sans-serif;font-size:9.5px;
+      letter-spacing:.1em;text-transform:uppercase;color:var(--red);
+      border:1px solid var(--red);border-radius:2px;padding:1px 5px;margin-left:8px;
+      vertical-align:2px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{display:inline-flex;align-items:baseline;gap:6px;text-decoration:none;
+      background:var(--sunk);border:1px solid transparent;border-radius:2px;
+      padding:2px 7px;font-size:11.5px;color:var(--ink2);transition:.12s}
+.chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+.chip-n{font-weight:500}
+.chip-l{color:var(--ink3);font-size:10.5px;font-variant-numeric:tabular-nums}
+.chip:hover .chip-l{color:var(--accent)}
+
+/* ---- index ---- */
+.index{columns:4 168px;column-gap:26px;margin-top:4px}
+.ix{break-inside:avoid;display:flex;justify-content:space-between;gap:8px;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;padding:2.5px 0;
+    border-bottom:1px dotted var(--rule);text-decoration:none;color:var(--ink2)}
+.ix:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.ix b{font-weight:400;color:var(--ink)}
+.ix:hover b{color:var(--accent)}
+.ix span{color:var(--ink3);font-variant-numeric:tabular-nums;flex:none}
+
+/* ---- feature blocks ---- */
+.feat{border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);
+      padding:18px 20px 6px;margin-bottom:14px}
+.feat-hd{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin-bottom:7px}
+.feat-hd h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.015em}
+.kind{font-family:"IBM Plex Sans",sans-serif;font-size:9.5px;letter-spacing:.11em;
+      text-transform:uppercase;font-weight:600;border:1px solid;border-radius:2px;
+      padding:1.5px 6px;white-space:nowrap}
+.kind.core{color:var(--accent);border-color:var(--accent)}
+.kind.display{color:var(--green);border-color:var(--green)}
+.kind.hardware{color:var(--blue);border-color:var(--blue)}
+.kind.security{color:var(--amber);border-color:var(--amber)}
+.kind.demo{color:var(--violet);border-color:var(--violet)}
+.kind.disabled{color:var(--red);border-color:var(--red)}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);
+     background:var(--accent-bg);border-radius:2px;padding:1px 6px;white-space:nowrap}
+.tot{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:12px;
+     color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.blurb{margin:0 0 13px;color:var(--ink2);font-size:14.5px;max-width:66ch}
+.strip{position:relative;height:9px;background:var(--sunk);border-radius:1px;
+       margin-bottom:4px;overflow:hidden}
+.strip i{position:absolute;top:0;bottom:0;border-radius:1px;background:var(--ink3)}
+.strip.core i{background:var(--accent)} .strip.display i{background:var(--green)}
+.strip.hardware i{background:var(--blue)} .strip.security i{background:var(--amber)}
+.strip.demo i{background:var(--violet)} .strip.disabled i{background:var(--red)}
+.scale{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;
+       font-size:9.5px;color:var(--ink3);margin-bottom:12px;letter-spacing:.02em}
+.parts{width:100%;border-collapse:collapse;font-size:13.5px;min-width:0}
+.parts td{padding:6px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.parts tr:last-child td{border-bottom:0}
+.parts td.pw{width:38%;color:var(--ink);padding-right:14px}
+.parts td.pl{width:22%;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+             color:var(--accent);font-variant-numeric:tabular-nums;padding-right:14px}
+.parts td.ps{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink3);
+             word-break:break-word}
+.parts td.ps a{color:var(--ink3);text-decoration:none}
+.parts td.ps a:hover{color:var(--accent);text-decoration:underline}
+@media (max-width:640px){
+  .parts td.pw,.parts td.pl{width:auto}
+  .parts tr{display:grid;grid-template-columns:1fr;padding:7px 0;
+            border-bottom:1px solid var(--rule)}
+  .parts td{border-bottom:0;padding:1px 0}
+}
+
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);
+       color:var(--ink3);font-size:12.5px;font-family:"IBM Plex Sans",sans-serif;
+       display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:620px){
+  .sec{grid-template-columns:1fr;gap:0}
+  .sec-n{padding:0 0 3px}
+  .index{columns:2 140px}
+}
+</style>
+<div class="wrap">
+<header class="top">
+<p class="eyebrow">AT89S52 &middot; 11.0592 MHz &middot; UGEA2633 Topic 2</p>
+<h1>Display Board Function Map</h1>
+<p class="lede">Find any feature &mdash; the interrupt, the prank, the password lock &mdash; and the exact lines it occupies in <code>output_commented.asm</code>. This is the display half of the two-board calculator: no keypad, no arithmetic, it receives the equation and the answer over one wire and puts them on the LCD. Every line number below is that file&rsquo;s.</p>
+<div class="stats">
+<div class="stat"><b>17</b><span>features</span></div>
+<div class="stat"><b>62</b><span>sections</span></div>
+<div class="stat"><b>354</b><span>labels</span></div>
+<div class="stat"><b>28</b><span>commands</span></div>
+<div class="stat"><b>1916</b><span>lines</span></div>
+<div class="stat"><b>2611</b><span>bytes of code</span></div>
+</div></header>
+<div class="tools"><div class="search">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg>
+<input id="q" type="search" placeholder="Filter by routine, section or protocol byte... try PW_LOCK, scroll, or 00DH" aria-label="Filter">
+<span class="hint">press /</span>
+</div></div>
+<p id="empty">Nothing matches that. Try a shorter word.</p>
+<section data-group>
+<h2>By feature &mdash; where each one lives</h2>
+<p class="h2note">No feature is one block of code. Each is scattered across the file: its constants near the top, its routine in the middle, its text at the bottom. The bar under each name is the whole 1916-line file drawn to scale, with this feature&rsquo;s lines marked. The blue tag is its Ctrl-F handle: search it in the .asm to jump straight there.</p>
+<div class="feat" data-search="serial interrupt hardware the only interrupt this board uses. fires on every byte off the wire, drops it in the ring buffer and returns - it never touches the lcd. ##interrupt the interrupt handler uart set-up (9600 baud) ring buffer read ring buffer constants baud constants ser_isr si_rx ser_room ser_out ser_init ser_get sg_have get_byte gb_ser ser_ring ser_mask ser_head ser_tail ser_reload ser_tmod ser_scon">
+<div class="feat-hd"><h3>Serial interrupt</h3><code class="tag">##interrupt</code><span class="kind hardware">hardware</span><span class="tot">67 lines</span></div>
+<p class="blurb">The only interrupt this board uses. Fires on every byte off the wire, drops it in the ring buffer and returns - it never touches the LCD.</p>
+<div class="strip hardware" aria-hidden="true"><i style="left:6.889%;width:0.450%"></i><i style="left:7.516%;width:0.450%"></i><i style="left:16.910%;width:0.450%"></i><i style="left:64.040%;width:0.522%"></i><i style="left:65.031%;width:1.357%"></i><i style="left:66.754%;width:0.835%"></i><i style="left:68.058%;width:0.450%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">The interrupt handler</td><td class="pl">1247&ndash;1272</td><td class="ps"><a href="#L1240">SER_ISR</a>, <a href="#L1240">SI_RX</a>, <a href="#L1240">SER_ROOM</a>, <a href="#L1240">SER_OUT</a></td></tr>
+<tr><td class="pw">UART set-up (9600 baud)</td><td class="pl">1228&ndash;1237</td><td class="ps"><a href="#L1222">SER_INIT</a></td></tr>
+<tr><td class="pw">Ring buffer read</td><td class="pl">1280&ndash;1295, 1305&ndash;1312</td><td class="ps"><a href="#L1275">SER_GET</a>, <a href="#L1275">SG_HAVE</a>, <a href="#L1298">GET_BYTE</a>, <a href="#L1298">GB_SER</a></td></tr>
+<tr><td class="pw">Ring buffer constants</td><td class="pl">145&ndash;146, 325&ndash;326</td><td class="ps"><a href="#L138">SER_RING</a>, <a href="#L138">SER_MASK</a>, <a href="#L308">SER_HEAD</a>, <a href="#L308">SER_TAIL</a></td></tr>
+<tr><td class="pw">Baud constants</td><td class="pl">133&ndash;135</td><td class="ps"><a href="#L126">SER_RELOAD</a>, <a href="#L126">SER_TMOD</a>, <a href="#L126">SER_SCON</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="the prank demo the fake system error with a loading bar, then gotcha. triggered by byte 01ah. it blocks the whole board until a key is pressed. ##prank the animation itself bar-fill lookup table the four bar characters its three messages trigger byte joke_demo pd_step pd_bar pd_cell pd_edge pd_full pd_put joke_wait bartab ch_bar1 ch_bar3 ch_bar5 ch_bar7 msg_prank1 msg_prank2 msg_prank3 rx_joke">
+<div class="feat-hd"><h3>The prank</h3><code class="tag">##prank</code><span class="kind demo">demo</span><span class="tot">59 lines</span></div>
+<p class="blurb">The fake SYSTEM ERROR with a loading bar, then GOTCHA. Triggered by byte 01AH. It blocks the whole board until a key is pressed.</p>
+<div class="strip demo" aria-hidden="true"><i style="left:10.334%;width:0.450%"></i><i style="left:13.361%;width:0.450%"></i><i style="left:86.273%;width:2.505%"></i><i style="left:97.390%;width:0.450%"></i><i style="left:99.687%;width:0.313%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">The animation itself</td><td class="pl">1654&ndash;1701</td><td class="ps"><a href="#L1646">JOKE_DEMO</a>, <a href="#L1646">PD_STEP</a>, <a href="#L1646">PD_BAR</a>, <a href="#L1646">PD_CELL</a>, <a href="#L1646">PD_EDGE</a>, <a href="#L1646">PD_FULL</a>, <a href="#L1646">PD_PUT</a>, <a href="#L1646">JOKE_WAIT</a></td></tr>
+<tr><td class="pw">Bar-fill lookup table</td><td class="pl">1867</td><td class="ps"><a href="#L1860">BARTAB</a></td></tr>
+<tr><td class="pw">The four bar characters</td><td class="pl">257&ndash;260</td><td class="ps"><a href="#L248">CH_BAR1</a>, <a href="#L248">CH_BAR3</a>, <a href="#L248">CH_BAR5</a>, <a href="#L248">CH_BAR7</a></td></tr>
+<tr><td class="pw">Its three messages</td><td class="pl">1911&ndash;1915</td><td class="ps"><a href="#L1880">MSG_PRANK1</a>, <a href="#L1880">MSG_PRANK2</a>, <a href="#L1880">MSG_PRANK3</a></td></tr>
+<tr><td class="pw">Trigger byte</td><td class="pl">199</td><td class="ps"><a href="#L173">RX_JOKE</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="password lock security the 4-digit lock screen. it owns the display while it runs and tells the input board to hold, so key presses are not counted as an equation. ##password the lock screen waiting for a key drawing the **** field checking the digits saving / testing the setting the password itself its messages state and buffer trigger bytes pw_lock pw_ask pw_key pw_digit pw_store pw_ok pw_cheer pw_getkey pwg_loop pwg_done pw_show pws_loop pws_star pws_put pw_check pw_cmp pw_fail pw_save pw_test pw_test_no pw_toggle pw_tog_end pw_code msg_pw1 msg_pwbad msg_pwok msg_welcome msg_pwon msg_pwoff msg_pwdis msg_pwlock msg_pwwait pw_buf pw_tries pw_state pw_mirror pw_bit_on pw_default rx_lock rx_pwtog rx_badpw">
+<div class="feat-hd"><h3>Password lock</h3><code class="tag">##password</code><span class="kind security">security</span><span class="tot">159 lines</span></div>
+<p class="blurb">The 4-digit lock screen. It owns the display while it runs and tells the input board to hold, so key presses are not counted as an equation.</p>
+<div class="strip security" aria-hidden="true"><i style="left:9.969%;width:0.450%"></i><i style="left:16.754%;width:0.450%"></i><i style="left:17.797%;width:0.450%"></i><i style="left:48.956%;width:1.148%"></i><i style="left:50.626%;width:3.392%"></i><i style="left:54.436%;width:0.522%"></i><i style="left:55.219%;width:0.992%"></i><i style="left:56.628%;width:1.044%"></i><i style="left:98.800%;width:0.522%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">The lock screen</td><td class="pl">971&ndash;1035</td><td class="ps"><a href="#L963">PW_LOCK</a>, <a href="#L963">PW_ASK</a>, <a href="#L963">PW_KEY</a>, <a href="#L963">PW_DIGIT</a>, <a href="#L963">PW_STORE</a>, <a href="#L963">PW_OK</a>, <a href="#L963">PW_CHEER</a></td></tr>
+<tr><td class="pw">Waiting for a key</td><td class="pl">1044&ndash;1053</td><td class="ps"><a href="#L1038">PW_GETKEY</a>, <a href="#L1038">PWG_LOOP</a>, <a href="#L1038">PWG_DONE</a></td></tr>
+<tr><td class="pw">Drawing the **** field</td><td class="pl">1059&ndash;1077</td><td class="ps"><a href="#L1056">PW_SHOW</a>, <a href="#L1056">PWS_LOOP</a>, <a href="#L1056">PWS_STAR</a>, <a href="#L1056">PWS_PUT</a></td></tr>
+<tr><td class="pw">Checking the digits</td><td class="pl">1086&ndash;1105</td><td class="ps"><a href="#L1080">PW_CHECK</a>, <a href="#L1080">PW_CMP</a>, <a href="#L1080">PW_FAIL</a></td></tr>
+<tr><td class="pw">Saving / testing the setting</td><td class="pl">939&ndash;960</td><td class="ps"><a href="#L932">PW_SAVE</a>, <a href="#L932">PW_TEST</a>, <a href="#L932">PW_TEST_NO</a>, <a href="#L932">PW_TOGGLE</a>, <a href="#L932">PW_TOG_END</a></td></tr>
+<tr><td class="pw">The password itself</td><td class="pl">1903</td><td class="ps"><a href="#L1880">PW_CODE</a></td></tr>
+<tr><td class="pw">Its messages</td><td class="pl">1894&ndash;1902</td><td class="ps"><a href="#L1880">MSG_PW1</a>, <a href="#L1880">MSG_PWBAD</a>, <a href="#L1880">MSG_PWOK</a>, <a href="#L1880">MSG_WELCOME</a>, <a href="#L1880">MSG_PWON</a>, <a href="#L1880">MSG_PWOFF</a>, <a href="#L1880">MSG_PWDIS</a>, <a href="#L1880">MSG_PWLOCK</a>, <a href="#L1880">MSG_PWWAIT</a></td></tr>
+<tr><td class="pw">State and buffer</td><td class="pl">322&ndash;323, 342&ndash;347</td><td class="ps"><a href="#L308">PW_BUF</a>, <a href="#L308">PW_TRIES</a>, <a href="#L335">PW_STATE</a>, <a href="#L335">PW_MIRROR</a>, <a href="#L335">PW_BIT_ON</a>, <a href="#L335">PW_DEFAULT</a></td></tr>
+<tr><td class="pw">Trigger bytes</td><td class="pl">192&ndash;196</td><td class="ps"><a href="#L173">RX_LOCK</a>, <a href="#L173">RX_PWTOG</a>, <a href="#L173">RX_BADPW</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="lockout countdown security after three wrong attempts, a 5-second countdown drawn on the lcd with the yellow led blinking. the count sits in pw_state so a reset cannot dodge it. ##lockout the countdown how long it lasts pw_lockout pw_serve pwl_sec pwl_txt pwl_num pwl_ones pw_lock_secs">
+<div class="feat-hd"><h3>Lockout countdown</h3><code class="tag">##lockout</code><span class="kind security">security</span><span class="tot">48 lines</span></div>
+<p class="blurb">After three wrong attempts, a 5-second countdown drawn on the LCD with the yellow LED blinking. The count sits in PW_STATE so a reset cannot dodge it.</p>
+<div class="strip security" aria-hidden="true"><i style="left:18.111%;width:0.450%"></i><i style="left:58.090%;width:2.453%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">The countdown</td><td class="pl">1114&ndash;1160</td><td class="ps"><a href="#L1108">PW_LOCKOUT</a>, <a href="#L1108">PW_SERVE</a>, <a href="#L1108">PWL_SEC</a>, <a href="#L1108">PWL_TXT</a>, <a href="#L1108">PWL_NUM</a>, <a href="#L1108">PWL_ONES</a></td></tr>
+<tr><td class="pw">How long it lasts</td><td class="pl">348</td><td class="ps"><a href="#L335">PW_LOCK_SECS</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="scrolling a long answer display a result longer than 16 characters scrolls. manual scrolling is driven by two protocol bytes; automatic scrolling steps every 250 laps of the main loop. ##scroll manual left / right the automatic timer how far it may scroll painting the window position variables mode + tick constants scroll speed trigger bytes rx_left rx_l_wrap rx_right rx_r_inc rx_s_show rx_s_end tick_scroll ts_menu ts_mode ts_step ts_draw ts_end calc_scrmax cs_store render_out ro_loop ro_text ro_put view_pos scr_max scr_mode tick scr_manual scr_auto scroll_tick rx_scrl rx_scrr rx_manual rx_auto">
+<div class="feat-hd"><h3>Scrolling a long answer</h3><code class="tag">##scroll</code><span class="kind display">display</span><span class="tot">81 lines</span></div>
+<p class="blurb">A result longer than 16 characters scrolls. Manual scrolling is driven by two protocol bytes; automatic scrolling steps every 250 laps of the main loop.</p>
+<div class="strip display" aria-hidden="true"><i style="left:8.612%;width:0.450%"></i><i style="left:9.551%;width:0.450%"></i><i style="left:11.639%;width:0.450%"></i><i style="left:15.292%;width:0.450%"></i><i style="left:15.762%;width:0.450%"></i><i style="left:19.154%;width:0.450%"></i><i style="left:46.973%;width:1.044%"></i><i style="left:61.013%;width:1.148%"></i><i style="left:76.044%;width:0.450%"></i><i style="left:76.827%;width:1.096%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">Manual left / right</td><td class="pl">901&ndash;920</td><td class="ps"><a href="#L895">RX_LEFT</a>, <a href="#L895">RX_L_WRAP</a>, <a href="#L895">RX_RIGHT</a>, <a href="#L895">RX_R_INC</a>, <a href="#L895">RX_S_SHOW</a>, <a href="#L895">RX_S_END</a></td></tr>
+<tr><td class="pw">The automatic timer</td><td class="pl">1170&ndash;1191</td><td class="ps"><a href="#L1163">TICK_SCROLL</a>, <a href="#L1163">TS_MENU</a>, <a href="#L1163">TS_MODE</a>, <a href="#L1163">TS_STEP</a>, <a href="#L1163">TS_DRAW</a>, <a href="#L1163">TS_END</a></td></tr>
+<tr><td class="pw">How far it may scroll</td><td class="pl">1458&ndash;1464</td><td class="ps"><a href="#L1453">CALC_SCRMAX</a>, <a href="#L1453">CS_STORE</a></td></tr>
+<tr><td class="pw">Painting the window</td><td class="pl">1473&ndash;1493</td><td class="ps"><a href="#L1467">RENDER_OUT</a>, <a href="#L1467">RO_LOOP</a>, <a href="#L1467">RO_TEXT</a>, <a href="#L1467">RO_PUT</a></td></tr>
+<tr><td class="pw">Position variables</td><td class="pl">294&ndash;296, 303</td><td class="ps"><a href="#L282">VIEW_POS</a>, <a href="#L282">SCR_MAX</a>, <a href="#L282">SCR_MODE</a>, <a href="#L282">TICK</a></td></tr>
+<tr><td class="pw">Mode + tick constants</td><td class="pl">224&ndash;225</td><td class="ps"><a href="#L218">SCR_MANUAL</a>, <a href="#L218">SCR_AUTO</a></td></tr>
+<tr><td class="pw">Scroll speed</td><td class="pl">368</td><td class="ps"><a href="#L351">SCROLL_TICK</a></td></tr>
+<tr><td class="pw">Trigger bytes</td><td class="pl">166&ndash;167, 184&ndash;185</td><td class="ps"><a href="#L149">RX_SCRL</a>, <a href="#L149">RX_SCRR</a>, <a href="#L173">RX_MANUAL</a>, <a href="#L173">RX_AUTO</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="custom characters display eight shapes the hd44780 does not have, loaded into its cgram at start-up: a root sign, a raised 2, four bar fills, a smile and a heart. ##cgram loading them into the lcd the pixel patterns their character codes cgram command lcd_cgram cg_loop cg_data ch_sqrt ch_sq2 ch_bar1 ch_bar3 ch_bar5 ch_bar7 ch_smile ch_heart cmd_cgram">
+<div class="feat-hd"><h3>Custom characters</h3><code class="tag">##cgram</code><span class="kind display">display</span><span class="tot">30 lines</span></div>
+<p class="blurb">Eight shapes the HD44780 does not have, loaded into its CGRAM at start-up: a root sign, a raised 2, four bar fills, a smile and a heart.</p>
+<div class="strip display" aria-hidden="true"><i style="left:12.526%;width:0.450%"></i><i style="left:13.257%;width:0.450%"></i><i style="left:92.902%;width:0.626%"></i><i style="left:97.495%;width:0.470%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">Loading them into the LCD</td><td class="pl">1781&ndash;1792</td><td class="ps"><a href="#L1752">LCD_CGRAM</a>, <a href="#L1752">CG_LOOP</a></td></tr>
+<tr><td class="pw">The pixel patterns</td><td class="pl">1869&ndash;1877</td><td class="ps"><a href="#L1860">CG_DATA</a></td></tr>
+<tr><td class="pw">Their character codes</td><td class="pl">255&ndash;262</td><td class="ps"><a href="#L248">CH_SQRT</a>, <a href="#L248">CH_SQ2</a>, <a href="#L248">CH_BAR1</a>, <a href="#L248">CH_BAR3</a>, <a href="#L248">CH_BAR5</a>, <a href="#L248">CH_BAR7</a>, <a href="#L248">CH_SMILE</a>, <a href="#L248">CH_HEART</a></td></tr>
+<tr><td class="pw">CGRAM command</td><td class="pl">241</td><td class="ps"><a href="#L228">CMD_CGRAM</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="lcd low-level driver hardware the only code in the file that moves the lcd pins. everything on screen goes through these three routines. ##lcd write a command / a character power-on init sequence port set-up 1-line / 2-line switching pin names command codes lcd_wcmd lcd_wdata lcd_spaces lcd_init port_init lcd_one lcd_two lcd_n_set lcd_n_same lcd_bus lcd_rs lcd_rw lcd_en cmd_func cmd_func1 cmd_on cmd_entry cmd_clear line1 line2">
+<div class="feat-hd"><h3>LCD low-level driver</h3><code class="tag">##lcd</code><span class="kind hardware">hardware</span><span class="tot">74 lines</span></div>
+<p class="blurb">The only code in the file that moves the LCD pins. Everything on screen goes through these three routines.</p>
+<div class="strip hardware" aria-hidden="true"><i style="left:5.898%;width:0.450%"></i><i style="left:6.263%;width:0.450%"></i><i style="left:12.213%;width:0.470%"></i><i style="left:89.196%;width:0.835%"></i><i style="left:91.754%;width:1.096%"></i><i style="left:94.050%;width:1.253%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">Write a command / a character</td><td class="pl">1803&ndash;1826</td><td class="ps"><a href="#L1795">LCD_WCMD</a>, <a href="#L1795">LCD_WDATA</a>, <a href="#L1795">LCD_SPACES</a></td></tr>
+<tr><td class="pw">Power-on init sequence</td><td class="pl">1764&ndash;1779</td><td class="ps"><a href="#L1752">LCD_INIT</a></td></tr>
+<tr><td class="pw">Port set-up</td><td class="pl">1759&ndash;1762</td><td class="ps"><a href="#L1752">PORT_INIT</a></td></tr>
+<tr><td class="pw">1-line / 2-line switching</td><td class="pl">1710&ndash;1725</td><td class="ps"><a href="#L1704">LCD_ONE</a>, <a href="#L1704">LCD_TWO</a>, <a href="#L1704">LCD_N_SET</a>, <a href="#L1704">LCD_N_SAME</a></td></tr>
+<tr><td class="pw">Pin names</td><td class="pl">114, 121&ndash;123</td><td class="ps"><a href="#L106">LCD_BUS</a>, <a href="#L106">LCD_RS</a>, <a href="#L106">LCD_RW</a>, <a href="#L106">LCD_EN</a></td></tr>
+<tr><td class="pw">Command codes</td><td class="pl">235&ndash;243</td><td class="ps"><a href="#L228">CMD_FUNC</a>, <a href="#L228">CMD_FUNC1</a>, <a href="#L228">CMD_ON</a>, <a href="#L228">CMD_ENTRY</a>, <a href="#L228">CMD_CLEAR</a>, <a href="#L228">LINE1</a>, <a href="#L228">LINE2</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="the four leds hardware red on any error, yellow while waiting for the answer, green on a good result, blue whenever the board has power. all active high. ##led error / success blinks how long each holds pin names trigger bytes error_signal es_loop success_signal ss_loop err_hold ok_hold led_bus led_error led_wait led_ok led_power rx_waiton rx_waitoff rx_okled">
+<div class="feat-hd"><h3>The four LEDs</h3><code class="tag">##led</code><span class="kind hardware">hardware</span><span class="tot">28 lines</span></div>
+<p class="blurb">Red on any error, yellow while waiting for the answer, green on a good result, blue whenever the board has power. All active HIGH.</p>
+<div class="strip hardware" aria-hidden="true"><i style="left:5.950%;width:0.450%"></i><i style="left:9.812%;width:0.450%"></i><i style="left:18.633%;width:0.450%"></i><i style="left:90.553%;width:0.731%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">Error / success blinks</td><td class="pl">1736&ndash;1749</td><td class="ps"><a href="#L1728">ERROR_SIGNAL</a>, <a href="#L1728">ES_LOOP</a>, <a href="#L1728">SUCCESS_SIGNAL</a>, <a href="#L1728">SS_LOOP</a></td></tr>
+<tr><td class="pw">How long each holds</td><td class="pl">358&ndash;359</td><td class="ps"><a href="#L351">ERR_HOLD</a>, <a href="#L351">OK_HOLD</a></td></tr>
+<tr><td class="pw">Pin names</td><td class="pl">115&ndash;120</td><td class="ps"><a href="#L106">LED_BUS</a>, <a href="#L106">LED_ERROR</a>, <a href="#L106">LED_WAIT</a>, <a href="#L106">LED_OK</a>, <a href="#L106">LED_POWER</a></td></tr>
+<tr><td class="pw">Trigger bytes</td><td class="pl">189&ndash;194</td><td class="ps"><a href="#L173">RX_WAITON</a>, <a href="#L173">RX_WAITOFF</a>, <a href="#L173">RX_OKLED</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="delay routines hardware nested djnz loops, no timer. ms_loops is the calibration: 20 for the real 11.0592 mhz board, 1 for the simulator - and it must match the input board. ##delay the three delays calibration constants delay_50us d50_loop delay_2ms d2_out d2_in delay_ms dms_out dms_in delay_500ms ms_loops us50_loops ms2_loops">
+<div class="feat-hd"><h3>Delay routines</h3><code class="tag">##delay</code><span class="kind hardware">hardware</span><span class="tot">25 lines</span></div>
+<p class="blurb">Nested DJNZ loops, no timer. MS_LOOPS is the calibration: 20 for the real 11.0592 MHz board, 1 for the simulator - and it must match the input board.</p>
+<div class="strip hardware" aria-hidden="true"><i style="left:18.789%;width:0.450%"></i><i style="left:95.772%;width:1.148%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">The three delays</td><td class="pl">1836&ndash;1857</td><td class="ps"><a href="#L1829">DELAY_50US</a>, <a href="#L1829">D50_LOOP</a>, <a href="#L1829">DELAY_2MS</a>, <a href="#L1829">D2_OUT</a>, <a href="#L1829">D2_IN</a>, <a href="#L1829">DELAY_MS</a>, <a href="#L1829">DMS_OUT</a>, <a href="#L1829">DMS_IN</a>, <a href="#L1829">DELAY_500MS</a></td></tr>
+<tr><td class="pw">Calibration constants</td><td class="pl">361&ndash;363</td><td class="ps"><a href="#L351">MS_LOOPS</a>, <a href="#L351">US50_LOOPS</a>, <a href="#L351">MS2_LOOPS</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="showing the equation display the top row. only the last 15 characters are shown, so a long equation slides left as it is typed; column 16 holds the cursor block. ##equation painting the top row adding a character handling a printable byte backspace the buffer trigger bytes show_equation show_eq_final se_start se_from_zero se_pad se_write se_cursor se_done eq_append ea_room rx_print rx_p_ans rx_p_eq rx_p_new rx_p_fresh rx_p_add rx_p_done rx_p_full rx_rubout rx_rb_end eq_buf eq_max eq_len eq_win rx_start rx_back">
+<div class="feat-hd"><h3>Showing the equation</h3><code class="tag">##equation</code><span class="kind display">display</span><span class="tot">109 lines</span></div>
+<p class="blurb">The top row. Only the last 15 characters are shown, so a long equation slides left as it is typed; column 16 holds the cursor block.</p>
+<div class="strip display" aria-hidden="true"><i style="left:8.038%;width:0.450%"></i><i style="left:8.403%;width:0.450%"></i><i style="left:12.735%;width:0.450%"></i><i style="left:15.188%;width:0.450%"></i><i style="left:16.441%;width:0.450%"></i><i style="left:33.507%;width:2.505%"></i><i style="left:36.378%;width:0.450%"></i><i style="left:69.937%;width:0.678%"></i><i style="left:72.286%;width:1.827%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">Painting the top row</td><td class="pl">1386&ndash;1420</td><td class="ps"><a href="#L1378">SHOW_EQUATION</a>, <a href="#L1378">SHOW_EQ_FINAL</a>, <a href="#L1378">SE_START</a>, <a href="#L1378">SE_FROM_ZERO</a>, <a href="#L1378">SE_PAD</a>, <a href="#L1378">SE_WRITE</a>, <a href="#L1378">SE_CURSOR</a>, <a href="#L1378">SE_DONE</a></td></tr>
+<tr><td class="pw">Adding a character</td><td class="pl">1341&ndash;1353</td><td class="ps"><a href="#L1336">EQ_APPEND</a>, <a href="#L1336">EA_ROOM</a></td></tr>
+<tr><td class="pw">Handling a printable byte</td><td class="pl">643&ndash;690</td><td class="ps"><a href="#L636">RX_PRINT</a>, <a href="#L636">RX_P_ANS</a>, <a href="#L636">RX_P_EQ</a>, <a href="#L636">RX_P_NEW</a>, <a href="#L636">RX_P_FRESH</a>, <a href="#L636">RX_P_ADD</a>, <a href="#L636">RX_P_DONE</a>, <a href="#L636">RX_P_FULL</a></td></tr>
+<tr><td class="pw">Backspace</td><td class="pl">698&ndash;704</td><td class="ps"><a href="#L693">RX_RUBOUT</a>, <a href="#L693">RX_RB_END</a></td></tr>
+<tr><td class="pw">The buffer</td><td class="pl">245, 292, 316&ndash;317</td><td class="ps"><a href="#L308">EQ_BUF</a>, <a href="#L308">EQ_MAX</a>, <a href="#L282">EQ_LEN</a>, <a href="#L228">EQ_WIN</a></td></tr>
+<tr><td class="pw">Trigger bytes</td><td class="pl">155, 162</td><td class="ps"><a href="#L149">RX_START</a>, <a href="#L149">RX_BACK</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="showing the answer display the bottom row, and the decision that lights green or red. an answer beginning err is the only error signal the input board sends. ##answer answer complete start collecting it adding a character is it an error? squeezing it onto one line the buffer trigger bytes rx_ansend rx_a_ok rx_a_two rx_a_led rx_a_bad rx_ansbegin out_char oc_room is_error ie_no eq_append_ans eaa_fits eaa_copy eaa_nofit out_buf out_max out_len rx_result rx_end">
+<div class="feat-hd"><h3>Showing the answer</h3><code class="tag">##answer</code><span class="kind display">display</span><span class="tot">93 lines</span></div>
+<p class="blurb">The bottom row, and the decision that lights green or red. An answer beginning ERR is the only error signal the input board sends.</p>
+<div class="strip display" aria-hidden="true"><i style="left:8.090%;width:0.450%"></i><i style="left:8.559%;width:0.450%"></i><i style="left:15.240%;width:0.450%"></i><i style="left:16.597%;width:0.450%"></i><i style="left:37.213%;width:0.450%"></i><i style="left:42.432%;width:1.566%"></i><i style="left:44.415%;width:1.148%"></i><i style="left:74.478%;width:0.574%"></i><i style="left:78.392%;width:0.939%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">Answer complete</td><td class="pl">814&ndash;843</td><td class="ps"><a href="#L806">RX_ANSEND</a>, <a href="#L806">RX_A_OK</a>, <a href="#L806">RX_A_TWO</a>, <a href="#L806">RX_A_LED</a>, <a href="#L806">RX_A_BAD</a></td></tr>
+<tr><td class="pw">Start collecting it</td><td class="pl">714&ndash;720</td><td class="ps"><a href="#L707">RX_ANSBEGIN</a></td></tr>
+<tr><td class="pw">Adding a character</td><td class="pl">1428&ndash;1438</td><td class="ps"><a href="#L1423">OUT_CHAR</a>, <a href="#L1423">OC_ROOM</a></td></tr>
+<tr><td class="pw">Is it an error?</td><td class="pl">1503&ndash;1520</td><td class="ps"><a href="#L1496">IS_ERROR</a>, <a href="#L1496">IE_NO</a></td></tr>
+<tr><td class="pw">Squeezing it onto one line</td><td class="pl">852&ndash;873</td><td class="ps"><a href="#L846">EQ_APPEND_ANS</a>, <a href="#L846">EAA_FITS</a>, <a href="#L846">EAA_COPY</a>, <a href="#L846">EAA_NOFIT</a></td></tr>
+<tr><td class="pw">The buffer</td><td class="pl">293, 319&ndash;320</td><td class="ps"><a href="#L308">OUT_BUF</a>, <a href="#L308">OUT_MAX</a>, <a href="#L282">OUT_LEN</a></td></tr>
+<tr><td class="pw">Trigger bytes</td><td class="pl">156, 165</td><td class="ps"><a href="#L149">RX_RESULT</a>, <a href="#L149">RX_END</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="menus and notes display a note or a menu borrows the screen, then hands it back. save_state is what makes the half-typed equation reappear afterwards. ##menu starting one finishing one closing a menu remembering the state the title line showing a one-line note trigger bytes rx_notebegin rx_menubegin rx_menulist rx_noteend rne_menu rx_mclosed rxm_end menu_abandon ma_title ma_do ma_end save_rxstate srs_1 srs_2 srs_3 save_state show_title sht_loop sht_pad sht_end title_char tc_room title_buf title_max title_len rx_note rx_note1 rx_note2 rx_menu1 rx_msep rx_mclose">
+<div class="feat-hd"><h3>Menus and notes</h3><code class="tag">##menu</code><span class="kind display">display</span><span class="tot">105 lines</span></div>
+<p class="blurb">A note or a menu borrows the screen, then hands it back. SAVE_STATE is what makes the half-typed equation reappear afterwards.</p>
+<div class="strip display" aria-hidden="true"><i style="left:8.194%;width:0.450%"></i><i style="left:8.716%;width:0.450%"></i><i style="left:15.866%;width:0.450%"></i><i style="left:17.067%;width:0.450%"></i><i style="left:37.630%;width:1.044%"></i><i style="left:39.092%;width:0.783%"></i><i style="left:40.397%;width:1.514%"></i><i style="left:48.382%;width:0.450%"></i><i style="left:70.877%;width:0.887%"></i><i style="left:75.104%;width:0.574%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">Starting one</td><td class="pl">722&ndash;741</td><td class="ps"><a href="#L707">RX_NOTEBEGIN</a>, <a href="#L707">RX_MENUBEGIN</a>, <a href="#L707">RX_MENULIST</a></td></tr>
+<tr><td class="pw">Finishing one</td><td class="pl">750&ndash;764</td><td class="ps"><a href="#L744">RX_NOTEEND</a>, <a href="#L744">RNE_MENU</a></td></tr>
+<tr><td class="pw">Closing a menu</td><td class="pl">775&ndash;791</td><td class="ps"><a href="#L767">RX_MCLOSED</a>, <a href="#L767">RXM_END</a>, <a href="#L767">MENU_ABANDON</a>, <a href="#L767">MA_TITLE</a>, <a href="#L767">MA_DO</a>, <a href="#L767">MA_END</a></td></tr>
+<tr><td class="pw">Remembering the state</td><td class="pl">305, 792&ndash;803</td><td class="ps"><a href="#L767">SAVE_RXSTATE</a>, <a href="#L767">SRS_1</a>, <a href="#L767">SRS_2</a>, <a href="#L767">SRS_3</a>, <a href="#L282">SAVE_STATE</a></td></tr>
+<tr><td class="pw">The title line</td><td class="pl">328&ndash;330, 1359&ndash;1375, 1440&ndash;1450</td><td class="ps"><a href="#L1356">SHOW_TITLE</a>, <a href="#L1356">SHT_LOOP</a>, <a href="#L1356">SHT_PAD</a>, <a href="#L1356">SHT_END</a>, <a href="#L1423">TITLE_CHAR</a>, <a href="#L1423">TC_ROOM</a>, <a href="#L308">TITLE_BUF</a>, <a href="#L308">TITLE_MAX</a>, <a href="#L308">TITLE_LEN</a></td></tr>
+<tr><td class="pw">Showing a one-line note</td><td class="pl">928&ndash;929</td><td class="ps"><a href="#L923">RX_NOTE</a></td></tr>
+<tr><td class="pw">Trigger bytes</td><td class="pl">158&ndash;163, 168</td><td class="ps"><a href="#L149">RX_NOTE1</a>, <a href="#L149">RX_NOTE2</a>, <a href="#L149">RX_MENU1</a>, <a href="#L149">RX_MSEP</a>, <a href="#L149">RX_MCLOSE</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="1-line / 2-line string demo demo the assignment&#x27;s display-a-string requirement: the same board driving the lcd in one-line and two-line mode, with custom characters in the text. ##strings the two demos their strings the row-count flag trigger bytes string_one string_two msg_1line msg_2line_a msg_2line_b f_1row rx_line1 rx_line2 rx_rows1 rx_rows2">
+<div class="feat-hd"><h3>1-line / 2-line string demo</h3><code class="tag">##strings</code><span class="kind demo">demo</span><span class="tot">21 lines</span></div>
+<p class="blurb">The assignment&#x27;s display-a-string requirement: the same board driving the LCD in one-line and two-line mode, with custom characters in the text.</p>
+<div class="strip demo" aria-hidden="true"><i style="left:9.656%;width:0.450%"></i><i style="left:10.230%;width:0.450%"></i><i style="left:14.509%;width:0.450%"></i><i style="left:85.177%;width:0.574%"></i><i style="left:99.374%;width:0.450%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">The two demos</td><td class="pl">1633&ndash;1643</td><td class="ps"><a href="#L1626">STRING_ONE</a>, <a href="#L1626">STRING_TWO</a></td></tr>
+<tr><td class="pw">Their strings</td><td class="pl">1905&ndash;1909</td><td class="ps"><a href="#L1880">MSG_1LINE</a>, <a href="#L1880">MSG_2LINE_A</a>, <a href="#L1880">MSG_2LINE_B</a></td></tr>
+<tr><td class="pw">The row-count flag</td><td class="pl">279</td><td class="ps"><a href="#L265">F_1ROW</a></td></tr>
+<tr><td class="pw">Trigger bytes</td><td class="pl">186&ndash;187, 197&ndash;198</td><td class="ps"><a href="#L173">RX_LINE1</a>, <a href="#L173">RX_LINE2</a>, <a href="#L173">RX_ROWS1</a>, <a href="#L173">RX_ROWS2</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="start-up and the banner core everything that runs once at power-on, in order, ending at the main loop. ##startup reset and vector table initialisation the 4-second banner the idle screen its two lines banner length stack main main main_warm main_ask main_open splash sp_wait idle_screen msg_home1 msg_home2 splash_time stack_top">
+<div class="feat-hd"><h3>Start-up and the banner</h3><code class="tag">##startup</code><span class="kind core">core</span><span class="tot">65 lines</span></div>
+<p class="blurb">Everything that runs once at power-on, in order, ending at the main loop.</p>
+<div class="strip core" aria-hidden="true"><i style="left:15.084%;width:0.450%"></i><i style="left:19.259%;width:0.450%"></i><i style="left:20.877%;width:2.244%"></i><i style="left:79.749%;width:0.939%"></i><i style="left:98.382%;width:0.450%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">Reset and vector table</td><td class="pl">401&ndash;428</td><td class="ps"><a href="#L394">MAIN</a></td></tr>
+<tr><td class="pw">Initialisation</td><td class="pl">401&ndash;443</td><td class="ps"><a href="#L394">MAIN</a>, <a href="#L394">MAIN_WARM</a>, <a href="#L394">MAIN_ASK</a>, <a href="#L394">MAIN_OPEN</a></td></tr>
+<tr><td class="pw">The 4-second banner</td><td class="pl">1529&ndash;1538</td><td class="ps"><a href="#L1523">SPLASH</a>, <a href="#L1523">SP_WAIT</a></td></tr>
+<tr><td class="pw">The idle screen</td><td class="pl">1540&ndash;1546</td><td class="ps"><a href="#L1523">IDLE_SCREEN</a></td></tr>
+<tr><td class="pw">Its two lines</td><td class="pl">1886&ndash;1887</td><td class="ps"><a href="#L1880">MSG_HOME1</a>, <a href="#L1880">MSG_HOME2</a></td></tr>
+<tr><td class="pw">Banner length</td><td class="pl">370</td><td class="ps"><a href="#L351">SPLASH_TIME</a></td></tr>
+<tr><td class="pw">Stack</td><td class="pl">290</td><td class="ps"><a href="#L282">STACK_TOP</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="main loop and dispatcher core take a byte if one is waiting; otherwise wait 1 ms and service the timers. the dispatcher turns one byte into one handler. ##mainloop the loop the dispatcher printable-range test rebuilding the screen printing a stored string the states clear everything new equation main_loop ml_dispatch ml_wake_draw ml_awake ml_d1 ml_print ml_ignore redraw rd_live rd_both rd_typing rd_wait1 rd_input show_prompt sp_two show_line1 show_line2 show_text st_next st_pad st_idle st_eq st_wait st_ans st_done st_menu st_title rx_state rx_clearall rx_neweq">
+<div class="feat-hd"><h3>Main loop and dispatcher</h3><code class="tag">##mainloop</code><span class="kind core">core</span><span class="tot">130 lines</span></div>
+<p class="blurb">Take a byte if one is waiting; otherwise wait 1 ms and service the timers. The dispatcher turns one byte into one handler.</p>
+<div class="strip core" aria-hidden="true"><i style="left:10.856%;width:0.450%"></i><i style="left:15.136%;width:0.450%"></i><i style="left:23.591%;width:0.450%"></i><i style="left:24.478%;width:0.992%"></i><i style="left:31.159%;width:0.574%"></i><i style="left:32.150%;width:0.887%"></i><i style="left:45.929%;width:0.626%"></i><i style="left:81.159%;width:1.618%"></i><i style="left:83.038%;width:0.450%"></i><i style="left:83.664%;width:1.044%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">The loop</td><td class="pl">453&ndash;459</td><td class="ps"><a href="#L446">MAIN_LOOP</a></td></tr>
+<tr><td class="pw">The dispatcher</td><td class="pl">470&ndash;488</td><td class="ps"><a href="#L462">ML_DISPATCH</a>, <a href="#L462">ML_WAKE_DRAW</a>, <a href="#L462">ML_AWAKE</a>, <a href="#L462">ML_D1</a></td></tr>
+<tr><td class="pw">Printable-range test</td><td class="pl">598&ndash;608</td><td class="ps"><a href="#L462">ML_PRINT</a>, <a href="#L462">ML_IGNORE</a></td></tr>
+<tr><td class="pw">Rebuilding the screen</td><td class="pl">1556&ndash;1586, 1592&ndash;1596</td><td class="ps"><a href="#L1549">REDRAW</a>, <a href="#L1549">RD_LIVE</a>, <a href="#L1549">RD_BOTH</a>, <a href="#L1549">RD_TYPING</a>, <a href="#L1549">RD_WAIT1</a>, <a href="#L1549">RD_INPUT</a>, <a href="#L1589">SHOW_PROMPT</a>, <a href="#L1589">SP_TWO</a></td></tr>
+<tr><td class="pw">Printing a stored string</td><td class="pl">1604&ndash;1623</td><td class="ps"><a href="#L1599">SHOW_LINE1</a>, <a href="#L1599">SHOW_LINE2</a>, <a href="#L1599">SHOW_TEXT</a>, <a href="#L1599">ST_NEXT</a>, <a href="#L1599">ST_PAD</a></td></tr>
+<tr><td class="pw">The states</td><td class="pl">209&ndash;215, 291</td><td class="ps"><a href="#L202">ST_IDLE</a>, <a href="#L202">ST_EQ</a>, <a href="#L202">ST_WAIT</a>, <a href="#L202">ST_ANS</a>, <a href="#L202">ST_DONE</a>, <a href="#L202">ST_MENU</a>, <a href="#L202">ST_TITLE</a>, <a href="#L282">RX_STATE</a></td></tr>
+<tr><td class="pw">Clear everything</td><td class="pl">881&ndash;892</td><td class="ps"><a href="#L876">RX_CLEARALL</a></td></tr>
+<tr><td class="pw">New equation</td><td class="pl">617&ndash;633</td><td class="ps"><a href="#L611">RX_NEWEQ</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="talking back to the input board core the second wire. three bytes only - hold, run, clear - so the other board knows when this screen has stopped belonging to the calculator. ##backwire sending a byte the three messages their codes transmit-done flag back_put bp_wait link_hold link_run link_clear bk_hold bk_run bk_clear f_txdone">
+<div class="feat-hd"><h3>Talking back to the input board</h3><code class="tag">##backwire</code><span class="kind core">core</span><span class="tot">17 lines</span></div>
+<p class="blurb">The second wire. Three bytes only - hold, run, clear - so the other board knows when this screen has stopped belonging to the calculator.</p>
+<div class="strip core" aria-hidden="true"><i style="left:9.342%;width:0.450%"></i><i style="left:14.248%;width:0.450%"></i><i style="left:68.894%;width:0.678%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">Sending a byte</td><td class="pl">1321&ndash;1324</td><td class="ps"><a href="#L1315">BACK_PUT</a>, <a href="#L1315">BP_WAIT</a></td></tr>
+<tr><td class="pw">The three messages</td><td class="pl">1326&ndash;1333</td><td class="ps"><a href="#L1315">LINK_HOLD</a>, <a href="#L1315">LINK_RUN</a>, <a href="#L1315">LINK_CLEAR</a></td></tr>
+<tr><td class="pw">Their codes</td><td class="pl">180&ndash;182</td><td class="ps"><a href="#L173">BK_HOLD</a>, <a href="#L173">BK_RUN</a>, <a href="#L173">BK_CLEAR</a></td></tr>
+<tr><td class="pw">Transmit-done flag</td><td class="pl">274</td><td class="ps"><a href="#L265">F_TXDONE</a></td></tr>
+</tbody></table></div>
+<div class="feat" data-search="power save disabled not reached. the first instruction is ret, so the counter below it never runs - auto-sleep moved to the input board, which owns the keypad. ##powersave the dead routine its constants the sleep flag tick_idle ti_end idle_limit_h idle_limit_l idle_lo idle_hi f_sleep">
+<div class="feat-hd"><h3>Power save</h3><code class="tag">##powersave</code><span class="kind disabled">disabled</span><span class="tot">23 lines</span></div>
+<p class="blurb">NOT REACHED. The first instruction is RET, so the counter below it never runs - auto-sleep moved to the input board, which owns the keypad.</p>
+<div class="strip disabled" aria-hidden="true"><i style="left:14.196%;width:0.450%"></i><i style="left:15.658%;width:0.450%"></i><i style="left:18.998%;width:0.450%"></i><i style="left:62.683%;width:0.939%"></i></div>
+<div class="scale"><span>line 1</span><span>1916</span></div>
+<table class="parts"><tbody>
+<tr><td class="pw">The dead routine</td><td class="pl">1202&ndash;1219</td><td class="ps"><a href="#L1194">TICK_IDLE</a>, <a href="#L1194">TI_END</a></td></tr>
+<tr><td class="pw">Its constants</td><td class="pl">301&ndash;302, 365&ndash;366</td><td class="ps"><a href="#L351">IDLE_LIMIT_H</a>, <a href="#L351">IDLE_LIMIT_L</a>, <a href="#L282">IDLE_LO</a>, <a href="#L282">IDLE_HI</a></td></tr>
+<tr><td class="pw">The sleep flag</td><td class="pl">273</td><td class="ps"><a href="#L265">F_SLEEP</a></td></tr>
+</tbody></table></div>
+</section>
+<section data-group>
+<h2>A byte arrives &mdash; what runs?</h2>
+<p class="h2note">The dispatcher in section 18 tests the received byte against this list in order. Anything from 20H to 7EH falls off the end and is printed as a character.</p>
+<div class="tblwrap"><table><thead><tr><th>Byte</th><th>Code</th><th>What it means</th><th>What runs</th><th>Line</th></tr></thead><tbody>
+<tr data-search="rx_lit 007h treat the next byte as text, whatever it is setb f_lit"><td class="byte"><b>RX_LIT</b></td><td class="hex">007H</td><td>Treat the next byte as text, whatever it is</td><td class="runs">SETB F_LIT</td><td class="num">486</td></tr>
+<tr data-search="rx_start 002h wipe everything, begin a new equation ljmp rx_neweq"><td class="byte"><b>RX_START</b></td><td class="hex">002H</td><td>Wipe everything, begin a new equation</td><td class="runs"><a href="#L611">RX_NEWEQ</a></td><td class="num">490</td></tr>
+<tr data-search="rx_result 003h an answer is coming - start collecting it ljmp rx_ansbegin"><td class="byte"><b>RX_RESULT</b></td><td class="hex">003H</td><td>An answer is coming - start collecting it</td><td class="runs"><a href="#L707">RX_ANSBEGIN</a></td><td class="num">493</td></tr>
+<tr data-search="rx_note1 005h a one-off message is coming clr f_menu ljmp rx_notebegin"><td class="byte"><b>RX_NOTE1</b></td><td class="hex">005H</td><td>A one-off message is coming</td><td class="runs">CLR F_MENU &rarr; <a href="#L707">RX_NOTEBEGIN</a></td><td class="num">496</td></tr>
+<tr data-search="rx_menu1 004h a menu is coming - title first ljmp rx_menubegin"><td class="byte"><b>RX_MENU1</b></td><td class="hex">004H</td><td>A menu is coming - title first</td><td class="runs"><a href="#L707">RX_MENUBEGIN</a></td><td class="num">500</td></tr>
+<tr data-search="rx_msep 00bh menu title done, the body starts here ljmp rx_menulist"><td class="byte"><b>RX_MSEP</b></td><td class="hex">00BH</td><td>Menu title done, the body starts here</td><td class="runs"><a href="#L707">RX_MENULIST</a></td><td class="num">503</td></tr>
+<tr data-search="rx_end 00dh the answer is complete - lay it out and judge it ljmp rx_ansend"><td class="byte"><b>RX_END</b></td><td class="hex">00DH</td><td>The answer is complete - lay it out and judge it</td><td class="runs"><a href="#L806">RX_ANSEND</a></td><td class="num">506</td></tr>
+<tr data-search="rx_note2 006h the note or menu is complete ljmp rx_noteend"><td class="byte"><b>RX_NOTE2</b></td><td class="hex">006H</td><td>The note or menu is complete</td><td class="runs"><a href="#L744">RX_NOTEEND</a></td><td class="num">509</td></tr>
+<tr data-search="rx_back 008h backspace the last character ljmp rx_rubout"><td class="byte"><b>RX_BACK</b></td><td class="hex">008H</td><td>Backspace the last character</td><td class="runs"><a href="#L693">RX_RUBOUT</a></td><td class="num">512</td></tr>
+<tr data-search="rx_clear 00ch clear everything, back to the banner ljmp rx_clearall"><td class="byte"><b>RX_CLEAR</b></td><td class="hex">00CH</td><td>Clear everything, back to the banner</td><td class="runs"><a href="#L876">RX_CLEARALL</a></td><td class="num">515</td></tr>
+<tr data-search="rx_scrl 00eh scroll the bottom line left ljmp rx_left"><td class="byte"><b>RX_SCRL</b></td><td class="hex">00EH</td><td>Scroll the bottom line left</td><td class="runs"><a href="#L895">RX_LEFT</a></td><td class="num">518</td></tr>
+<tr data-search="rx_scrr 00fh scroll the bottom line right ljmp rx_right"><td class="byte"><b>RX_SCRR</b></td><td class="hex">00FH</td><td>Scroll the bottom line right</td><td class="runs"><a href="#L895">RX_RIGHT</a></td><td class="num">521</td></tr>
+<tr data-search="rx_manual 010h long answers scroll only when a key is pressed mov scr_mode,#scr_manual"><td class="byte"><b>RX_MANUAL</b></td><td class="hex">010H</td><td>Long answers scroll only when a key is pressed</td><td class="runs">MOV SCR_MODE,#SCR_MANUAL</td><td class="num">524</td></tr>
+<tr data-search="rx_auto 011h long answers creep along on a timer mov scr_mode,#scr_auto"><td class="byte"><b>RX_AUTO</b></td><td class="hex">011H</td><td>Long answers creep along on a timer</td><td class="runs">MOV SCR_MODE,#SCR_AUTO</td><td class="num">528</td></tr>
+<tr data-search="rx_rows1 013h switch the lcd to 1-line mode setb f_1row"><td class="byte"><b>RX_ROWS1</b></td><td class="hex">013H</td><td>Switch the LCD to 1-line mode</td><td class="runs">SETB F_1ROW</td><td class="num">532</td></tr>
+<tr data-search="rx_rows2 014h switch the lcd to 2-line mode clr f_1row"><td class="byte"><b>RX_ROWS2</b></td><td class="hex">014H</td><td>Switch the LCD to 2-line mode</td><td class="runs">CLR F_1ROW</td><td class="num">536</td></tr>
+<tr data-search="rx_waiton 01dh light the yellow led setb led_wait"><td class="byte"><b>RX_WAITON</b></td><td class="hex">01DH</td><td><span class="dot amber"></span>Light the yellow LED</td><td class="runs">SETB LED_WAIT</td><td class="num">540</td></tr>
+<tr data-search="rx_waitoff 01eh put the yellow led out clr led_wait"><td class="byte"><b>RX_WAITOFF</b></td><td class="hex">01EH</td><td>Put the yellow LED out</td><td class="runs">CLR LED_WAIT</td><td class="num">544</td></tr>
+<tr data-search="rx_badpw 016h a password was refused on the other board lcall error_signal"><td class="byte"><b>RX_BADPW</b></td><td class="hex">016H</td><td><span class="dot red"></span>A password was refused on the other board</td><td class="runs"><a href="#L1728">ERROR_SIGNAL</a></td><td class="num">548</td></tr>
+<tr data-search="rx_okled 01fh light the green led setb led_ok lcall success_signal"><td class="byte"><b>RX_OKLED</b></td><td class="hex">01FH</td><td><span class="dot green"></span>Light the green LED</td><td class="runs">SETB LED_OK &rarr; <a href="#L1728">SUCCESS_SIGNAL</a></td><td class="num">552</td></tr>
+<tr data-search="rx_lock 015h lock this screen now mov a,pw_state jnb acc.7,ml_d10_off lcall pw_lock lcall link_clear ljmp rx_clearall"><td class="byte"><b>RX_LOCK</b></td><td class="hex">015H</td><td>Lock this screen now</td><td class="runs">MOV A,PW_STATE &rarr; JNB ACC.7,ML_D10_OFF &rarr; <a href="#L963">PW_LOCK</a> &rarr; <a href="#L1315">LINK_CLEAR</a> &rarr; <a href="#L876">RX_CLEARALL</a></td><td class="num">557</td></tr>
+<tr data-search="rx_pwtog 017h turn the password feature on or off lcall pw_toggle ljmp rx_note"><td class="byte"><b>RX_PWTOG</b></td><td class="hex">017H</td><td>Turn the password feature on or off</td><td class="runs"><a href="#L932">PW_TOGGLE</a> &rarr; <a href="#L923">RX_NOTE</a></td><td class="num">567</td></tr>
+<tr data-search="rx_line1 018h demo: the 1-line display test lcall string_one"><td class="byte"><b>RX_LINE1</b></td><td class="hex">018H</td><td>Demo: the 1-line display test</td><td class="runs"><a href="#L1626">STRING_ONE</a></td><td class="num">571</td></tr>
+<tr data-search="rx_line2 019h demo: the 2-line display test lcall string_two"><td class="byte"><b>RX_LINE2</b></td><td class="hex">019H</td><td>Demo: the 2-line display test</td><td class="runs"><a href="#L1626">STRING_TWO</a></td><td class="num">575</td></tr>
+<tr data-search="rx_joke 01ah demo: the fake system error prank clr led_wait lcall joke_demo lcall redraw"><td class="byte"><b>RX_JOKE</b></td><td class="hex">01AH</td><td>Demo: the fake SYSTEM ERROR prank</td><td class="runs">CLR LED_WAIT &rarr; <a href="#L1646">JOKE_DEMO</a> &rarr; <a href="#L1549">REDRAW</a></td><td class="num">579</td></tr>
+<tr data-search="rx_mclose 012h close the menu, put back what was there ljmp rx_mclosed"><td class="byte"><b>RX_MCLOSE</b></td><td class="hex">012H</td><td>Close the menu, put back what was there</td><td class="runs"><a href="#L767">RX_MCLOSED</a></td><td class="num">585</td></tr>
+<tr data-search="rx_p1 01bh show prompt page 1 clr f_p2 lcall show_prompt"><td class="byte"><b>RX_P1</b></td><td class="hex">01BH</td><td>Show prompt page 1</td><td class="runs">CLR F_P2 &rarr; <a href="#L1589">SHOW_PROMPT</a></td><td class="num">588</td></tr>
+<tr data-search="rx_p2 01ch show prompt page 2 setb f_p2 lcall show_prompt"><td class="byte"><b>RX_P2</b></td><td class="hex">01CH</td><td>Show prompt page 2</td><td class="runs">SETB F_P2 &rarr; <a href="#L1589">SHOW_PROMPT</a></td><td class="num">593</td></tr>
+</tbody></table></div></section>
+<section data-group>
+<h2>The file, section by section</h2>
+<p class="h2note">Sixty-two numbered sections, grouped by what they are for. The chips under each are every label it defines &mdash; click one to jump to its line.</p>
+<div class="phase" data-group>
+<div class="phase-hd"><h3>Names and constants</h3><span class="rng">sections 1&ndash;15</span></div>
+<p class="phase-note">Nothing here executes. The assembler folds these into the instructions that use them.</p>
+<div class="sec" id="L106" data-search="1 port and pin names  (what is wired where) every name below is just a readable alias for a pin. nothing is executed here - the assembler substitutes these names wherever they appear later. p1 = the lcd&#x27;s 8 data lines, p2 = the four indicator leds, p3.5/6/7 = the lcd&#x27;s three control lines, p3.0/p3.1 = the serial link. lcd_bus led_bus led_error led_wait led_ok led_power lcd_rs lcd_rw lcd_en">
+<div class="sec-n">01</div><div>
+<p class="sec-t">PORT AND PIN NAMES  (what is wired where)<span class="lines">106&ndash;124</span></p>
+<p class="sec-d">Every name below is just a readable alias for a pin. Nothing is executed here - the assembler substitutes these names wherever they appear later. P1 = the LCD&#x27;s 8 data lines, P2 = the four indicator LEDs, P3.5/6/7 = the LCD&#x27;s three control lines, P3.0/P3.1 = the serial link.</p>
+<div class="chips"><a class="chip" href="#L106" data-k="lcd_bus"><span class="chip-n">LCD_BUS</span><span class="chip-l">114</span></a><a class="chip" href="#L106" data-k="led_bus"><span class="chip-n">LED_BUS</span><span class="chip-l">115</span></a><a class="chip" href="#L106" data-k="led_error"><span class="chip-n">LED_ERROR</span><span class="chip-l">117</span></a><a class="chip" href="#L106" data-k="led_wait"><span class="chip-n">LED_WAIT</span><span class="chip-l">118</span></a><a class="chip" href="#L106" data-k="led_ok"><span class="chip-n">LED_OK</span><span class="chip-l">119</span></a><a class="chip" href="#L106" data-k="led_power"><span class="chip-n">LED_POWER</span><span class="chip-l">120</span></a><a class="chip" href="#L106" data-k="lcd_rs"><span class="chip-n">LCD_RS</span><span class="chip-l">121</span></a><a class="chip" href="#L106" data-k="lcd_rw"><span class="chip-n">LCD_RW</span><span class="chip-l">122</span></a><a class="chip" href="#L106" data-k="lcd_en"><span class="chip-n">LCD_EN</span><span class="chip-l">123</span></a></div>
+</div></div>
+<div class="sec" id="L126" data-search="2 serial link settings  (9600 baud, 8-n-1) the three numbers that make timer 1 generate the 9600 baud clock and put the uart into mode 1. these must match the partner input board exactly, and both boards must run an 11.0592 mhz crystal or every character is corrupt. ser_reload ser_tmod ser_scon">
+<div class="sec-n">02</div><div>
+<p class="sec-t">SERIAL LINK SETTINGS  (9600 baud, 8-N-1)<span class="lines">126&ndash;136</span></p>
+<p class="sec-d">The three numbers that make timer 1 generate the 9600 baud clock and put the UART into mode 1. These MUST match the partner input board exactly, and both boards must run an 11.0592 MHz crystal or every character is corrupt.</p>
+<div class="chips"><a class="chip" href="#L126" data-k="ser_reload"><span class="chip-n">SER_RELOAD</span><span class="chip-l">133</span></a><a class="chip" href="#L126" data-k="ser_tmod"><span class="chip-n">SER_TMOD</span><span class="chip-l">134</span></a><a class="chip" href="#L126" data-k="ser_scon"><span class="chip-n">SER_SCON</span><span class="chip-l">135</span></a></div>
+</div></div>
+<div class="sec" id="L138" data-search="3 receive ring buffer  (ram 80h..9fh) bytes can arrive while this board is busy painting the lcd, so the serial interrupt drops them into a 32-byte circular buffer and the main loop takes them out later at its own pace. ser_mask is what makes the buffer wrap. ser_ring ser_mask">
+<div class="sec-n">03</div><div>
+<p class="sec-t">RECEIVE RING BUFFER  (RAM 80H..9FH)<span class="lines">138&ndash;147</span></p>
+<p class="sec-d">Bytes can arrive while this board is busy painting the LCD, so the serial interrupt drops them into a 32-byte circular buffer and the main loop takes them out later at its own pace. SER_MASK is what makes the buffer wrap.</p>
+<div class="chips"><a class="chip" href="#L138" data-k="ser_ring"><span class="chip-n">SER_RING</span><span class="chip-l">145</span></a><a class="chip" href="#L138" data-k="ser_mask"><span class="chip-n">SER_MASK</span><span class="chip-l">146</span></a></div>
+</div></div>
+<div class="sec" id="L149" data-search="4 the protocol  -  bytes sent to us by the input board codes 01h..1fh are commands; anything 20h..7eh is a printable character to put on the screen. this is the whole language the two boards speak. rx_start rx_result rx_menu1 rx_note1 rx_note2 rx_lit rx_back rx_msep rx_clear rx_end rx_scrl rx_scrr rx_mclose rx_p1 rx_p2">
+<div class="sec-n">04</div><div>
+<p class="sec-t">THE PROTOCOL &middot; BYTES SENT TO US BY THE INPUT BOARD<span class="lines">149&ndash;171</span></p>
+<p class="sec-d">Codes 01H..1FH are commands; anything 20H..7EH is a printable character to put on the screen. This is the whole language the two boards speak.</p>
+<div class="chips"><a class="chip" href="#L149" data-k="rx_start"><span class="chip-n">RX_START</span><span class="chip-l">155</span></a><a class="chip" href="#L149" data-k="rx_result"><span class="chip-n">RX_RESULT</span><span class="chip-l">156</span></a><a class="chip" href="#L149" data-k="rx_menu1"><span class="chip-n">RX_MENU1</span><span class="chip-l">158</span></a><a class="chip" href="#L149" data-k="rx_note1"><span class="chip-n">RX_NOTE1</span><span class="chip-l">159</span></a><a class="chip" href="#L149" data-k="rx_note2"><span class="chip-n">RX_NOTE2</span><span class="chip-l">160</span></a><a class="chip" href="#L149" data-k="rx_lit"><span class="chip-n">RX_LIT</span><span class="chip-l">161</span></a><a class="chip" href="#L149" data-k="rx_back"><span class="chip-n">RX_BACK</span><span class="chip-l">162</span></a><a class="chip" href="#L149" data-k="rx_msep"><span class="chip-n">RX_MSEP</span><span class="chip-l">163</span></a><a class="chip" href="#L149" data-k="rx_clear"><span class="chip-n">RX_CLEAR</span><span class="chip-l">164</span></a><a class="chip" href="#L149" data-k="rx_end"><span class="chip-n">RX_END</span><span class="chip-l">165</span></a><a class="chip" href="#L149" data-k="rx_scrl"><span class="chip-n">RX_SCRL</span><span class="chip-l">166</span></a><a class="chip" href="#L149" data-k="rx_scrr"><span class="chip-n">RX_SCRR</span><span class="chip-l">167</span></a><a class="chip" href="#L149" data-k="rx_mclose"><span class="chip-n">RX_MCLOSE</span><span class="chip-l">168</span></a><a class="chip" href="#L149" data-k="rx_p1"><span class="chip-n">RX_P1</span><span class="chip-l">169</span></a><a class="chip" href="#L149" data-k="rx_p2"><span class="chip-n">RX_P2</span><span class="chip-l">170</span></a></div>
+</div></div>
+<div class="sec" id="L173" data-search="5 the protocol  -  the 3 bytes we send back the back wire exists only so the input board knows when this screen has stopped belonging to the calculator (password screen / power save), so it does not count the password digits as a number being typed. bk_hold bk_run bk_clear rx_manual rx_auto rx_rows1 rx_rows2 rx_waiton rx_waitoff rx_badpw rx_okled rx_lock rx_pwtog rx_line1 rx_line2 rx_joke">
+<div class="sec-n">05</div><div>
+<p class="sec-t">THE PROTOCOL &middot; THE 3 BYTES WE SEND BACK<span class="lines">173&ndash;200</span></p>
+<p class="sec-d">The back wire exists only so the input board knows when this screen has stopped belonging to the calculator (password screen / power save), so it does not count the password digits as a number being typed.</p>
+<div class="chips"><a class="chip" href="#L173" data-k="bk_hold"><span class="chip-n">BK_HOLD</span><span class="chip-l">180</span></a><a class="chip" href="#L173" data-k="bk_run"><span class="chip-n">BK_RUN</span><span class="chip-l">181</span></a><a class="chip" href="#L173" data-k="bk_clear"><span class="chip-n">BK_CLEAR</span><span class="chip-l">182</span></a><a class="chip" href="#L173" data-k="rx_manual"><span class="chip-n">RX_MANUAL</span><span class="chip-l">184</span></a><a class="chip" href="#L173" data-k="rx_auto"><span class="chip-n">RX_AUTO</span><span class="chip-l">185</span></a><a class="chip" href="#L173" data-k="rx_rows1"><span class="chip-n">RX_ROWS1</span><span class="chip-l">186</span></a><a class="chip" href="#L173" data-k="rx_rows2"><span class="chip-n">RX_ROWS2</span><span class="chip-l">187</span></a><a class="chip" href="#L173" data-k="rx_waiton"><span class="chip-n">RX_WAITON</span><span class="chip-l">189</span></a><a class="chip" href="#L173" data-k="rx_waitoff"><span class="chip-n">RX_WAITOFF</span><span class="chip-l">190</span></a><a class="chip" href="#L173" data-k="rx_badpw"><span class="chip-n">RX_BADPW</span><span class="chip-l">192</span></a><a class="chip" href="#L173" data-k="rx_okled"><span class="chip-n">RX_OKLED</span><span class="chip-l">194</span></a><a class="chip" href="#L173" data-k="rx_lock"><span class="chip-n">RX_LOCK</span><span class="chip-l">195</span></a><a class="chip" href="#L173" data-k="rx_pwtog"><span class="chip-n">RX_PWTOG</span><span class="chip-l">196</span></a><a class="chip" href="#L173" data-k="rx_line1"><span class="chip-n">RX_LINE1</span><span class="chip-l">197</span></a><a class="chip" href="#L173" data-k="rx_line2"><span class="chip-n">RX_LINE2</span><span class="chip-l">198</span></a><a class="chip" href="#L173" data-k="rx_joke"><span class="chip-n">RX_JOKE</span><span class="chip-l">199</span></a></div>
+</div></div>
+<div class="sec" id="L202" data-search="6 display state machine  -  the states rx_state always holds one of these. the state decides what an incoming printable character means: part of the equation, part of the answer, or part of a menu title. st_idle st_eq st_wait st_ans st_done st_menu st_title">
+<div class="sec-n">06</div><div>
+<p class="sec-t">DISPLAY STATE MACHINE &middot; THE STATES<span class="lines">202&ndash;216</span></p>
+<p class="sec-d">RX_STATE always holds one of these. The state decides what an incoming printable character means: part of the equation, part of the answer, or part of a menu title.</p>
+<div class="chips"><a class="chip" href="#L202" data-k="st_idle"><span class="chip-n">ST_IDLE</span><span class="chip-l">209</span></a><a class="chip" href="#L202" data-k="st_eq"><span class="chip-n">ST_EQ</span><span class="chip-l">210</span></a><a class="chip" href="#L202" data-k="st_wait"><span class="chip-n">ST_WAIT</span><span class="chip-l">211</span></a><a class="chip" href="#L202" data-k="st_ans"><span class="chip-n">ST_ANS</span><span class="chip-l">212</span></a><a class="chip" href="#L202" data-k="st_done"><span class="chip-n">ST_DONE</span><span class="chip-l">213</span></a><a class="chip" href="#L202" data-k="st_menu"><span class="chip-n">ST_MENU</span><span class="chip-l">214</span></a><a class="chip" href="#L202" data-k="st_title"><span class="chip-n">ST_TITLE</span><span class="chip-l">215</span></a></div>
+</div></div>
+<div class="sec" id="L218" data-search="7 scroll mode scr_mode says whether a long answer scrolls only when the user presses a scroll key (manual) or creeps along by itself on a timer (auto). scr_manual scr_auto">
+<div class="sec-n">07</div><div>
+<p class="sec-t">SCROLL MODE<span class="lines">218&ndash;226</span></p>
+<p class="sec-d">SCR_MODE says whether a long answer scrolls only when the user presses a scroll key (MANUAL) or creeps along by itself on a timer (AUTO).</p>
+<div class="chips"><a class="chip" href="#L218" data-k="scr_manual"><span class="chip-n">SCR_MANUAL</span><span class="chip-l">224</span></a><a class="chip" href="#L218" data-k="scr_auto"><span class="chip-n">SCR_AUTO</span><span class="chip-l">225</span></a></div>
+</div></div>
+<div class="sec" id="L228" data-search="8 hd44780 lcd command codes and screen geometry the instruction bytes the lcd controller understands, plus the ddram addresses of the two lines. eq_win is 15 because column 16 is kept for the typing cursor. cmd_func cmd_func1 cmd_on cmd_entry cmd_clear cmd_cgram line1 line2 lcd_cols eq_win">
+<div class="sec-n">08</div><div>
+<p class="sec-t">HD44780 LCD COMMAND CODES AND SCREEN GEOMETRY<span class="lines">228&ndash;246</span></p>
+<p class="sec-d">The instruction bytes the LCD controller understands, plus the DDRAM addresses of the two lines. EQ_WIN is 15 because column 16 is kept for the typing cursor.</p>
+<div class="chips"><a class="chip" href="#L228" data-k="cmd_func"><span class="chip-n">CMD_FUNC</span><span class="chip-l">235</span></a><a class="chip" href="#L228" data-k="cmd_func1"><span class="chip-n">CMD_FUNC1</span><span class="chip-l">237</span></a><a class="chip" href="#L228" data-k="cmd_on"><span class="chip-n">CMD_ON</span><span class="chip-l">238</span></a><a class="chip" href="#L228" data-k="cmd_entry"><span class="chip-n">CMD_ENTRY</span><span class="chip-l">239</span></a><a class="chip" href="#L228" data-k="cmd_clear"><span class="chip-n">CMD_CLEAR</span><span class="chip-l">240</span></a><a class="chip" href="#L228" data-k="cmd_cgram"><span class="chip-n">CMD_CGRAM</span><span class="chip-l">241</span></a><a class="chip" href="#L228" data-k="line1"><span class="chip-n">LINE1</span><span class="chip-l">242</span></a><a class="chip" href="#L228" data-k="line2"><span class="chip-n">LINE2</span><span class="chip-l">243</span></a><a class="chip" href="#L228" data-k="lcd_cols"><span class="chip-n">LCD_COLS</span><span class="chip-l">244</span></a><a class="chip" href="#L228" data-k="eq_win"><span class="chip-n">EQ_WIN</span><span class="chip-l">245</span></a></div>
+</div></div>
+<div class="sec" id="L248" data-search="9 custom characters (cgram slots 0..7) eight shapes the hd44780 does not have: a root sign, a squared sign, four progress-bar fills for the prank animation, a smile and a heart. the pixel patterns themselves are in cg_data at the very bottom of this file. ch_sqrt ch_sq2 ch_bar1 ch_bar3 ch_bar5 ch_bar7 ch_smile ch_heart">
+<div class="sec-n">09</div><div>
+<p class="sec-t">CUSTOM CHARACTERS (CGRAM slots 0..7)<span class="lines">248&ndash;263</span></p>
+<p class="sec-d">Eight shapes the HD44780 does not have: a root sign, a squared sign, four progress-bar fills for the prank animation, a smile and a heart. The pixel patterns themselves are in CG_DATA at the very bottom of this file.</p>
+<div class="chips"><a class="chip" href="#L248" data-k="ch_sqrt"><span class="chip-n">CH_SQRT</span><span class="chip-l">255</span></a><a class="chip" href="#L248" data-k="ch_sq2"><span class="chip-n">CH_SQ2</span><span class="chip-l">256</span></a><a class="chip" href="#L248" data-k="ch_bar1"><span class="chip-n">CH_BAR1</span><span class="chip-l">257</span></a><a class="chip" href="#L248" data-k="ch_bar3"><span class="chip-n">CH_BAR3</span><span class="chip-l">258</span></a><a class="chip" href="#L248" data-k="ch_bar5"><span class="chip-n">CH_BAR5</span><span class="chip-l">259</span></a><a class="chip" href="#L248" data-k="ch_bar7"><span class="chip-n">CH_BAR7</span><span class="chip-l">260</span></a><a class="chip" href="#L248" data-k="ch_smile"><span class="chip-n">CH_SMILE</span><span class="chip-l">261</span></a><a class="chip" href="#L248" data-k="ch_heart"><span class="chip-n">CH_HEART</span><span class="chip-l">262</span></a></div>
+</div></div>
+<div class="sec" id="L265" data-search="10 bit flags  (bit-addressable ram, byte 20h) one-bit yes/no answers. using bit rather than a whole byte means each can be set, cleared and tested in a single instruction. f_err f_note f_sleep f_txdone f_lit f_p2 f_menu f_1row">
+<div class="sec-n">10</div><div>
+<p class="sec-t">BIT FLAGS  (bit-addressable RAM, byte 20H)<span class="lines">265&ndash;280</span></p>
+<p class="sec-d">One-bit yes/no answers. Using BIT rather than a whole byte means each can be set, cleared and tested in a single instruction.</p>
+<div class="chips"><a class="chip" href="#L265" data-k="f_err"><span class="chip-n">F_ERR</span><span class="chip-l">271</span></a><a class="chip" href="#L265" data-k="f_note"><span class="chip-n">F_NOTE</span><span class="chip-l">272</span></a><a class="chip" href="#L265" data-k="f_sleep"><span class="chip-n">F_SLEEP</span><span class="chip-l">273</span></a><a class="chip" href="#L265" data-k="f_txdone"><span class="chip-n">F_TXDONE</span><span class="chip-l">274</span></a><a class="chip" href="#L265" data-k="f_lit"><span class="chip-n">F_LIT</span><span class="chip-l">275</span></a><a class="chip" href="#L265" data-k="f_p2"><span class="chip-n">F_P2</span><span class="chip-l">276</span></a><a class="chip" href="#L265" data-k="f_menu"><span class="chip-n">F_MENU</span><span class="chip-l">277</span></a><a class="chip" href="#L265" data-k="f_1row"><span class="chip-n">F_1ROW</span><span class="chip-l">279</span></a></div>
+</div></div>
+<div class="sec" id="L282" data-search="11 ram map  -  variables every byte of internal ram this program owns, and what lives in it. laid out by hand because the 8051 has only 128 bytes of directly addressable ram and the buffers below have to fit around each other. stack_top rx_state eq_len out_len view_pos scr_max scr_mode tmpa tmpb cnt1 cnt2 idle_lo idle_hi tick pend_byte save_state">
+<div class="sec-n">11</div><div>
+<p class="sec-t">RAM MAP &middot; VARIABLES<span class="lines">282&ndash;306</span></p>
+<p class="sec-d">Every byte of internal RAM this program owns, and what lives in it. Laid out by hand because the 8051 has only 128 bytes of directly addressable RAM and the buffers below have to fit around each other.</p>
+<div class="chips"><a class="chip" href="#L282" data-k="stack_top"><span class="chip-n">STACK_TOP</span><span class="chip-l">290</span></a><a class="chip" href="#L282" data-k="rx_state"><span class="chip-n">RX_STATE</span><span class="chip-l">291</span></a><a class="chip" href="#L282" data-k="eq_len"><span class="chip-n">EQ_LEN</span><span class="chip-l">292</span></a><a class="chip" href="#L282" data-k="out_len"><span class="chip-n">OUT_LEN</span><span class="chip-l">293</span></a><a class="chip" href="#L282" data-k="view_pos"><span class="chip-n">VIEW_POS</span><span class="chip-l">294</span></a><a class="chip" href="#L282" data-k="scr_max"><span class="chip-n">SCR_MAX</span><span class="chip-l">295</span></a><a class="chip" href="#L282" data-k="scr_mode"><span class="chip-n">SCR_MODE</span><span class="chip-l">296</span></a><a class="chip" href="#L282" data-k="tmpa"><span class="chip-n">TMPA</span><span class="chip-l">297</span></a><a class="chip" href="#L282" data-k="tmpb"><span class="chip-n">TMPB</span><span class="chip-l">298</span></a><a class="chip" href="#L282" data-k="cnt1"><span class="chip-n">CNT1</span><span class="chip-l">299</span></a><a class="chip" href="#L282" data-k="cnt2"><span class="chip-n">CNT2</span><span class="chip-l">300</span></a><a class="chip" href="#L282" data-k="idle_lo"><span class="chip-n">IDLE_LO</span><span class="chip-l">301</span></a><a class="chip" href="#L282" data-k="idle_hi"><span class="chip-n">IDLE_HI</span><span class="chip-l">302</span></a><a class="chip" href="#L282" data-k="tick"><span class="chip-n">TICK</span><span class="chip-l">303</span></a><a class="chip" href="#L282" data-k="pend_byte"><span class="chip-n">PEND_BYTE</span><span class="chip-l">304</span></a><a class="chip" href="#L282" data-k="save_state"><span class="chip-n">SAVE_STATE</span><span class="chip-l">305</span></a></div>
+</div></div>
+<div class="sec" id="L308" data-search="12 ram map  -  the text buffers eq_buf    holds the equation as it is typed        (max 20 characters) out_buf   holds the answer / note / menu body      (max 96 characters) title_buf holds a menu&#x27;s title line                (max 16 characters) pw_buf    holds the four digits being entered on the password screen. eq_buf eq_max out_buf out_max pw_buf pw_tries ser_head ser_tail title_buf title_max title_len lcd_lines">
+<div class="sec-n">12</div><div>
+<p class="sec-t">RAM MAP &middot; THE TEXT BUFFERS<span class="lines">308&ndash;333</span></p>
+<p class="sec-d">EQ_BUF    holds the equation as it is typed        (max 20 characters) OUT_BUF   holds the answer / note / menu body      (max 96 characters) TITLE_BUF holds a menu&#x27;s title line                (max 16 characters) PW_BUF    holds the four digits being entered on the password screen.</p>
+<div class="chips"><a class="chip" href="#L308" data-k="eq_buf"><span class="chip-n">EQ_BUF</span><span class="chip-l">316</span></a><a class="chip" href="#L308" data-k="eq_max"><span class="chip-n">EQ_MAX</span><span class="chip-l">317</span></a><a class="chip" href="#L308" data-k="out_buf"><span class="chip-n">OUT_BUF</span><span class="chip-l">319</span></a><a class="chip" href="#L308" data-k="out_max"><span class="chip-n">OUT_MAX</span><span class="chip-l">320</span></a><a class="chip" href="#L308" data-k="pw_buf"><span class="chip-n">PW_BUF</span><span class="chip-l">322</span></a><a class="chip" href="#L308" data-k="pw_tries"><span class="chip-n">PW_TRIES</span><span class="chip-l">323</span></a><a class="chip" href="#L308" data-k="ser_head"><span class="chip-n">SER_HEAD</span><span class="chip-l">325</span></a><a class="chip" href="#L308" data-k="ser_tail"><span class="chip-n">SER_TAIL</span><span class="chip-l">326</span></a><a class="chip" href="#L308" data-k="title_buf"><span class="chip-n">TITLE_BUF</span><span class="chip-l">328</span></a><a class="chip" href="#L308" data-k="title_max"><span class="chip-n">TITLE_MAX</span><span class="chip-l">329</span></a><a class="chip" href="#L308" data-k="title_len"><span class="chip-n">TITLE_LEN</span><span class="chip-l">330</span></a><a class="chip" href="#L308" data-k="lcd_lines"><span class="chip-n">LCD_LINES</span><span class="chip-l">332</span></a></div>
+</div></div>
+<div class="sec" id="L335" data-search="13 password state  (mirrored so a cold start is detectable) pw_state bit 7 = the lock is enabled; the low nibble = seconds still to run on a lockout. pw_mirror always holds its complement, so pw_test can tell a genuine saved value from uninitialised ram after a cold start. pw_state pw_mirror pw_bit_on pw_default pw_lock_secs">
+<div class="sec-n">13</div><div>
+<p class="sec-t">PASSWORD STATE  (mirrored so a cold start is detectable)<span class="lines">335&ndash;349</span></p>
+<p class="sec-d">PW_STATE bit 7 = the lock is enabled; the low nibble = seconds still to run on a lockout. PW_MIRROR always holds its complement, so PW_TEST can tell a genuine saved value from uninitialised RAM after a cold start.</p>
+<div class="chips"><a class="chip" href="#L335" data-k="pw_state"><span class="chip-n">PW_STATE</span><span class="chip-l">342</span></a><a class="chip" href="#L335" data-k="pw_mirror"><span class="chip-n">PW_MIRROR</span><span class="chip-l">344</span></a><a class="chip" href="#L335" data-k="pw_bit_on"><span class="chip-n">PW_BIT_ON</span><span class="chip-l">345</span></a><a class="chip" href="#L335" data-k="pw_default"><span class="chip-n">PW_DEFAULT</span><span class="chip-l">347</span></a><a class="chip" href="#L335" data-k="pw_lock_secs"><span class="chip-n">PW_LOCK_SECS</span><span class="chip-l">348</span></a></div>
+</div></div>
+<div class="sec" id="L351" data-search="14 timing constants ms_loops is the one to change: 20 for the real 11.0592 mhz board, 1 for the simulator (otherwise the 4-second banner takes minutes of wall time). it must be set the same in the input board&#x27;s source file. err_hold ok_hold ms_loops us50_loops ms2_loops idle_limit_h idle_limit_l scroll_tick splash_time">
+<div class="sec-n">14</div><div>
+<p class="sec-t">TIMING CONSTANTS<span class="lines">351&ndash;371</span></p>
+<p class="sec-d">MS_LOOPS is the one to change: 20 for the real 11.0592 MHz board, 1 for the simulator (otherwise the 4-second banner takes minutes of wall time). It must be set the SAME in the input board&#x27;s source file.</p>
+<div class="chips"><a class="chip" href="#L351" data-k="err_hold"><span class="chip-n">ERR_HOLD</span><span class="chip-l">358</span></a><a class="chip" href="#L351" data-k="ok_hold"><span class="chip-n">OK_HOLD</span><span class="chip-l">359</span></a><a class="chip" href="#L351" data-k="ms_loops"><span class="chip-n">MS_LOOPS</span><span class="chip-l">361</span></a><a class="chip" href="#L351" data-k="us50_loops"><span class="chip-n">US50_LOOPS</span><span class="chip-l">362</span></a><a class="chip" href="#L351" data-k="ms2_loops"><span class="chip-n">MS2_LOOPS</span><span class="chip-l">363</span></a><a class="chip" href="#L351" data-k="idle_limit_h"><span class="chip-n">IDLE_LIMIT_H</span><span class="chip-l">365</span></a><a class="chip" href="#L351" data-k="idle_limit_l"><span class="chip-n">IDLE_LIMIT_L</span><span class="chip-l">366</span></a><a class="chip" href="#L351" data-k="scroll_tick"><span class="chip-n">SCROLL_TICK</span><span class="chip-l">368</span></a><a class="chip" href="#L351" data-k="splash_time"><span class="chip-n">SPLASH_TIME</span><span class="chip-l">370</span></a></div>
+</div></div>
+<div class="sec" id="L373" data-search="15 reset and interrupt vector table the 8051 jumps to these fixed addresses on reset and on each interrupt. only the serial vector at 0023h is used; the rest return immediately.">
+<div class="sec-n">15</div><div>
+<p class="sec-t">RESET AND INTERRUPT VECTOR TABLE<span class="lines">373&ndash;392</span></p>
+<p class="sec-d">The 8051 jumps to these fixed addresses on reset and on each interrupt. Only the serial vector at 0023H is used; the rest return immediately.</p>
+</div></div>
+</div>
+<div class="phase" data-group>
+<div class="phase-hd"><h3>Start-up and the loop</h3><span class="rng">sections 16&ndash;18</span></div>
+<p class="phase-note">Everything that runs once, then the loop the board spends its life in.</p>
+<div class="sec" id="L394" data-search="16 main  -  power-on initialisation runs once. sets up the stack, the ports, the uart, clears every variable and flag, brings the lcd up, loads the custom characters, shows the banner, then puts up the password screen if the lock is enabled. main main_warm main_ask main_open">
+<div class="sec-n">16</div><div>
+<p class="sec-t">MAIN &middot; POWER-ON INITIALISATION<span class="lines">394&ndash;444</span></p>
+<p class="sec-d">Runs once. Sets up the stack, the ports, the UART, clears every variable and flag, brings the LCD up, loads the custom characters, shows the banner, then puts up the password screen if the lock is enabled.</p>
+<div class="chips"><a class="chip" href="#L394" data-k="main"><span class="chip-n">MAIN</span><span class="chip-l">401</span></a><a class="chip" href="#L394" data-k="main_warm"><span class="chip-n">MAIN_WARM</span><span class="chip-l">429</span></a><a class="chip" href="#L394" data-k="main_ask"><span class="chip-n">MAIN_ASK</span><span class="chip-l">433</span></a><a class="chip" href="#L394" data-k="main_open"><span class="chip-n">MAIN_OPEN</span><span class="chip-l">436</span></a></div>
+</div></div>
+<div class="sec" id="L446" data-search="17 main  -  the main loop the loop this board spends its whole life in. take a byte if one is waiting; if not, wait 1 ms and service the two background timers (auto-scroll and idle). nothing here blocks. main_loop">
+<div class="sec-n">17</div><div>
+<p class="sec-t">MAIN &middot; THE MAIN LOOP<span class="lines">446&ndash;460</span></p>
+<p class="sec-d">The loop this board spends its whole life in. Take a byte if one is waiting; if not, wait 1 ms and service the two background timers (auto-scroll and idle). Nothing here blocks.</p>
+<div class="chips"><a class="chip" href="#L446" data-k="main_loop"><span class="chip-n">MAIN_LOOP</span><span class="chip-l">453</span></a></div>
+</div></div>
+<div class="sec" id="L462" data-search="18 the command dispatcher the big decision chain. one received byte comes in and this decides which handler runs. order matters: the rx_lit escape is tested first (it forces the next byte to be treated as text), then every command code, and anything left over in the range 20h..7eh falls through to be printed. ml_dispatch ml_wake_draw ml_awake ml_d1 ml_d1a ml_d2 ml_d2n ml_d2m ml_d2s ml_d3 ml_d3n ml_d4 ml_d5 ml_d6 ml_d7 ml_d8 ml_d9 ml_d9a ml_d9b ml_d9c ml_d9d ml_d9e ml_d9f ml_d10 ml_d10_off ml_d11 ml_d12 ml_d13 ml_d14 ml_d15 ml_d16 ml_d17 ml_print ml_ignore">
+<div class="sec-n">18</div><div>
+<p class="sec-t">THE COMMAND DISPATCHER<span class="lines">462&ndash;609</span></p>
+<p class="sec-d">The big decision chain. One received byte comes in and this decides which handler runs. Order matters: the RX_LIT escape is tested first (it forces the next byte to be treated as text), then every command code, and anything left over in the range 20H..7EH falls through to be printed.</p>
+<div class="chips"><a class="chip" href="#L462" data-k="ml_dispatch"><span class="chip-n">ML_DISPATCH</span><span class="chip-l">470</span></a><a class="chip" href="#L462" data-k="ml_wake_draw"><span class="chip-n">ML_WAKE_DRAW</span><span class="chip-l">477</span></a><a class="chip" href="#L462" data-k="ml_awake"><span class="chip-n">ML_AWAKE</span><span class="chip-l">481</span></a><a class="chip" href="#L462" data-k="ml_d1"><span class="chip-n">ML_D1</span><span class="chip-l">486</span></a><a class="chip" href="#L462" data-k="ml_d1a"><span class="chip-n">ML_D1A</span><span class="chip-l">490</span></a><a class="chip" href="#L462" data-k="ml_d2"><span class="chip-n">ML_D2</span><span class="chip-l">493</span></a><a class="chip" href="#L462" data-k="ml_d2n"><span class="chip-n">ML_D2N</span><span class="chip-l">496</span></a><a class="chip" href="#L462" data-k="ml_d2m"><span class="chip-n">ML_D2M</span><span class="chip-l">500</span></a><a class="chip" href="#L462" data-k="ml_d2s"><span class="chip-n">ML_D2S</span><span class="chip-l">503</span></a><a class="chip" href="#L462" data-k="ml_d3"><span class="chip-n">ML_D3</span><span class="chip-l">506</span></a><a class="chip" href="#L462" data-k="ml_d3n"><span class="chip-n">ML_D3N</span><span class="chip-l">509</span></a><a class="chip" href="#L462" data-k="ml_d4"><span class="chip-n">ML_D4</span><span class="chip-l">512</span></a><a class="chip" href="#L462" data-k="ml_d5"><span class="chip-n">ML_D5</span><span class="chip-l">515</span></a><a class="chip" href="#L462" data-k="ml_d6"><span class="chip-n">ML_D6</span><span class="chip-l">518</span></a><a class="chip" href="#L462" data-k="ml_d7"><span class="chip-n">ML_D7</span><span class="chip-l">521</span></a><a class="chip" href="#L462" data-k="ml_d8"><span class="chip-n">ML_D8</span><span class="chip-l">524</span></a><a class="chip" href="#L462" data-k="ml_d9"><span class="chip-n">ML_D9</span><span class="chip-l">528</span></a><a class="chip" href="#L462" data-k="ml_d9a"><span class="chip-n">ML_D9A</span><span class="chip-l">532</span></a><a class="chip" href="#L462" data-k="ml_d9b"><span class="chip-n">ML_D9B</span><span class="chip-l">536</span></a><a class="chip" href="#L462" data-k="ml_d9c"><span class="chip-n">ML_D9C</span><span class="chip-l">540</span></a><a class="chip" href="#L462" data-k="ml_d9d"><span class="chip-n">ML_D9D</span><span class="chip-l">544</span></a><a class="chip" href="#L462" data-k="ml_d9e"><span class="chip-n">ML_D9E</span><span class="chip-l">548</span></a><a class="chip" href="#L462" data-k="ml_d9f"><span class="chip-n">ML_D9F</span><span class="chip-l">552</span></a><a class="chip" href="#L462" data-k="ml_d10"><span class="chip-n">ML_D10</span><span class="chip-l">557</span></a><a class="chip" href="#L462" data-k="ml_d10_off"><span class="chip-n">ML_D10_OFF</span><span class="chip-l">564</span></a><a class="chip" href="#L462" data-k="ml_d11"><span class="chip-n">ML_D11</span><span class="chip-l">567</span></a><a class="chip" href="#L462" data-k="ml_d12"><span class="chip-n">ML_D12</span><span class="chip-l">571</span></a><a class="chip" href="#L462" data-k="ml_d13"><span class="chip-n">ML_D13</span><span class="chip-l">575</span></a><a class="chip" href="#L462" data-k="ml_d14"><span class="chip-n">ML_D14</span><span class="chip-l">579</span></a><a class="chip" href="#L462" data-k="ml_d15"><span class="chip-n">ML_D15</span><span class="chip-l">585</span></a><a class="chip" href="#L462" data-k="ml_d16"><span class="chip-n">ML_D16</span><span class="chip-l">588</span></a><a class="chip" href="#L462" data-k="ml_d17"><span class="chip-n">ML_D17</span><span class="chip-l">593</span></a><a class="chip" href="#L462" data-k="ml_print"><span class="chip-n">ML_PRINT</span><span class="chip-l">598</span></a><a class="chip" href="#L462" data-k="ml_ignore"><span class="chip-n">ML_IGNORE</span><span class="chip-l">608</span></a></div>
+</div></div>
+</div>
+<div class="phase" data-group>
+<div class="phase-hd"><h3>One handler per command</h3><span class="rng">sections 19&ndash;29</span></div>
+<p class="phase-note">The dispatcher jumps into exactly one of these per byte received.</p>
+<div class="sec" id="L611" data-search="19 handler  -  start a new equation  (byte 02h) wipes both buffers, clears all three result leds and puts the screen back to a blank equation line with the typing cursor. rx_neweq">
+<div class="sec-n">19</div><div>
+<p class="sec-t">HANDLER &middot; START A NEW EQUATION  (byte 02H)<span class="lines">611&ndash;634</span></p>
+<p class="sec-d">Wipes both buffers, clears all three result LEDs and puts the screen back to a blank equation line with the typing cursor.</p>
+<div class="chips"><a class="chip" href="#L611" data-k="rx_neweq"><span class="chip-n">RX_NEWEQ</span><span class="chip-l">617</span></a></div>
+</div></div>
+<div class="sec" id="L636" data-search="20 handler  -  a printable character arrived the same byte means different things depending on rx_state: it is a menu title character, an answer character, or another character of the equation. seeing &#x27;=&#x27; switches the state to st_wait and lights the yellow led. rx_print rx_p_ans rx_p_eq rx_p_new rx_p_fresh rx_p_add rx_p_done rx_p_full">
+<div class="sec-n">20</div><div>
+<p class="sec-t">HANDLER &middot; A PRINTABLE CHARACTER ARRIVED<span class="lines">636&ndash;691</span></p>
+<p class="sec-d">The same byte means different things depending on RX_STATE: it is a menu title character, an answer character, or another character of the equation. Seeing &#x27;=&#x27; switches the state to ST_WAIT and lights the yellow LED.</p>
+<div class="chips"><a class="chip" href="#L636" data-k="rx_print"><span class="chip-n">RX_PRINT</span><span class="chip-l">643</span></a><a class="chip" href="#L636" data-k="rx_p_ans"><span class="chip-n">RX_P_ANS</span><span class="chip-l">649</span></a><a class="chip" href="#L636" data-k="rx_p_eq"><span class="chip-n">RX_P_EQ</span><span class="chip-l">655</span></a><a class="chip" href="#L636" data-k="rx_p_new"><span class="chip-n">RX_P_NEW</span><span class="chip-l">659</span></a><a class="chip" href="#L636" data-k="rx_p_fresh"><span class="chip-n">RX_P_FRESH</span><span class="chip-l">663</span></a><a class="chip" href="#L636" data-k="rx_p_add"><span class="chip-n">RX_P_ADD</span><span class="chip-l">676</span></a><a class="chip" href="#L636" data-k="rx_p_done"><span class="chip-n">RX_P_DONE</span><span class="chip-l">687</span></a><a class="chip" href="#L636" data-k="rx_p_full"><span class="chip-n">RX_P_FULL</span><span class="chip-l">688</span></a></div>
+</div></div>
+<div class="sec" id="L693" data-search="21 handler  -  backspace  (byte 08h) only legal while the equation is still being typed. rx_rubout rx_rb_end">
+<div class="sec-n">21</div><div>
+<p class="sec-t">HANDLER &middot; BACKSPACE  (byte 08H)<span class="lines">693&ndash;705</span></p>
+<p class="sec-d">Only legal while the equation is still being typed.</p>
+<div class="chips"><a class="chip" href="#L693" data-k="rx_rubout"><span class="chip-n">RX_RUBOUT</span><span class="chip-l">698</span></a><a class="chip" href="#L693" data-k="rx_rb_end"><span class="chip-n">RX_RB_END</span><span class="chip-l">704</span></a></div>
+</div></div>
+<div class="sec" id="L707" data-search="22 handlers  -  start of an answer, a note, or a menu all three redirect incoming characters into out_buf, but a note and a menu first remember the state to go back to afterwards (save_rxstate), so the half-typed equation is still there when the note clears. rx_ansbegin rx_notebegin rx_menubegin rx_menulist">
+<div class="sec-n">22</div><div>
+<p class="sec-t">HANDLERS &middot; START OF AN ANSWER, A NOTE, OR A MENU<span class="lines">707&ndash;742</span></p>
+<p class="sec-d">All three redirect incoming characters into OUT_BUF, but a note and a menu first remember the state to go back to afterwards (SAVE_RXSTATE), so the half-typed equation is still there when the note clears.</p>
+<div class="chips"><a class="chip" href="#L707" data-k="rx_ansbegin"><span class="chip-n">RX_ANSBEGIN</span><span class="chip-l">714</span></a><a class="chip" href="#L707" data-k="rx_notebegin"><span class="chip-n">RX_NOTEBEGIN</span><span class="chip-l">722</span></a><a class="chip" href="#L707" data-k="rx_menubegin"><span class="chip-n">RX_MENUBEGIN</span><span class="chip-l">730</span></a><a class="chip" href="#L707" data-k="rx_menulist"><span class="chip-n">RX_MENULIST</span><span class="chip-l">737</span></a></div>
+</div></div>
+<div class="sec" id="L744" data-search="23 handler  -  a note or menu is complete  (byte 06h) works out how far the text can scroll, paints it, and either returns to the saved state (a note) or stays put in st_menu (a menu). rx_noteend rne_menu">
+<div class="sec-n">23</div><div>
+<p class="sec-t">HANDLER &middot; A NOTE OR MENU IS COMPLETE  (byte 06H)<span class="lines">744&ndash;765</span></p>
+<p class="sec-d">Works out how far the text can scroll, paints it, and either returns to the saved state (a note) or stays put in ST_MENU (a menu).</p>
+<div class="chips"><a class="chip" href="#L744" data-k="rx_noteend"><span class="chip-n">RX_NOTEEND</span><span class="chip-l">750</span></a><a class="chip" href="#L744" data-k="rne_menu"><span class="chip-n">RNE_MENU</span><span class="chip-l">761</span></a></div>
+</div></div>
+<div class="sec" id="L767" data-search="24 handler  -  close the menu  (byte 12h) menu_abandon is the shared tidy-up: drop the menu, restore the state the user was in before it opened. save_rxstate refuses to overwrite the saved state with another temporary state, so nested notes cannot lose the equation. rx_mclosed rxm_end menu_abandon ma_title ma_do ma_end save_rxstate srs_1 srs_2 srs_3">
+<div class="sec-n">24</div><div>
+<p class="sec-t">HANDLER &middot; CLOSE THE MENU  (byte 12H)<span class="lines">767&ndash;804</span></p>
+<p class="sec-d">MENU_ABANDON is the shared tidy-up: drop the menu, restore the state the user was in before it opened. SAVE_RXSTATE refuses to overwrite the saved state with another temporary state, so nested notes cannot lose the equation.</p>
+<div class="chips"><a class="chip" href="#L767" data-k="rx_mclosed"><span class="chip-n">RX_MCLOSED</span><span class="chip-l">775</span></a><a class="chip" href="#L767" data-k="rxm_end"><span class="chip-n">RXM_END</span><span class="chip-l">779</span></a><a class="chip" href="#L767" data-k="menu_abandon"><span class="chip-n">MENU_ABANDON</span><span class="chip-l">780</span></a><a class="chip" href="#L767" data-k="ma_title"><span class="chip-n">MA_TITLE</span><span class="chip-l">784</span></a><a class="chip" href="#L767" data-k="ma_do"><span class="chip-n">MA_DO</span><span class="chip-l">785</span></a><a class="chip" href="#L767" data-k="ma_end"><span class="chip-n">MA_END</span><span class="chip-l">791</span></a><a class="chip" href="#L767" data-k="save_rxstate"><span class="chip-n">SAVE_RXSTATE</span><span class="chip-l">792</span></a><a class="chip" href="#L767" data-k="srs_1"><span class="chip-n">SRS_1</span><span class="chip-l">796</span></a><a class="chip" href="#L767" data-k="srs_2"><span class="chip-n">SRS_2</span><span class="chip-l">799</span></a><a class="chip" href="#L767" data-k="srs_3"><span class="chip-n">SRS_3</span><span class="chip-l">802</span></a></div>
+</div></div>
+<div class="sec" id="L806" data-search="25 handler  -  the answer is complete  (byte 0dh) the end of a calculation. turns the yellow wait led off, checks whether the text begins err, and lights green (success_signal) or red (error_signal) accordingly. in 1-line mode it first tries to squeeze the answer onto the same line as the equation. rx_ansend rx_a_ok rx_a_two rx_a_led rx_a_bad">
+<div class="sec-n">25</div><div>
+<p class="sec-t">HANDLER &middot; THE ANSWER IS COMPLETE  (byte 0DH)<span class="lines">806&ndash;844</span></p>
+<p class="sec-d">The end of a calculation. Turns the yellow wait LED off, checks whether the text begins ERR, and lights green (SUCCESS_SIGNAL) or red (ERROR_SIGNAL) accordingly. In 1-line mode it first tries to squeeze the answer onto the same line as the equation.</p>
+<div class="chips"><a class="chip" href="#L806" data-k="rx_ansend"><span class="chip-n">RX_ANSEND</span><span class="chip-l">814</span></a><a class="chip" href="#L806" data-k="rx_a_ok"><span class="chip-n">RX_A_OK</span><span class="chip-l">825</span></a><a class="chip" href="#L806" data-k="rx_a_two"><span class="chip-n">RX_A_TWO</span><span class="chip-l">834</span></a><a class="chip" href="#L806" data-k="rx_a_led"><span class="chip-n">RX_A_LED</span><span class="chip-l">837</span></a><a class="chip" href="#L806" data-k="rx_a_bad"><span class="chip-n">RX_A_BAD</span><span class="chip-l">842</span></a></div>
+</div></div>
+<div class="sec" id="L846" data-search="26 1-line mode  -  merge the answer onto the equation line returns with carry set if it will not fit in the 15-column window, in which case the caller falls back to the normal two-line layout. eq_append_ans eaa_fits eaa_copy eaa_nofit">
+<div class="sec-n">26</div><div>
+<p class="sec-t">1-LINE MODE &middot; MERGE THE ANSWER ONTO THE EQUATION LINE<span class="lines">846&ndash;874</span></p>
+<p class="sec-d">Returns with carry SET if it will not fit in the 15-column window, in which case the caller falls back to the normal two-line layout.</p>
+<div class="chips"><a class="chip" href="#L846" data-k="eq_append_ans"><span class="chip-n">EQ_APPEND_ANS</span><span class="chip-l">852</span></a><a class="chip" href="#L846" data-k="eaa_fits"><span class="chip-n">EAA_FITS</span><span class="chip-l">861</span></a><a class="chip" href="#L846" data-k="eaa_copy"><span class="chip-n">EAA_COPY</span><span class="chip-l">865</span></a><a class="chip" href="#L846" data-k="eaa_nofit"><span class="chip-n">EAA_NOFIT</span><span class="chip-l">872</span></a></div>
+</div></div>
+<div class="sec" id="L876" data-search="27 handler  -  clear everything  (byte 0ch) back to the idle banner, all leds except power out. rx_clearall">
+<div class="sec-n">27</div><div>
+<p class="sec-t">HANDLER &middot; CLEAR EVERYTHING  (byte 0CH)<span class="lines">876&ndash;893</span></p>
+<p class="sec-d">Back to the idle banner, all LEDs except power out.</p>
+<div class="chips"><a class="chip" href="#L876" data-k="rx_clearall"><span class="chip-n">RX_CLEARALL</span><span class="chip-l">881</span></a></div>
+</div></div>
+<div class="sec" id="L895" data-search="28 handlers  -  scroll the bottom line  (bytes 0eh / 0fh) view_pos is the left-hand column of the 16-character window into out_buf. both directions wrap around at the ends. rx_left rx_l_wrap rx_right rx_r_inc rx_s_show rx_s_end">
+<div class="sec-n">28</div><div>
+<p class="sec-t">HANDLERS &middot; SCROLL THE BOTTOM LINE  (bytes 0EH / 0FH)<span class="lines">895&ndash;921</span></p>
+<p class="sec-d">VIEW_POS is the left-hand column of the 16-character window into OUT_BUF. Both directions wrap around at the ends.</p>
+<div class="chips"><a class="chip" href="#L895" data-k="rx_left"><span class="chip-n">RX_LEFT</span><span class="chip-l">901</span></a><a class="chip" href="#L895" data-k="rx_l_wrap"><span class="chip-n">RX_L_WRAP</span><span class="chip-l">908</span></a><a class="chip" href="#L895" data-k="rx_right"><span class="chip-n">RX_RIGHT</span><span class="chip-l">911</span></a><a class="chip" href="#L895" data-k="rx_r_inc"><span class="chip-n">RX_R_INC</span><span class="chip-l">918</span></a><a class="chip" href="#L895" data-k="rx_s_show"><span class="chip-n">RX_S_SHOW</span><span class="chip-l">919</span></a><a class="chip" href="#L895" data-k="rx_s_end"><span class="chip-n">RX_S_END</span><span class="chip-l">920</span></a></div>
+</div></div>
+<div class="sec" id="L923" data-search="29 handler  -  show a one-line note on line 2 shared tail used by the password-toggle and password-disabled messages. rx_note">
+<div class="sec-n">29</div><div>
+<p class="sec-t">HANDLER &middot; SHOW A ONE-LINE NOTE ON LINE 2<span class="lines">923&ndash;930</span></p>
+<p class="sec-d">Shared tail used by the password-toggle and password-disabled messages.</p>
+<div class="chips"><a class="chip" href="#L923" data-k="rx_note"><span class="chip-n">RX_NOTE</span><span class="chip-l">928</span></a></div>
+</div></div>
+</div>
+<div class="phase" data-group>
+<div class="phase-hd"><h3>Password lock</h3><span class="rng">sections 30&ndash;35</span></div>
+<p class="phase-note">The only part of the program that blocks. It owns the screen while it runs.</p>
+<div class="sec" id="L932" data-search="30 password lock  -  storing and testing the setting pw_save writes the value and its complement together; pw_test checks the pair still agree, which is how a cold start is told apart from a warm one. pw_toggle flips the enable bit and picks the on/off message to show. pw_save pw_test pw_test_no pw_toggle pw_tog_end">
+<div class="sec-n">30</div><div>
+<p class="sec-t">PASSWORD LOCK &middot; STORING AND TESTING THE SETTING<span class="lines">932&ndash;961</span></p>
+<p class="sec-d">PW_SAVE writes the value and its complement together; PW_TEST checks the pair still agree, which is how a cold start is told apart from a warm one. PW_TOGGLE flips the enable bit and picks the ON/OFF message to show.</p>
+<div class="chips"><a class="chip" href="#L932" data-k="pw_save"><span class="chip-n">PW_SAVE</span><span class="chip-l">939</span></a><a class="chip" href="#L932" data-k="pw_test"><span class="chip-n">PW_TEST</span><span class="chip-l">945</span></a><a class="chip" href="#L932" data-k="pw_test_no"><span class="chip-n">PW_TEST_NO</span><span class="chip-l">951</span></a><a class="chip" href="#L932" data-k="pw_toggle"><span class="chip-n">PW_TOGGLE</span><span class="chip-l">954</span></a><a class="chip" href="#L932" data-k="pw_tog_end"><span class="chip-n">PW_TOG_END</span><span class="chip-l">960</span></a></div>
+</div></div>
+<div class="sec" id="L963" data-search="31 password lock  -  the lock screen itself blocks here until the right 4 digits arrive. tells the partner board to hold (link_hold) so its keys stop counting as calculator input, shows the digits as asterisks, and after 3 wrong attempts runs a 5-second lockout. on success: link_clear, access granted, and a green led flourish. pw_lock pw_ask pw_key pw_digit pw_store pw_ok pw_cheer">
+<div class="sec-n">31</div><div>
+<p class="sec-t">PASSWORD LOCK &middot; THE LOCK SCREEN ITSELF<span class="lines">963&ndash;1036</span></p>
+<p class="sec-d">Blocks here until the right 4 digits arrive. Tells the partner board to hold (LINK_HOLD) so its keys stop counting as calculator input, shows the digits as asterisks, and after 3 wrong attempts runs a 5-second lockout. On success: LINK_CLEAR, ACCESS GRANTED, and a green LED flourish.</p>
+<div class="chips"><a class="chip" href="#L963" data-k="pw_lock"><span class="chip-n">PW_LOCK</span><span class="chip-l">971</span></a><a class="chip" href="#L963" data-k="pw_ask"><span class="chip-n">PW_ASK</span><span class="chip-l">973</span></a><a class="chip" href="#L963" data-k="pw_key"><span class="chip-n">PW_KEY</span><span class="chip-l">979</span></a><a class="chip" href="#L963" data-k="pw_digit"><span class="chip-n">PW_DIGIT</span><span class="chip-l">987</span></a><a class="chip" href="#L963" data-k="pw_store"><span class="chip-n">PW_STORE</span><span class="chip-l">998</span></a><a class="chip" href="#L963" data-k="pw_ok"><span class="chip-n">PW_OK</span><span class="chip-l">1018</span></a><a class="chip" href="#L963" data-k="pw_cheer"><span class="chip-n">PW_CHEER</span><span class="chip-l">1025</span></a></div>
+</div></div>
+<div class="sec" id="L1038" data-search="32 password lock  -  wait for one key blocking read. the two-register countdown re-sends link_hold every so often in case the partner board missed the first one or was reset. pw_getkey pwg_loop pwg_done">
+<div class="sec-n">32</div><div>
+<p class="sec-t">PASSWORD LOCK &middot; WAIT FOR ONE KEY<span class="lines">1038&ndash;1054</span></p>
+<p class="sec-d">Blocking read. The two-register countdown re-sends LINK_HOLD every so often in case the partner board missed the first one or was reset.</p>
+<div class="chips"><a class="chip" href="#L1038" data-k="pw_getkey"><span class="chip-n">PW_GETKEY</span><span class="chip-l">1044</span></a><a class="chip" href="#L1038" data-k="pwg_loop"><span class="chip-n">PWG_LOOP</span><span class="chip-l">1046</span></a><a class="chip" href="#L1038" data-k="pwg_done"><span class="chip-n">PWG_DONE</span><span class="chip-l">1053</span></a></div>
+</div></div>
+<div class="sec" id="L1056" data-search="33 password lock  -  draw the **** / ____ entry field  pw_show pws_loop pws_star pws_put">
+<div class="sec-n">33</div><div>
+<p class="sec-t">PASSWORD LOCK &middot; DRAW THE **** / ____ ENTRY FIELD<span class="lines">1056&ndash;1078</span></p>
+<div class="chips"><a class="chip" href="#L1056" data-k="pw_show"><span class="chip-n">PW_SHOW</span><span class="chip-l">1059</span></a><a class="chip" href="#L1056" data-k="pws_loop"><span class="chip-n">PWS_LOOP</span><span class="chip-l">1064</span></a><a class="chip" href="#L1056" data-k="pws_star"><span class="chip-n">PWS_STAR</span><span class="chip-l">1071</span></a><a class="chip" href="#L1056" data-k="pws_put"><span class="chip-n">PWS_PUT</span><span class="chip-l">1072</span></a></div>
+</div></div>
+<div class="sec" id="L1080" data-search="34 password lock  -  compare against pw_code returns carry set if all four digits match. the code itself is the string pw_code (&#x27;1234&#x27;) near the bottom of this file. pw_check pw_cmp pw_fail">
+<div class="sec-n">34</div><div>
+<p class="sec-t">PASSWORD LOCK &middot; COMPARE AGAINST PW_CODE<span class="lines">1080&ndash;1106</span></p>
+<p class="sec-d">Returns carry SET if all four digits match. The code itself is the string PW_CODE (&#x27;1234&#x27;) near the bottom of this file.</p>
+<div class="chips"><a class="chip" href="#L1080" data-k="pw_check"><span class="chip-n">PW_CHECK</span><span class="chip-l">1086</span></a><a class="chip" href="#L1080" data-k="pw_cmp"><span class="chip-n">PW_CMP</span><span class="chip-l">1087</span></a><a class="chip" href="#L1080" data-k="pw_fail"><span class="chip-n">PW_FAIL</span><span class="chip-l">1104</span></a></div>
+</div></div>
+<div class="sec" id="L1108" data-search="35 password lock  -  the lockout countdown counts pw_lock_secs down to zero on screen, one second per pass, blinking the yellow led. the remaining count is kept in pw_state so it survives. pw_lockout pw_serve pwl_sec pwl_txt pwl_num pwl_ones">
+<div class="sec-n">35</div><div>
+<p class="sec-t">PASSWORD LOCK &middot; THE LOCKOUT COUNTDOWN<span class="lines">1108&ndash;1161</span></p>
+<p class="sec-d">Counts PW_LOCK_SECS down to zero on screen, one second per pass, blinking the yellow LED. The remaining count is kept in PW_STATE so it survives.</p>
+<div class="chips"><a class="chip" href="#L1108" data-k="pw_lockout"><span class="chip-n">PW_LOCKOUT</span><span class="chip-l">1114</span></a><a class="chip" href="#L1108" data-k="pw_serve"><span class="chip-n">PW_SERVE</span><span class="chip-l">1118</span></a><a class="chip" href="#L1108" data-k="pwl_sec"><span class="chip-n">PWL_SEC</span><span class="chip-l">1120</span></a><a class="chip" href="#L1108" data-k="pwl_txt"><span class="chip-n">PWL_TXT</span><span class="chip-l">1125</span></a><a class="chip" href="#L1108" data-k="pwl_num"><span class="chip-n">PWL_NUM</span><span class="chip-l">1132</span></a><a class="chip" href="#L1108" data-k="pwl_ones"><span class="chip-n">PWL_ONES</span><span class="chip-l">1140</span></a></div>
+</div></div>
+</div>
+<div class="phase" data-group>
+<div class="phase-hd"><h3>Background timers</h3><span class="rng">sections 36&ndash;37</span></div>
+<p class="phase-note">Called once per millisecond from the main loop.</p>
+<div class="sec" id="L1163" data-search="36 background tick  -  auto-scroll called once per millisecond from the main loop. only does anything when a finished answer or an open menu is on screen and the mode is auto; then it advances the window one column every scroll_tick milliseconds. tick_scroll ts_menu ts_mode ts_step ts_draw ts_end">
+<div class="sec-n">36</div><div>
+<p class="sec-t">BACKGROUND TICK &middot; AUTO-SCROLL<span class="lines">1163&ndash;1192</span></p>
+<p class="sec-d">Called once per millisecond from the main loop. Only does anything when a finished answer or an open menu is on screen AND the mode is AUTO; then it advances the window one column every SCROLL_TICK milliseconds.</p>
+<div class="chips"><a class="chip" href="#L1163" data-k="tick_scroll"><span class="chip-n">TICK_SCROLL</span><span class="chip-l">1170</span></a><a class="chip" href="#L1163" data-k="ts_menu"><span class="chip-n">TS_MENU</span><span class="chip-l">1174</span></a><a class="chip" href="#L1163" data-k="ts_mode"><span class="chip-n">TS_MODE</span><span class="chip-l">1176</span></a><a class="chip" href="#L1163" data-k="ts_step"><span class="chip-n">TS_STEP</span><span class="chip-l">1189</span></a><a class="chip" href="#L1163" data-k="ts_draw"><span class="chip-n">TS_DRAW</span><span class="chip-l">1190</span></a><a class="chip" href="#L1163" data-k="ts_end"><span class="chip-n">TS_END</span><span class="chip-l">1191</span></a></div>
+</div></div>
+<div class="sec off" id="L1194" data-search="37 background tick  -  power save  (currently disabled) the first instruction is ret, so the counting code below it never runs. auto-sleep now lives on the partner input board - the board with the keypad has to own anything that decides what a key press means. the code is left here, unreachable, as a record of how it worked. tick_idle ti_end">
+<div class="sec-n">37</div><div>
+<p class="sec-t">BACKGROUND TICK &middot; POWER SAVE  (currently DISABLED)<span class="flag">not reached</span><span class="lines">1194&ndash;1220</span></p>
+<p class="sec-d">The first instruction is RET, so the counting code below it never runs. Auto-sleep now lives on the partner input board - the board with the keypad has to own anything that decides what a key press means. The code is left here, unreachable, as a record of how it worked.</p>
+<div class="chips"><a class="chip" href="#L1194" data-k="tick_idle"><span class="chip-n">TICK_IDLE</span><span class="chip-l">1202</span></a><a class="chip" href="#L1194" data-k="ti_end"><span class="chip-n">TI_END</span><span class="chip-l">1219</span></a></div>
+</div></div>
+</div>
+<div class="phase" data-group>
+<div class="phase-hd"><h3>Serial driver</h3><span class="rng">sections 38&ndash;42</span></div>
+<p class="phase-note">The interrupt, the ring buffer, and the two-byte back channel.</p>
+<div class="sec" id="L1222" data-search="38 serial driver  -  uart set-up timer 1 in 8-bit auto-reload as the baud generator, uart mode 1, receiver enabled, serial interrupt on. ser_init">
+<div class="sec-n">38</div><div>
+<p class="sec-t">SERIAL DRIVER &middot; UART SET-UP<span class="lines">1222&ndash;1238</span></p>
+<p class="sec-d">Timer 1 in 8-bit auto-reload as the baud generator, UART mode 1, receiver enabled, serial interrupt on.</p>
+<div class="chips"><a class="chip" href="#L1222" data-k="ser_init"><span class="chip-n">SER_INIT</span><span class="chip-l">1228</span></a></div>
+</div></div>
+<div class="sec" id="L1240" data-search="39 serial driver  -  the receive interrupt fires on every arriving byte. pushes the byte into the ring buffer and returns immediately - it never touches the lcd. if the buffer is full the byte is dropped rather than overwriting one not yet read. ser_isr si_rx ser_room ser_out">
+<div class="sec-n">39</div><div>
+<p class="sec-t">SERIAL DRIVER &middot; THE RECEIVE INTERRUPT<span class="lines">1240&ndash;1273</span></p>
+<p class="sec-d">Fires on every arriving byte. Pushes the byte into the ring buffer and returns immediately - it never touches the LCD. If the buffer is full the byte is dropped rather than overwriting one not yet read.</p>
+<div class="chips"><a class="chip" href="#L1240" data-k="ser_isr"><span class="chip-n">SER_ISR</span><span class="chip-l">1247</span></a><a class="chip" href="#L1240" data-k="si_rx"><span class="chip-n">SI_RX</span><span class="chip-l">1253</span></a><a class="chip" href="#L1240" data-k="ser_room"><span class="chip-n">SER_ROOM</span><span class="chip-l">1261</span></a><a class="chip" href="#L1240" data-k="ser_out"><span class="chip-n">SER_OUT</span><span class="chip-l">1269</span></a></div>
+</div></div>
+<div class="sec" id="L1275" data-search="40 serial driver  -  take a byte out of the ring carry set = a byte is returned in a, carry clear = nothing waiting. ser_get sg_have">
+<div class="sec-n">40</div><div>
+<p class="sec-t">SERIAL DRIVER &middot; TAKE A BYTE OUT OF THE RING<span class="lines">1275&ndash;1296</span></p>
+<p class="sec-d">Carry SET = a byte is returned in A, carry CLEAR = nothing waiting.</p>
+<div class="chips"><a class="chip" href="#L1275" data-k="ser_get"><span class="chip-n">SER_GET</span><span class="chip-l">1280</span></a><a class="chip" href="#L1275" data-k="sg_have"><span class="chip-n">SG_HAVE</span><span class="chip-l">1285</span></a></div>
+</div></div>
+<div class="sec" id="L1298" data-search="41 serial driver  -  the main loop&#x27;s read same as ser_get, except it first hands back any byte a blocking routine pushed into pend_byte - that is how the key that ends the prank animation is not swallowed. get_byte gb_ser">
+<div class="sec-n">41</div><div>
+<p class="sec-t">SERIAL DRIVER &middot; THE MAIN LOOP'S READ<span class="lines">1298&ndash;1313</span></p>
+<p class="sec-d">Same as SER_GET, except it first hands back any byte a blocking routine pushed into PEND_BYTE - that is how the key that ends the prank animation is not swallowed.</p>
+<div class="chips"><a class="chip" href="#L1298" data-k="get_byte"><span class="chip-n">GET_BYTE</span><span class="chip-l">1305</span></a><a class="chip" href="#L1298" data-k="gb_ser"><span class="chip-n">GB_SER</span><span class="chip-l">1311</span></a></div>
+</div></div>
+<div class="sec" id="L1315" data-search="42 serial driver  -  sending on the back wire one byte, wait for it to go out. the three link_ entries are the only three things this board ever says to the input board. back_put bp_wait link_hold link_run link_clear">
+<div class="sec-n">42</div><div>
+<p class="sec-t">SERIAL DRIVER &middot; SENDING ON THE BACK WIRE<span class="lines">1315&ndash;1334</span></p>
+<p class="sec-d">One byte, wait for it to go out. The three LINK_ entries are the only three things this board ever says to the input board.</p>
+<div class="chips"><a class="chip" href="#L1315" data-k="back_put"><span class="chip-n">BACK_PUT</span><span class="chip-l">1321</span></a><a class="chip" href="#L1315" data-k="bp_wait"><span class="chip-n">BP_WAIT</span><span class="chip-l">1323</span></a><a class="chip" href="#L1315" data-k="link_hold"><span class="chip-n">LINK_HOLD</span><span class="chip-l">1326</span></a><a class="chip" href="#L1315" data-k="link_run"><span class="chip-n">LINK_RUN</span><span class="chip-l">1329</span></a><a class="chip" href="#L1315" data-k="link_clear"><span class="chip-n">LINK_CLEAR</span><span class="chip-l">1332</span></a></div>
+</div></div>
+</div>
+<div class="phase" data-group>
+<div class="phase-hd"><h3>Buffers and the screen</h3><span class="rng">sections 43&ndash;53</span></div>
+<p class="phase-note">Everything that holds text or paints it. The screen is always rebuilt, never remembered.</p>
+<div class="sec" id="L1336" data-search="43 buffers  -  add a character to the equation carry set on return means the buffer was already full. eq_append ea_room">
+<div class="sec-n">43</div><div>
+<p class="sec-t">BUFFERS &middot; ADD A CHARACTER TO THE EQUATION<span class="lines">1336&ndash;1354</span></p>
+<p class="sec-d">Carry SET on return means the buffer was already full.</p>
+<div class="chips"><a class="chip" href="#L1336" data-k="eq_append"><span class="chip-n">EQ_APPEND</span><span class="chip-l">1341</span></a><a class="chip" href="#L1336" data-k="ea_room"><span class="chip-n">EA_ROOM</span><span class="chip-l">1347</span></a></div>
+</div></div>
+<div class="sec" id="L1356" data-search="44 screen  -  paint a menu title on line 1  show_title sht_loop sht_pad sht_end">
+<div class="sec-n">44</div><div>
+<p class="sec-t">SCREEN &middot; PAINT A MENU TITLE ON LINE 1<span class="lines">1356&ndash;1376</span></p>
+<div class="chips"><a class="chip" href="#L1356" data-k="show_title"><span class="chip-n">SHOW_TITLE</span><span class="chip-l">1359</span></a><a class="chip" href="#L1356" data-k="sht_loop"><span class="chip-n">SHT_LOOP</span><span class="chip-l">1365</span></a><a class="chip" href="#L1356" data-k="sht_pad"><span class="chip-n">SHT_PAD</span><span class="chip-l">1369</span></a><a class="chip" href="#L1356" data-k="sht_end"><span class="chip-n">SHT_END</span><span class="chip-l">1375</span></a></div>
+</div></div>
+<div class="sec" id="L1378" data-search="45 screen  -  paint the equation on line 1 two entry points into the same code: show_equation ends the line with &#x27;_&#x27; (still typing), show_eq_final ends it with a space (finished). only the last eq_win characters are shown, so a long equation slides left as it is typed instead of running off the end. show_equation show_eq_final se_start se_from_zero se_pad se_write se_cursor se_done">
+<div class="sec-n">45</div><div>
+<p class="sec-t">SCREEN &middot; PAINT THE EQUATION ON LINE 1<span class="lines">1378&ndash;1421</span></p>
+<p class="sec-d">Two entry points into the same code: SHOW_EQUATION ends the line with &#x27;_&#x27; (still typing), SHOW_EQ_FINAL ends it with a space (finished). Only the last EQ_WIN characters are shown, so a long equation slides left as it is typed instead of running off the end.</p>
+<div class="chips"><a class="chip" href="#L1378" data-k="show_equation"><span class="chip-n">SHOW_EQUATION</span><span class="chip-l">1386</span></a><a class="chip" href="#L1378" data-k="show_eq_final"><span class="chip-n">SHOW_EQ_FINAL</span><span class="chip-l">1389</span></a><a class="chip" href="#L1378" data-k="se_start"><span class="chip-n">SE_START</span><span class="chip-l">1390</span></a><a class="chip" href="#L1378" data-k="se_from_zero"><span class="chip-n">SE_FROM_ZERO</span><span class="chip-l">1401</span></a><a class="chip" href="#L1378" data-k="se_pad"><span class="chip-n">SE_PAD</span><span class="chip-l">1402</span></a><a class="chip" href="#L1378" data-k="se_write"><span class="chip-n">SE_WRITE</span><span class="chip-l">1411</span></a><a class="chip" href="#L1378" data-k="se_cursor"><span class="chip-n">SE_CURSOR</span><span class="chip-l">1415</span></a><a class="chip" href="#L1378" data-k="se_done"><span class="chip-n">SE_DONE</span><span class="chip-l">1420</span></a></div>
+</div></div>
+<div class="sec" id="L1423" data-search="46 buffers  -  add a character to the answer / title both silently ignore anything past the end of their buffer. out_char oc_room title_char tc_room">
+<div class="sec-n">46</div><div>
+<p class="sec-t">BUFFERS &middot; ADD A CHARACTER TO THE ANSWER / TITLE<span class="lines">1423&ndash;1451</span></p>
+<p class="sec-d">Both silently ignore anything past the end of their buffer.</p>
+<div class="chips"><a class="chip" href="#L1423" data-k="out_char"><span class="chip-n">OUT_CHAR</span><span class="chip-l">1428</span></a><a class="chip" href="#L1423" data-k="oc_room"><span class="chip-n">OC_ROOM</span><span class="chip-l">1433</span></a><a class="chip" href="#L1423" data-k="title_char"><span class="chip-n">TITLE_CHAR</span><span class="chip-l">1440</span></a><a class="chip" href="#L1423" data-k="tc_room"><span class="chip-n">TC_ROOM</span><span class="chip-l">1445</span></a></div>
+</div></div>
+<div class="sec" id="L1453" data-search="47 screen  -  how far the bottom line can scroll scr_max = out_len - 16, or 0 if the text already fits. calc_scrmax cs_store">
+<div class="sec-n">47</div><div>
+<p class="sec-t">SCREEN &middot; HOW FAR THE BOTTOM LINE CAN SCROLL<span class="lines">1453&ndash;1465</span></p>
+<p class="sec-d">SCR_MAX = OUT_LEN - 16, or 0 if the text already fits.</p>
+<div class="chips"><a class="chip" href="#L1453" data-k="calc_scrmax"><span class="chip-n">CALC_SCRMAX</span><span class="chip-l">1458</span></a><a class="chip" href="#L1453" data-k="cs_store"><span class="chip-n">CS_STORE</span><span class="chip-l">1463</span></a></div>
+</div></div>
+<div class="sec" id="L1467" data-search="48 screen  -  paint the 16-column window on line 2 draws out_buf starting at view_pos, padding with spaces past the end so no leftovers from the previous screen are left behind. render_out ro_loop ro_text ro_put">
+<div class="sec-n">48</div><div>
+<p class="sec-t">SCREEN &middot; PAINT THE 16-COLUMN WINDOW ON LINE 2<span class="lines">1467&ndash;1494</span></p>
+<p class="sec-d">Draws OUT_BUF starting at VIEW_POS, padding with spaces past the end so no leftovers from the previous screen are left behind.</p>
+<div class="chips"><a class="chip" href="#L1467" data-k="render_out"><span class="chip-n">RENDER_OUT</span><span class="chip-l">1473</span></a><a class="chip" href="#L1467" data-k="ro_loop"><span class="chip-n">RO_LOOP</span><span class="chip-l">1479</span></a><a class="chip" href="#L1467" data-k="ro_text"><span class="chip-n">RO_TEXT</span><span class="chip-l">1486</span></a><a class="chip" href="#L1467" data-k="ro_put"><span class="chip-n">RO_PUT</span><span class="chip-l">1490</span></a></div>
+</div></div>
+<div class="sec" id="L1496" data-search="49 is this answer an error? carry set if out_buf begins with the three letters e r r. that is the only signal the input board sends for divide-by-zero, overflow, syntax and range errors, and it is what chooses the red led over the green one. is_error ie_no">
+<div class="sec-n">49</div><div>
+<p class="sec-t">IS THIS ANSWER AN ERROR?<span class="lines">1496&ndash;1521</span></p>
+<p class="sec-d">Carry SET if OUT_BUF begins with the three letters E R R. That is the only signal the input board sends for divide-by-zero, overflow, syntax and range errors, and it is what chooses the red LED over the green one.</p>
+<div class="chips"><a class="chip" href="#L1496" data-k="is_error"><span class="chip-n">IS_ERROR</span><span class="chip-l">1503</span></a><a class="chip" href="#L1496" data-k="ie_no"><span class="chip-n">IE_NO</span><span class="chip-l">1519</span></a></div>
+</div></div>
+<div class="sec" id="L1523" data-search="50 screen  -  the banner and the idle screen splash is the 4-second power-on banner; idle_screen is the same two lines shown again whenever everything has been cleared. splash sp_wait idle_screen">
+<div class="sec-n">50</div><div>
+<p class="sec-t">SCREEN &middot; THE BANNER AND THE IDLE SCREEN<span class="lines">1523&ndash;1547</span></p>
+<p class="sec-d">SPLASH is the 4-second power-on banner; IDLE_SCREEN is the same two lines shown again whenever everything has been cleared.</p>
+<div class="chips"><a class="chip" href="#L1523" data-k="splash"><span class="chip-n">SPLASH</span><span class="chip-l">1529</span></a><a class="chip" href="#L1523" data-k="sp_wait"><span class="chip-n">SP_WAIT</span><span class="chip-l">1536</span></a><a class="chip" href="#L1523" data-k="idle_screen"><span class="chip-n">IDLE_SCREEN</span><span class="chip-l">1540</span></a></div>
+</div></div>
+<div class="sec" id="L1549" data-search="51 screen  -  rebuild the whole display from the variables called after anything has taken the screen away (a note, the lock screen, the prank). nothing about the screen is remembered - it is always rebuilt from rx_state plus the buffers, which is why it can never disagree. redraw rd_live rd_both rd_typing rd_wait1 rd_input">
+<div class="sec-n">51</div><div>
+<p class="sec-t">SCREEN &middot; REBUILD THE WHOLE DISPLAY FROM THE VARIABLES<span class="lines">1549&ndash;1587</span></p>
+<p class="sec-d">Called after anything has taken the screen away (a note, the lock screen, the prank). Nothing about the screen is remembered - it is always rebuilt from RX_STATE plus the buffers, which is why it can never disagree.</p>
+<div class="chips"><a class="chip" href="#L1549" data-k="redraw"><span class="chip-n">REDRAW</span><span class="chip-l">1556</span></a><a class="chip" href="#L1549" data-k="rd_live"><span class="chip-n">RD_LIVE</span><span class="chip-l">1563</span></a><a class="chip" href="#L1549" data-k="rd_both"><span class="chip-n">RD_BOTH</span><span class="chip-l">1573</span></a><a class="chip" href="#L1549" data-k="rd_typing"><span class="chip-n">RD_TYPING</span><span class="chip-l">1577</span></a><a class="chip" href="#L1549" data-k="rd_wait1"><span class="chip-n">RD_WAIT1</span><span class="chip-l">1585</span></a><a class="chip" href="#L1549" data-k="rd_input"><span class="chip-n">RD_INPUT</span><span class="chip-l">1586</span></a></div>
+</div></div>
+<div class="sec" id="L1589" data-search="52 screen  -  clear / prepare the bottom line  show_prompt sp_two">
+<div class="sec-n">52</div><div>
+<p class="sec-t">SCREEN &middot; CLEAR / PREPARE THE BOTTOM LINE<span class="lines">1589&ndash;1597</span></p>
+<div class="chips"><a class="chip" href="#L1589" data-k="show_prompt"><span class="chip-n">SHOW_PROMPT</span><span class="chip-l">1592</span></a><a class="chip" href="#L1589" data-k="sp_two"><span class="chip-n">SP_TWO</span><span class="chip-l">1595</span></a></div>
+</div></div>
+<div class="sec" id="L1599" data-search="53 screen  -  print a code-memory string on a given line takes a zero-terminated string via dptr, pads it out to all 16 columns. show_line1 show_line2 show_text st_next st_pad">
+<div class="sec-n">53</div><div>
+<p class="sec-t">SCREEN &middot; PRINT A CODE-MEMORY STRING ON A GIVEN LINE<span class="lines">1599&ndash;1624</span></p>
+<p class="sec-d">Takes a zero-terminated string via DPTR, pads it out to all 16 columns.</p>
+<div class="chips"><a class="chip" href="#L1599" data-k="show_line1"><span class="chip-n">SHOW_LINE1</span><span class="chip-l">1604</span></a><a class="chip" href="#L1599" data-k="show_line2"><span class="chip-n">SHOW_LINE2</span><span class="chip-l">1608</span></a><a class="chip" href="#L1599" data-k="show_text"><span class="chip-n">SHOW_TEXT</span><span class="chip-l">1611</span></a><a class="chip" href="#L1599" data-k="st_next"><span class="chip-n">ST_NEXT</span><span class="chip-l">1612</span></a><a class="chip" href="#L1599" data-k="st_pad"><span class="chip-n">ST_PAD</span><span class="chip-l">1620</span></a></div>
+</div></div>
+</div>
+<div class="phase" data-group>
+<div class="phase-hd"><h3>Demonstrations</h3><span class="rng">sections 54&ndash;55</span></div>
+<p class="phase-note">The two features that exist for the assessor, not the calculator.</p>
+<div class="sec" id="L1626" data-search="54 demo  -  the 1-line and 2-line display tests the assignment&#x27;s display-a-string-in-1-line-and-2-line-mode requirement. switches the lcd&#x27;s function-set between one and two lines and prints text including two of the custom characters. string_one string_two">
+<div class="sec-n">54</div><div>
+<p class="sec-t">DEMO &middot; THE 1-LINE AND 2-LINE DISPLAY TESTS<span class="lines">1626&ndash;1644</span></p>
+<p class="sec-d">The assignment&#x27;s display-a-string-in-1-line-and-2-line-mode requirement. Switches the LCD&#x27;s function-set between one and two lines and prints text including two of the custom characters.</p>
+<div class="chips"><a class="chip" href="#L1626" data-k="string_one"><span class="chip-n">STRING_ONE</span><span class="chip-l">1633</span></a><a class="chip" href="#L1626" data-k="string_two"><span class="chip-n">STRING_TWO</span><span class="chip-l">1638</span></a></div>
+</div></div>
+<div class="sec" id="L1646" data-search="55 demo  -  the fake system error prank fake error message, red led, then a progress bar drawn out of the four custom bar characters so it fills a fifth of a cell at a time, then gotcha!. joke_wait parks the key that ends it in pend_byte so the main loop still sees it. joke_demo pd_step pd_bar pd_cell pd_edge pd_full pd_put joke_wait">
+<div class="sec-n">55</div><div>
+<p class="sec-t">DEMO &middot; THE FAKE SYSTEM ERROR PRANK<span class="lines">1646&ndash;1702</span></p>
+<p class="sec-d">Fake error message, red LED, then a progress bar drawn out of the four custom bar characters so it fills a fifth of a cell at a time, then GOTCHA!. JOKE_WAIT parks the key that ends it in PEND_BYTE so the main loop still sees it.</p>
+<div class="chips"><a class="chip" href="#L1646" data-k="joke_demo"><span class="chip-n">JOKE_DEMO</span><span class="chip-l">1654</span></a><a class="chip" href="#L1646" data-k="pd_step"><span class="chip-n">PD_STEP</span><span class="chip-l">1661</span></a><a class="chip" href="#L1646" data-k="pd_bar"><span class="chip-n">PD_BAR</span><span class="chip-l">1662</span></a><a class="chip" href="#L1646" data-k="pd_cell"><span class="chip-n">PD_CELL</span><span class="chip-l">1666</span></a><a class="chip" href="#L1646" data-k="pd_edge"><span class="chip-n">PD_EDGE</span><span class="chip-l">1674</span></a><a class="chip" href="#L1646" data-k="pd_full"><span class="chip-n">PD_FULL</span><span class="chip-l">1679</span></a><a class="chip" href="#L1646" data-k="pd_put"><span class="chip-n">PD_PUT</span><span class="chip-l">1680</span></a><a class="chip" href="#L1646" data-k="joke_wait"><span class="chip-n">JOKE_WAIT</span><span class="chip-l">1698</span></a></div>
+</div></div>
+</div>
+<div class="phase" data-group>
+<div class="phase-hd"><h3>Low-level driver</h3><span class="rng">sections 56&ndash;60</span></div>
+<p class="phase-note">The only code that touches the LCD pins, plus the LEDs and the delay loops.</p>
+<div class="sec" id="L1704" data-search="56 lcd  -  switch between 1-line and 2-line mode lcd_lines remembers the current mode so the (slow) function-set command is only re-sent when it actually changes. lcd_one lcd_two lcd_n_set lcd_n_same">
+<div class="sec-n">56</div><div>
+<p class="sec-t">LCD &middot; SWITCH BETWEEN 1-LINE AND 2-LINE MODE<span class="lines">1704&ndash;1726</span></p>
+<p class="sec-d">LCD_LINES remembers the current mode so the (slow) function-set command is only re-sent when it actually changes.</p>
+<div class="chips"><a class="chip" href="#L1704" data-k="lcd_one"><span class="chip-n">LCD_ONE</span><span class="chip-l">1710</span></a><a class="chip" href="#L1704" data-k="lcd_two"><span class="chip-n">LCD_TWO</span><span class="chip-l">1716</span></a><a class="chip" href="#L1704" data-k="lcd_n_set"><span class="chip-n">LCD_N_SET</span><span class="chip-l">1720</span></a><a class="chip" href="#L1704" data-k="lcd_n_same"><span class="chip-n">LCD_N_SAME</span><span class="chip-l">1725</span></a></div>
+</div></div>
+<div class="sec" id="L1728" data-search="57 led indicators error_signal  : red on for about 2 seconds - long enough to still be lit success_signal: green stays on for about 1 second, then out. note it only error_signal es_loop success_signal ss_loop">
+<div class="sec-n">57</div><div>
+<p class="sec-t">LED INDICATORS<span class="lines">1728&ndash;1750</span></p>
+<p class="sec-d">ERROR_SIGNAL  : red on for about 2 seconds - long enough to still be lit SUCCESS_SIGNAL: green stays on for about 1 second, then out. Note it only</p>
+<div class="chips"><a class="chip" href="#L1728" data-k="error_signal"><span class="chip-n">ERROR_SIGNAL</span><span class="chip-l">1736</span></a><a class="chip" href="#L1728" data-k="es_loop"><span class="chip-n">ES_LOOP</span><span class="chip-l">1738</span></a><a class="chip" href="#L1728" data-k="success_signal"><span class="chip-n">SUCCESS_SIGNAL</span><span class="chip-l">1744</span></a><a class="chip" href="#L1728" data-k="ss_loop"><span class="chip-n">SS_LOOP</span><span class="chip-l">1745</span></a></div>
+</div></div>
+<div class="sec" id="L1752" data-search="58 hardware  -  port and lcd initialisation port_init parks the buses low. lcd_init is the hd44780&#x27;s documented power-on sequence - function set sent three times, display on, entry mode, clear. lcd_cgram then loads the 64 bytes of custom character pixels. port_init lcd_init lcd_cgram cg_loop">
+<div class="sec-n">58</div><div>
+<p class="sec-t">HARDWARE &middot; PORT AND LCD INITIALISATION<span class="lines">1752&ndash;1793</span></p>
+<p class="sec-d">PORT_INIT parks the buses low. LCD_INIT is the HD44780&#x27;s documented power-on sequence - function set sent three times, display on, entry mode, clear. LCD_CGRAM then loads the 64 bytes of custom character pixels.</p>
+<div class="chips"><a class="chip" href="#L1752" data-k="port_init"><span class="chip-n">PORT_INIT</span><span class="chip-l">1759</span></a><a class="chip" href="#L1752" data-k="lcd_init"><span class="chip-n">LCD_INIT</span><span class="chip-l">1764</span></a><a class="chip" href="#L1752" data-k="lcd_cgram"><span class="chip-n">LCD_CGRAM</span><span class="chip-l">1781</span></a><a class="chip" href="#L1752" data-k="cg_loop"><span class="chip-n">CG_LOOP</span><span class="chip-l">1785</span></a></div>
+</div></div>
+<div class="sec" id="L1795" data-search="59 lcd  -  low-level write  (the only code that drives the pins) put the byte on p1, set rs (0 = command, 1 = character), rw low, pulse e high then low to latch it, then wait. the busy flag is never read - rw is wired for writing only - so the wait is a fixed delay instead: 2 ms after a command (clear is the slow one) and 50 us after a character. lcd_wcmd lcd_wdata lcd_spaces">
+<div class="sec-n">59</div><div>
+<p class="sec-t">LCD &middot; LOW-LEVEL WRITE  (the only code that drives the pins)<span class="lines">1795&ndash;1827</span></p>
+<p class="sec-d">Put the byte on P1, set RS (0 = command, 1 = character), RW low, pulse E high then low to latch it, then wait. The busy flag is never read - RW is wired for writing only - so the wait is a fixed delay instead: 2 ms after a command (CLEAR is the slow one) and 50 us after a character.</p>
+<div class="chips"><a class="chip" href="#L1795" data-k="lcd_wcmd"><span class="chip-n">LCD_WCMD</span><span class="chip-l">1803</span></a><a class="chip" href="#L1795" data-k="lcd_wdata"><span class="chip-n">LCD_WDATA</span><span class="chip-l">1813</span></a><a class="chip" href="#L1795" data-k="lcd_spaces"><span class="chip-n">LCD_SPACES</span><span class="chip-l">1823</span></a></div>
+</div></div>
+<div class="sec" id="L1829" data-search="60 delay routines  (software loops, no timer used) all three are just nested djnz counts. they are tuned by ms_loops at the top of the file - 20 for the 11.0592 mhz board, 1 for the simulator. r5, r6 and r7 are used as the counters, so no caller may rely on them. delay_50us d50_loop delay_2ms d2_out d2_in delay_ms dms_out dms_in delay_500ms">
+<div class="sec-n">60</div><div>
+<p class="sec-t">DELAY ROUTINES  (software loops, no timer used)<span class="lines">1829&ndash;1858</span></p>
+<p class="sec-d">All three are just nested DJNZ counts. They are tuned by MS_LOOPS at the top of the file - 20 for the 11.0592 MHz board, 1 for the simulator. R5, R6 and R7 are used as the counters, so no caller may rely on them.</p>
+<div class="chips"><a class="chip" href="#L1829" data-k="delay_50us"><span class="chip-n">DELAY_50US</span><span class="chip-l">1836</span></a><a class="chip" href="#L1829" data-k="d50_loop"><span class="chip-n">D50_LOOP</span><span class="chip-l">1837</span></a><a class="chip" href="#L1829" data-k="delay_2ms"><span class="chip-n">DELAY_2MS</span><span class="chip-l">1840</span></a><a class="chip" href="#L1829" data-k="d2_out"><span class="chip-n">D2_OUT</span><span class="chip-l">1841</span></a><a class="chip" href="#L1829" data-k="d2_in"><span class="chip-n">D2_IN</span><span class="chip-l">1842</span></a><a class="chip" href="#L1829" data-k="delay_ms"><span class="chip-n">DELAY_MS</span><span class="chip-l">1846</span></a><a class="chip" href="#L1829" data-k="dms_out"><span class="chip-n">DMS_OUT</span><span class="chip-l">1847</span></a><a class="chip" href="#L1829" data-k="dms_in"><span class="chip-n">DMS_IN</span><span class="chip-l">1848</span></a><a class="chip" href="#L1829" data-k="delay_500ms"><span class="chip-n">DELAY_500MS</span><span class="chip-l">1853</span></a></div>
+</div></div>
+</div>
+<div class="phase" data-group>
+<div class="phase-hd"><h3>Tables and text</h3><span class="rng">sections 61&ndash;62</span></div>
+<p class="phase-note">Pixel patterns and zero-terminated strings, read with MOVC.</p>
+<div class="sec" id="L1860" data-search="61 lookup tables bartab  - the four progress-bar fills, in order, for the prank animation. cg_data - 8 characters x 8 rows of 5 pixels, loaded into the lcd&#x27;s cgram bartab cg_data">
+<div class="sec-n">61</div><div>
+<p class="sec-t">LOOKUP TABLES<span class="lines">1860&ndash;1878</span></p>
+<p class="sec-d">BARTAB  - the four progress-bar fills, in order, for the prank animation. CG_DATA - 8 characters x 8 rows of 5 pixels, loaded into the LCD&#x27;s CGRAM</p>
+<div class="chips"><a class="chip" href="#L1860" data-k="bartab"><span class="chip-n">BARTAB</span><span class="chip-l">1867</span></a><a class="chip" href="#L1860" data-k="cg_data"><span class="chip-n">CG_DATA</span><span class="chip-l">1869</span></a></div>
+</div></div>
+<div class="sec" id="L1880" data-search="62 text strings  (all zero-terminated, read with movc) pw_code in the middle of this block is the 4-digit password itself. the 08h..0fh values embedded in some strings are the custom characters. msg_home1 msg_home2 msg_blank msg_wait msg_long msg_pw1 msg_pwbad msg_pwok msg_welcome msg_pwon msg_pwoff msg_pwdis msg_pwlock msg_pwwait pw_code msg_1line msg_2line_a msg_2line_b msg_prank1 msg_prank2 msg_prank3">
+<div class="sec-n">62</div><div>
+<p class="sec-t">TEXT STRINGS  (all zero-terminated, read with MOVC)<span class="lines">1880&ndash;1916</span></p>
+<p class="sec-d">PW_CODE in the middle of this block is the 4-digit password itself. The 08H..0FH values embedded in some strings are the custom characters.</p>
+<div class="chips"><a class="chip" href="#L1880" data-k="msg_home1"><span class="chip-n">MSG_HOME1</span><span class="chip-l">1886</span></a><a class="chip" href="#L1880" data-k="msg_home2"><span class="chip-n">MSG_HOME2</span><span class="chip-l">1887</span></a><a class="chip" href="#L1880" data-k="msg_blank"><span class="chip-n">MSG_BLANK</span><span class="chip-l">1889</span></a><a class="chip" href="#L1880" data-k="msg_wait"><span class="chip-n">MSG_WAIT</span><span class="chip-l">1890</span></a><a class="chip" href="#L1880" data-k="msg_long"><span class="chip-n">MSG_LONG</span><span class="chip-l">1892</span></a><a class="chip" href="#L1880" data-k="msg_pw1"><span class="chip-n">MSG_PW1</span><span class="chip-l">1894</span></a><a class="chip" href="#L1880" data-k="msg_pwbad"><span class="chip-n">MSG_PWBAD</span><span class="chip-l">1895</span></a><a class="chip" href="#L1880" data-k="msg_pwok"><span class="chip-n">MSG_PWOK</span><span class="chip-l">1896</span></a><a class="chip" href="#L1880" data-k="msg_welcome"><span class="chip-n">MSG_WELCOME</span><span class="chip-l">1897</span></a><a class="chip" href="#L1880" data-k="msg_pwon"><span class="chip-n">MSG_PWON</span><span class="chip-l">1898</span></a><a class="chip" href="#L1880" data-k="msg_pwoff"><span class="chip-n">MSG_PWOFF</span><span class="chip-l">1899</span></a><a class="chip" href="#L1880" data-k="msg_pwdis"><span class="chip-n">MSG_PWDIS</span><span class="chip-l">1900</span></a><a class="chip" href="#L1880" data-k="msg_pwlock"><span class="chip-n">MSG_PWLOCK</span><span class="chip-l">1901</span></a><a class="chip" href="#L1880" data-k="msg_pwwait"><span class="chip-n">MSG_PWWAIT</span><span class="chip-l">1902</span></a><a class="chip" href="#L1880" data-k="pw_code"><span class="chip-n">PW_CODE</span><span class="chip-l">1903</span></a><a class="chip" href="#L1880" data-k="msg_1line"><span class="chip-n">MSG_1LINE</span><span class="chip-l">1905</span></a><a class="chip" href="#L1880" data-k="msg_2line_a"><span class="chip-n">MSG_2LINE_A</span><span class="chip-l">1907</span></a><a class="chip" href="#L1880" data-k="msg_2line_b"><span class="chip-n">MSG_2LINE_B</span><span class="chip-l">1909</span></a><a class="chip" href="#L1880" data-k="msg_prank1"><span class="chip-n">MSG_PRANK1</span><span class="chip-l">1911</span></a><a class="chip" href="#L1880" data-k="msg_prank2"><span class="chip-n">MSG_PRANK2</span><span class="chip-l">1912</span></a><a class="chip" href="#L1880" data-k="msg_prank3"><span class="chip-n">MSG_PRANK3</span><span class="chip-l">1913</span></a></div>
+</div></div>
+</div>
+</section>
+<section data-group>
+<h2>Every label, A to Z</h2>
+<p class="h2note">All 354 labels and named constants, with the line each is defined on and the section it belongs to.</p>
+<div class="index">
+<a class="ix" href="#L1315" data-search="back_put" title="section 42"><b>BACK_PUT</b><span>1321</span></a>
+<a class="ix" href="#L1860" data-search="bartab" title="section 61"><b>BARTAB</b><span>1867</span></a>
+<a class="ix" href="#L173" data-search="bk_clear" title="section 5"><b>BK_CLEAR</b><span>182</span></a>
+<a class="ix" href="#L173" data-search="bk_hold" title="section 5"><b>BK_HOLD</b><span>180</span></a>
+<a class="ix" href="#L173" data-search="bk_run" title="section 5"><b>BK_RUN</b><span>181</span></a>
+<a class="ix" href="#L1315" data-search="bp_wait" title="section 42"><b>BP_WAIT</b><span>1323</span></a>
+<a class="ix" href="#L1453" data-search="calc_scrmax" title="section 47"><b>CALC_SCRMAX</b><span>1458</span></a>
+<a class="ix" href="#L1860" data-search="cg_data" title="section 61"><b>CG_DATA</b><span>1869</span></a>
+<a class="ix" href="#L1752" data-search="cg_loop" title="section 58"><b>CG_LOOP</b><span>1785</span></a>
+<a class="ix" href="#L248" data-search="ch_bar1" title="section 9"><b>CH_BAR1</b><span>257</span></a>
+<a class="ix" href="#L248" data-search="ch_bar3" title="section 9"><b>CH_BAR3</b><span>258</span></a>
+<a class="ix" href="#L248" data-search="ch_bar5" title="section 9"><b>CH_BAR5</b><span>259</span></a>
+<a class="ix" href="#L248" data-search="ch_bar7" title="section 9"><b>CH_BAR7</b><span>260</span></a>
+<a class="ix" href="#L248" data-search="ch_heart" title="section 9"><b>CH_HEART</b><span>262</span></a>
+<a class="ix" href="#L248" data-search="ch_smile" title="section 9"><b>CH_SMILE</b><span>261</span></a>
+<a class="ix" href="#L248" data-search="ch_sq2" title="section 9"><b>CH_SQ2</b><span>256</span></a>
+<a class="ix" href="#L248" data-search="ch_sqrt" title="section 9"><b>CH_SQRT</b><span>255</span></a>
+<a class="ix" href="#L228" data-search="cmd_cgram" title="section 8"><b>CMD_CGRAM</b><span>241</span></a>
+<a class="ix" href="#L228" data-search="cmd_clear" title="section 8"><b>CMD_CLEAR</b><span>240</span></a>
+<a class="ix" href="#L228" data-search="cmd_entry" title="section 8"><b>CMD_ENTRY</b><span>239</span></a>
+<a class="ix" href="#L228" data-search="cmd_func" title="section 8"><b>CMD_FUNC</b><span>235</span></a>
+<a class="ix" href="#L228" data-search="cmd_func1" title="section 8"><b>CMD_FUNC1</b><span>237</span></a>
+<a class="ix" href="#L228" data-search="cmd_on" title="section 8"><b>CMD_ON</b><span>238</span></a>
+<a class="ix" href="#L282" data-search="cnt1" title="section 11"><b>CNT1</b><span>299</span></a>
+<a class="ix" href="#L282" data-search="cnt2" title="section 11"><b>CNT2</b><span>300</span></a>
+<a class="ix" href="#L1453" data-search="cs_store" title="section 47"><b>CS_STORE</b><span>1463</span></a>
+<a class="ix" href="#L1829" data-search="d2_in" title="section 60"><b>D2_IN</b><span>1842</span></a>
+<a class="ix" href="#L1829" data-search="d2_out" title="section 60"><b>D2_OUT</b><span>1841</span></a>
+<a class="ix" href="#L1829" data-search="d50_loop" title="section 60"><b>D50_LOOP</b><span>1837</span></a>
+<a class="ix" href="#L1829" data-search="delay_2ms" title="section 60"><b>DELAY_2MS</b><span>1840</span></a>
+<a class="ix" href="#L1829" data-search="delay_500ms" title="section 60"><b>DELAY_500MS</b><span>1853</span></a>
+<a class="ix" href="#L1829" data-search="delay_50us" title="section 60"><b>DELAY_50US</b><span>1836</span></a>
+<a class="ix" href="#L1829" data-search="delay_ms" title="section 60"><b>DELAY_MS</b><span>1846</span></a>
+<a class="ix" href="#L1829" data-search="dms_in" title="section 60"><b>DMS_IN</b><span>1848</span></a>
+<a class="ix" href="#L1829" data-search="dms_out" title="section 60"><b>DMS_OUT</b><span>1847</span></a>
+<a class="ix" href="#L846" data-search="eaa_copy" title="section 26"><b>EAA_COPY</b><span>865</span></a>
+<a class="ix" href="#L846" data-search="eaa_fits" title="section 26"><b>EAA_FITS</b><span>861</span></a>
+<a class="ix" href="#L846" data-search="eaa_nofit" title="section 26"><b>EAA_NOFIT</b><span>872</span></a>
+<a class="ix" href="#L1336" data-search="ea_room" title="section 43"><b>EA_ROOM</b><span>1347</span></a>
+<a class="ix" href="#L1336" data-search="eq_append" title="section 43"><b>EQ_APPEND</b><span>1341</span></a>
+<a class="ix" href="#L846" data-search="eq_append_ans" title="section 26"><b>EQ_APPEND_ANS</b><span>852</span></a>
+<a class="ix" href="#L308" data-search="eq_buf" title="section 12"><b>EQ_BUF</b><span>316</span></a>
+<a class="ix" href="#L282" data-search="eq_len" title="section 11"><b>EQ_LEN</b><span>292</span></a>
+<a class="ix" href="#L308" data-search="eq_max" title="section 12"><b>EQ_MAX</b><span>317</span></a>
+<a class="ix" href="#L228" data-search="eq_win" title="section 8"><b>EQ_WIN</b><span>245</span></a>
+<a class="ix" href="#L1728" data-search="error_signal" title="section 57"><b>ERROR_SIGNAL</b><span>1736</span></a>
+<a class="ix" href="#L351" data-search="err_hold" title="section 14"><b>ERR_HOLD</b><span>358</span></a>
+<a class="ix" href="#L1728" data-search="es_loop" title="section 57"><b>ES_LOOP</b><span>1738</span></a>
+<a class="ix" href="#L265" data-search="f_1row" title="section 10"><b>F_1ROW</b><span>279</span></a>
+<a class="ix" href="#L265" data-search="f_err" title="section 10"><b>F_ERR</b><span>271</span></a>
+<a class="ix" href="#L265" data-search="f_lit" title="section 10"><b>F_LIT</b><span>275</span></a>
+<a class="ix" href="#L265" data-search="f_menu" title="section 10"><b>F_MENU</b><span>277</span></a>
+<a class="ix" href="#L265" data-search="f_note" title="section 10"><b>F_NOTE</b><span>272</span></a>
+<a class="ix" href="#L265" data-search="f_p2" title="section 10"><b>F_P2</b><span>276</span></a>
+<a class="ix" href="#L265" data-search="f_sleep" title="section 10"><b>F_SLEEP</b><span>273</span></a>
+<a class="ix" href="#L265" data-search="f_txdone" title="section 10"><b>F_TXDONE</b><span>274</span></a>
+<a class="ix" href="#L1298" data-search="gb_ser" title="section 41"><b>GB_SER</b><span>1311</span></a>
+<a class="ix" href="#L1298" data-search="get_byte" title="section 41"><b>GET_BYTE</b><span>1305</span></a>
+<a class="ix" href="#L282" data-search="idle_hi" title="section 11"><b>IDLE_HI</b><span>302</span></a>
+<a class="ix" href="#L351" data-search="idle_limit_h" title="section 14"><b>IDLE_LIMIT_H</b><span>365</span></a>
+<a class="ix" href="#L351" data-search="idle_limit_l" title="section 14"><b>IDLE_LIMIT_L</b><span>366</span></a>
+<a class="ix" href="#L282" data-search="idle_lo" title="section 11"><b>IDLE_LO</b><span>301</span></a>
+<a class="ix" href="#L1523" data-search="idle_screen" title="section 50"><b>IDLE_SCREEN</b><span>1540</span></a>
+<a class="ix" href="#L1496" data-search="ie_no" title="section 49"><b>IE_NO</b><span>1519</span></a>
+<a class="ix" href="#L1496" data-search="is_error" title="section 49"><b>IS_ERROR</b><span>1503</span></a>
+<a class="ix" href="#L1646" data-search="joke_demo" title="section 55"><b>JOKE_DEMO</b><span>1654</span></a>
+<a class="ix" href="#L1646" data-search="joke_wait" title="section 55"><b>JOKE_WAIT</b><span>1698</span></a>
+<a class="ix" href="#L106" data-search="lcd_bus" title="section 1"><b>LCD_BUS</b><span>114</span></a>
+<a class="ix" href="#L1752" data-search="lcd_cgram" title="section 58"><b>LCD_CGRAM</b><span>1781</span></a>
+<a class="ix" href="#L228" data-search="lcd_cols" title="section 8"><b>LCD_COLS</b><span>244</span></a>
+<a class="ix" href="#L106" data-search="lcd_en" title="section 1"><b>LCD_EN</b><span>123</span></a>
+<a class="ix" href="#L1752" data-search="lcd_init" title="section 58"><b>LCD_INIT</b><span>1764</span></a>
+<a class="ix" href="#L308" data-search="lcd_lines" title="section 12"><b>LCD_LINES</b><span>332</span></a>
+<a class="ix" href="#L1704" data-search="lcd_n_same" title="section 56"><b>LCD_N_SAME</b><span>1725</span></a>
+<a class="ix" href="#L1704" data-search="lcd_n_set" title="section 56"><b>LCD_N_SET</b><span>1720</span></a>
+<a class="ix" href="#L1704" data-search="lcd_one" title="section 56"><b>LCD_ONE</b><span>1710</span></a>
+<a class="ix" href="#L106" data-search="lcd_rs" title="section 1"><b>LCD_RS</b><span>121</span></a>
+<a class="ix" href="#L106" data-search="lcd_rw" title="section 1"><b>LCD_RW</b><span>122</span></a>
+<a class="ix" href="#L1795" data-search="lcd_spaces" title="section 59"><b>LCD_SPACES</b><span>1823</span></a>
+<a class="ix" href="#L1704" data-search="lcd_two" title="section 56"><b>LCD_TWO</b><span>1716</span></a>
+<a class="ix" href="#L1795" data-search="lcd_wcmd" title="section 59"><b>LCD_WCMD</b><span>1803</span></a>
+<a class="ix" href="#L1795" data-search="lcd_wdata" title="section 59"><b>LCD_WDATA</b><span>1813</span></a>
+<a class="ix" href="#L106" data-search="led_bus" title="section 1"><b>LED_BUS</b><span>115</span></a>
+<a class="ix" href="#L106" data-search="led_error" title="section 1"><b>LED_ERROR</b><span>117</span></a>
+<a class="ix" href="#L106" data-search="led_ok" title="section 1"><b>LED_OK</b><span>119</span></a>
+<a class="ix" href="#L106" data-search="led_power" title="section 1"><b>LED_POWER</b><span>120</span></a>
+<a class="ix" href="#L106" data-search="led_wait" title="section 1"><b>LED_WAIT</b><span>118</span></a>
+<a class="ix" href="#L228" data-search="line1" title="section 8"><b>LINE1</b><span>242</span></a>
+<a class="ix" href="#L228" data-search="line2" title="section 8"><b>LINE2</b><span>243</span></a>
+<a class="ix" href="#L1315" data-search="link_clear" title="section 42"><b>LINK_CLEAR</b><span>1332</span></a>
+<a class="ix" href="#L1315" data-search="link_hold" title="section 42"><b>LINK_HOLD</b><span>1326</span></a>
+<a class="ix" href="#L1315" data-search="link_run" title="section 42"><b>LINK_RUN</b><span>1329</span></a>
+<a class="ix" href="#L394" data-search="main" title="section 16"><b>MAIN</b><span>401</span></a>
+<a class="ix" href="#L394" data-search="main_ask" title="section 16"><b>MAIN_ASK</b><span>433</span></a>
+<a class="ix" href="#L446" data-search="main_loop" title="section 17"><b>MAIN_LOOP</b><span>453</span></a>
+<a class="ix" href="#L394" data-search="main_open" title="section 16"><b>MAIN_OPEN</b><span>436</span></a>
+<a class="ix" href="#L394" data-search="main_warm" title="section 16"><b>MAIN_WARM</b><span>429</span></a>
+<a class="ix" href="#L767" data-search="ma_do" title="section 24"><b>MA_DO</b><span>785</span></a>
+<a class="ix" href="#L767" data-search="ma_end" title="section 24"><b>MA_END</b><span>791</span></a>
+<a class="ix" href="#L767" data-search="ma_title" title="section 24"><b>MA_TITLE</b><span>784</span></a>
+<a class="ix" href="#L767" data-search="menu_abandon" title="section 24"><b>MENU_ABANDON</b><span>780</span></a>
+<a class="ix" href="#L462" data-search="ml_awake" title="section 18"><b>ML_AWAKE</b><span>481</span></a>
+<a class="ix" href="#L462" data-search="ml_d1" title="section 18"><b>ML_D1</b><span>486</span></a>
+<a class="ix" href="#L462" data-search="ml_d10" title="section 18"><b>ML_D10</b><span>557</span></a>
+<a class="ix" href="#L462" data-search="ml_d10_off" title="section 18"><b>ML_D10_OFF</b><span>564</span></a>
+<a class="ix" href="#L462" data-search="ml_d11" title="section 18"><b>ML_D11</b><span>567</span></a>
+<a class="ix" href="#L462" data-search="ml_d12" title="section 18"><b>ML_D12</b><span>571</span></a>
+<a class="ix" href="#L462" data-search="ml_d13" title="section 18"><b>ML_D13</b><span>575</span></a>
+<a class="ix" href="#L462" data-search="ml_d14" title="section 18"><b>ML_D14</b><span>579</span></a>
+<a class="ix" href="#L462" data-search="ml_d15" title="section 18"><b>ML_D15</b><span>585</span></a>
+<a class="ix" href="#L462" data-search="ml_d16" title="section 18"><b>ML_D16</b><span>588</span></a>
+<a class="ix" href="#L462" data-search="ml_d17" title="section 18"><b>ML_D17</b><span>593</span></a>
+<a class="ix" href="#L462" data-search="ml_d1a" title="section 18"><b>ML_D1A</b><span>490</span></a>
+<a class="ix" href="#L462" data-search="ml_d2" title="section 18"><b>ML_D2</b><span>493</span></a>
+<a class="ix" href="#L462" data-search="ml_d2m" title="section 18"><b>ML_D2M</b><span>500</span></a>
+<a class="ix" href="#L462" data-search="ml_d2n" title="section 18"><b>ML_D2N</b><span>496</span></a>
+<a class="ix" href="#L462" data-search="ml_d2s" title="section 18"><b>ML_D2S</b><span>503</span></a>
+<a class="ix" href="#L462" data-search="ml_d3" title="section 18"><b>ML_D3</b><span>506</span></a>
+<a class="ix" href="#L462" data-search="ml_d3n" title="section 18"><b>ML_D3N</b><span>509</span></a>
+<a class="ix" href="#L462" data-search="ml_d4" title="section 18"><b>ML_D4</b><span>512</span></a>
+<a class="ix" href="#L462" data-search="ml_d5" title="section 18"><b>ML_D5</b><span>515</span></a>
+<a class="ix" href="#L462" data-search="ml_d6" title="section 18"><b>ML_D6</b><span>518</span></a>
+<a class="ix" href="#L462" data-search="ml_d7" title="section 18"><b>ML_D7</b><span>521</span></a>
+<a class="ix" href="#L462" data-search="ml_d8" title="section 18"><b>ML_D8</b><span>524</span></a>
+<a class="ix" href="#L462" data-search="ml_d9" title="section 18"><b>ML_D9</b><span>528</span></a>
+<a class="ix" href="#L462" data-search="ml_d9a" title="section 18"><b>ML_D9A</b><span>532</span></a>
+<a class="ix" href="#L462" data-search="ml_d9b" title="section 18"><b>ML_D9B</b><span>536</span></a>
+<a class="ix" href="#L462" data-search="ml_d9c" title="section 18"><b>ML_D9C</b><span>540</span></a>
+<a class="ix" href="#L462" data-search="ml_d9d" title="section 18"><b>ML_D9D</b><span>544</span></a>
+<a class="ix" href="#L462" data-search="ml_d9e" title="section 18"><b>ML_D9E</b><span>548</span></a>
+<a class="ix" href="#L462" data-search="ml_d9f" title="section 18"><b>ML_D9F</b><span>552</span></a>
+<a class="ix" href="#L462" data-search="ml_dispatch" title="section 18"><b>ML_DISPATCH</b><span>470</span></a>
+<a class="ix" href="#L462" data-search="ml_ignore" title="section 18"><b>ML_IGNORE</b><span>608</span></a>
+<a class="ix" href="#L462" data-search="ml_print" title="section 18"><b>ML_PRINT</b><span>598</span></a>
+<a class="ix" href="#L462" data-search="ml_wake_draw" title="section 18"><b>ML_WAKE_DRAW</b><span>477</span></a>
+<a class="ix" href="#L351" data-search="ms2_loops" title="section 14"><b>MS2_LOOPS</b><span>363</span></a>
+<a class="ix" href="#L1880" data-search="msg_1line" title="section 62"><b>MSG_1LINE</b><span>1905</span></a>
+<a class="ix" href="#L1880" data-search="msg_2line_a" title="section 62"><b>MSG_2LINE_A</b><span>1907</span></a>
+<a class="ix" href="#L1880" data-search="msg_2line_b" title="section 62"><b>MSG_2LINE_B</b><span>1909</span></a>
+<a class="ix" href="#L1880" data-search="msg_blank" title="section 62"><b>MSG_BLANK</b><span>1889</span></a>
+<a class="ix" href="#L1880" data-search="msg_home1" title="section 62"><b>MSG_HOME1</b><span>1886</span></a>
+<a class="ix" href="#L1880" data-search="msg_home2" title="section 62"><b>MSG_HOME2</b><span>1887</span></a>
+<a class="ix" href="#L1880" data-search="msg_long" title="section 62"><b>MSG_LONG</b><span>1892</span></a>
+<a class="ix" href="#L1880" data-search="msg_prank1" title="section 62"><b>MSG_PRANK1</b><span>1911</span></a>
+<a class="ix" href="#L1880" data-search="msg_prank2" title="section 62"><b>MSG_PRANK2</b><span>1912</span></a>
+<a class="ix" href="#L1880" data-search="msg_prank3" title="section 62"><b>MSG_PRANK3</b><span>1913</span></a>
+<a class="ix" href="#L1880" data-search="msg_pw1" title="section 62"><b>MSG_PW1</b><span>1894</span></a>
+<a class="ix" href="#L1880" data-search="msg_pwbad" title="section 62"><b>MSG_PWBAD</b><span>1895</span></a>
+<a class="ix" href="#L1880" data-search="msg_pwdis" title="section 62"><b>MSG_PWDIS</b><span>1900</span></a>
+<a class="ix" href="#L1880" data-search="msg_pwlock" title="section 62"><b>MSG_PWLOCK</b><span>1901</span></a>
+<a class="ix" href="#L1880" data-search="msg_pwoff" title="section 62"><b>MSG_PWOFF</b><span>1899</span></a>
+<a class="ix" href="#L1880" data-search="msg_pwok" title="section 62"><b>MSG_PWOK</b><span>1896</span></a>
+<a class="ix" href="#L1880" data-search="msg_pwon" title="section 62"><b>MSG_PWON</b><span>1898</span></a>
+<a class="ix" href="#L1880" data-search="msg_pwwait" title="section 62"><b>MSG_PWWAIT</b><span>1902</span></a>
+<a class="ix" href="#L1880" data-search="msg_wait" title="section 62"><b>MSG_WAIT</b><span>1890</span></a>
+<a class="ix" href="#L1880" data-search="msg_welcome" title="section 62"><b>MSG_WELCOME</b><span>1897</span></a>
+<a class="ix" href="#L351" data-search="ms_loops" title="section 14"><b>MS_LOOPS</b><span>361</span></a>
+<a class="ix" href="#L1423" data-search="oc_room" title="section 46"><b>OC_ROOM</b><span>1433</span></a>
+<a class="ix" href="#L351" data-search="ok_hold" title="section 14"><b>OK_HOLD</b><span>359</span></a>
+<a class="ix" href="#L308" data-search="out_buf" title="section 12"><b>OUT_BUF</b><span>319</span></a>
+<a class="ix" href="#L1423" data-search="out_char" title="section 46"><b>OUT_CHAR</b><span>1428</span></a>
+<a class="ix" href="#L282" data-search="out_len" title="section 11"><b>OUT_LEN</b><span>293</span></a>
+<a class="ix" href="#L308" data-search="out_max" title="section 12"><b>OUT_MAX</b><span>320</span></a>
+<a class="ix" href="#L1646" data-search="pd_bar" title="section 55"><b>PD_BAR</b><span>1662</span></a>
+<a class="ix" href="#L1646" data-search="pd_cell" title="section 55"><b>PD_CELL</b><span>1666</span></a>
+<a class="ix" href="#L1646" data-search="pd_edge" title="section 55"><b>PD_EDGE</b><span>1674</span></a>
+<a class="ix" href="#L1646" data-search="pd_full" title="section 55"><b>PD_FULL</b><span>1679</span></a>
+<a class="ix" href="#L1646" data-search="pd_put" title="section 55"><b>PD_PUT</b><span>1680</span></a>
+<a class="ix" href="#L1646" data-search="pd_step" title="section 55"><b>PD_STEP</b><span>1661</span></a>
+<a class="ix" href="#L282" data-search="pend_byte" title="section 11"><b>PEND_BYTE</b><span>304</span></a>
+<a class="ix" href="#L1752" data-search="port_init" title="section 58"><b>PORT_INIT</b><span>1759</span></a>
+<a class="ix" href="#L1038" data-search="pwg_done" title="section 32"><b>PWG_DONE</b><span>1053</span></a>
+<a class="ix" href="#L1038" data-search="pwg_loop" title="section 32"><b>PWG_LOOP</b><span>1046</span></a>
+<a class="ix" href="#L1108" data-search="pwl_num" title="section 35"><b>PWL_NUM</b><span>1132</span></a>
+<a class="ix" href="#L1108" data-search="pwl_ones" title="section 35"><b>PWL_ONES</b><span>1140</span></a>
+<a class="ix" href="#L1108" data-search="pwl_sec" title="section 35"><b>PWL_SEC</b><span>1120</span></a>
+<a class="ix" href="#L1108" data-search="pwl_txt" title="section 35"><b>PWL_TXT</b><span>1125</span></a>
+<a class="ix" href="#L1056" data-search="pws_loop" title="section 33"><b>PWS_LOOP</b><span>1064</span></a>
+<a class="ix" href="#L1056" data-search="pws_put" title="section 33"><b>PWS_PUT</b><span>1072</span></a>
+<a class="ix" href="#L1056" data-search="pws_star" title="section 33"><b>PWS_STAR</b><span>1071</span></a>
+<a class="ix" href="#L963" data-search="pw_ask" title="section 31"><b>PW_ASK</b><span>973</span></a>
+<a class="ix" href="#L335" data-search="pw_bit_on" title="section 13"><b>PW_BIT_ON</b><span>345</span></a>
+<a class="ix" href="#L308" data-search="pw_buf" title="section 12"><b>PW_BUF</b><span>322</span></a>
+<a class="ix" href="#L1080" data-search="pw_check" title="section 34"><b>PW_CHECK</b><span>1086</span></a>
+<a class="ix" href="#L963" data-search="pw_cheer" title="section 31"><b>PW_CHEER</b><span>1025</span></a>
+<a class="ix" href="#L1080" data-search="pw_cmp" title="section 34"><b>PW_CMP</b><span>1087</span></a>
+<a class="ix" href="#L1880" data-search="pw_code" title="section 62"><b>PW_CODE</b><span>1903</span></a>
+<a class="ix" href="#L335" data-search="pw_default" title="section 13"><b>PW_DEFAULT</b><span>347</span></a>
+<a class="ix" href="#L963" data-search="pw_digit" title="section 31"><b>PW_DIGIT</b><span>987</span></a>
+<a class="ix" href="#L1080" data-search="pw_fail" title="section 34"><b>PW_FAIL</b><span>1104</span></a>
+<a class="ix" href="#L1038" data-search="pw_getkey" title="section 32"><b>PW_GETKEY</b><span>1044</span></a>
+<a class="ix" href="#L963" data-search="pw_key" title="section 31"><b>PW_KEY</b><span>979</span></a>
+<a class="ix" href="#L963" data-search="pw_lock" title="section 31"><b>PW_LOCK</b><span>971</span></a>
+<a class="ix" href="#L1108" data-search="pw_lockout" title="section 35"><b>PW_LOCKOUT</b><span>1114</span></a>
+<a class="ix" href="#L335" data-search="pw_lock_secs" title="section 13"><b>PW_LOCK_SECS</b><span>348</span></a>
+<a class="ix" href="#L335" data-search="pw_mirror" title="section 13"><b>PW_MIRROR</b><span>344</span></a>
+<a class="ix" href="#L963" data-search="pw_ok" title="section 31"><b>PW_OK</b><span>1018</span></a>
+<a class="ix" href="#L932" data-search="pw_save" title="section 30"><b>PW_SAVE</b><span>939</span></a>
+<a class="ix" href="#L1108" data-search="pw_serve" title="section 35"><b>PW_SERVE</b><span>1118</span></a>
+<a class="ix" href="#L1056" data-search="pw_show" title="section 33"><b>PW_SHOW</b><span>1059</span></a>
+<a class="ix" href="#L335" data-search="pw_state" title="section 13"><b>PW_STATE</b><span>342</span></a>
+<a class="ix" href="#L963" data-search="pw_store" title="section 31"><b>PW_STORE</b><span>998</span></a>
+<a class="ix" href="#L932" data-search="pw_test" title="section 30"><b>PW_TEST</b><span>945</span></a>
+<a class="ix" href="#L932" data-search="pw_test_no" title="section 30"><b>PW_TEST_NO</b><span>951</span></a>
+<a class="ix" href="#L932" data-search="pw_toggle" title="section 30"><b>PW_TOGGLE</b><span>954</span></a>
+<a class="ix" href="#L932" data-search="pw_tog_end" title="section 30"><b>PW_TOG_END</b><span>960</span></a>
+<a class="ix" href="#L308" data-search="pw_tries" title="section 12"><b>PW_TRIES</b><span>323</span></a>
+<a class="ix" href="#L1549" data-search="rd_both" title="section 51"><b>RD_BOTH</b><span>1573</span></a>
+<a class="ix" href="#L1549" data-search="rd_input" title="section 51"><b>RD_INPUT</b><span>1586</span></a>
+<a class="ix" href="#L1549" data-search="rd_live" title="section 51"><b>RD_LIVE</b><span>1563</span></a>
+<a class="ix" href="#L1549" data-search="rd_typing" title="section 51"><b>RD_TYPING</b><span>1577</span></a>
+<a class="ix" href="#L1549" data-search="rd_wait1" title="section 51"><b>RD_WAIT1</b><span>1585</span></a>
+<a class="ix" href="#L1549" data-search="redraw" title="section 51"><b>REDRAW</b><span>1556</span></a>
+<a class="ix" href="#L1467" data-search="render_out" title="section 48"><b>RENDER_OUT</b><span>1473</span></a>
+<a class="ix" href="#L744" data-search="rne_menu" title="section 23"><b>RNE_MENU</b><span>761</span></a>
+<a class="ix" href="#L1467" data-search="ro_loop" title="section 48"><b>RO_LOOP</b><span>1479</span></a>
+<a class="ix" href="#L1467" data-search="ro_put" title="section 48"><b>RO_PUT</b><span>1490</span></a>
+<a class="ix" href="#L1467" data-search="ro_text" title="section 48"><b>RO_TEXT</b><span>1486</span></a>
+<a class="ix" href="#L767" data-search="rxm_end" title="section 24"><b>RXM_END</b><span>779</span></a>
+<a class="ix" href="#L707" data-search="rx_ansbegin" title="section 22"><b>RX_ANSBEGIN</b><span>714</span></a>
+<a class="ix" href="#L806" data-search="rx_ansend" title="section 25"><b>RX_ANSEND</b><span>814</span></a>
+<a class="ix" href="#L173" data-search="rx_auto" title="section 5"><b>RX_AUTO</b><span>185</span></a>
+<a class="ix" href="#L806" data-search="rx_a_bad" title="section 25"><b>RX_A_BAD</b><span>842</span></a>
+<a class="ix" href="#L806" data-search="rx_a_led" title="section 25"><b>RX_A_LED</b><span>837</span></a>
+<a class="ix" href="#L806" data-search="rx_a_ok" title="section 25"><b>RX_A_OK</b><span>825</span></a>
+<a class="ix" href="#L806" data-search="rx_a_two" title="section 25"><b>RX_A_TWO</b><span>834</span></a>
+<a class="ix" href="#L149" data-search="rx_back" title="section 4"><b>RX_BACK</b><span>162</span></a>
+<a class="ix" href="#L173" data-search="rx_badpw" title="section 5"><b>RX_BADPW</b><span>192</span></a>
+<a class="ix" href="#L149" data-search="rx_clear" title="section 4"><b>RX_CLEAR</b><span>164</span></a>
+<a class="ix" href="#L876" data-search="rx_clearall" title="section 27"><b>RX_CLEARALL</b><span>881</span></a>
+<a class="ix" href="#L149" data-search="rx_end" title="section 4"><b>RX_END</b><span>165</span></a>
+<a class="ix" href="#L173" data-search="rx_joke" title="section 5"><b>RX_JOKE</b><span>199</span></a>
+<a class="ix" href="#L895" data-search="rx_left" title="section 28"><b>RX_LEFT</b><span>901</span></a>
+<a class="ix" href="#L173" data-search="rx_line1" title="section 5"><b>RX_LINE1</b><span>197</span></a>
+<a class="ix" href="#L173" data-search="rx_line2" title="section 5"><b>RX_LINE2</b><span>198</span></a>
+<a class="ix" href="#L149" data-search="rx_lit" title="section 4"><b>RX_LIT</b><span>161</span></a>
+<a class="ix" href="#L173" data-search="rx_lock" title="section 5"><b>RX_LOCK</b><span>195</span></a>
+<a class="ix" href="#L895" data-search="rx_l_wrap" title="section 28"><b>RX_L_WRAP</b><span>908</span></a>
+<a class="ix" href="#L173" data-search="rx_manual" title="section 5"><b>RX_MANUAL</b><span>184</span></a>
+<a class="ix" href="#L149" data-search="rx_mclose" title="section 4"><b>RX_MCLOSE</b><span>168</span></a>
+<a class="ix" href="#L767" data-search="rx_mclosed" title="section 24"><b>RX_MCLOSED</b><span>775</span></a>
+<a class="ix" href="#L149" data-search="rx_menu1" title="section 4"><b>RX_MENU1</b><span>158</span></a>
+<a class="ix" href="#L707" data-search="rx_menubegin" title="section 22"><b>RX_MENUBEGIN</b><span>730</span></a>
+<a class="ix" href="#L707" data-search="rx_menulist" title="section 22"><b>RX_MENULIST</b><span>737</span></a>
+<a class="ix" href="#L149" data-search="rx_msep" title="section 4"><b>RX_MSEP</b><span>163</span></a>
+<a class="ix" href="#L611" data-search="rx_neweq" title="section 19"><b>RX_NEWEQ</b><span>617</span></a>
+<a class="ix" href="#L923" data-search="rx_note" title="section 29"><b>RX_NOTE</b><span>928</span></a>
+<a class="ix" href="#L149" data-search="rx_note1" title="section 4"><b>RX_NOTE1</b><span>159</span></a>
+<a class="ix" href="#L149" data-search="rx_note2" title="section 4"><b>RX_NOTE2</b><span>160</span></a>
+<a class="ix" href="#L707" data-search="rx_notebegin" title="section 22"><b>RX_NOTEBEGIN</b><span>722</span></a>
+<a class="ix" href="#L744" data-search="rx_noteend" title="section 23"><b>RX_NOTEEND</b><span>750</span></a>
+<a class="ix" href="#L173" data-search="rx_okled" title="section 5"><b>RX_OKLED</b><span>194</span></a>
+<a class="ix" href="#L149" data-search="rx_p1" title="section 4"><b>RX_P1</b><span>169</span></a>
+<a class="ix" href="#L149" data-search="rx_p2" title="section 4"><b>RX_P2</b><span>170</span></a>
+<a class="ix" href="#L636" data-search="rx_print" title="section 20"><b>RX_PRINT</b><span>643</span></a>
+<a class="ix" href="#L173" data-search="rx_pwtog" title="section 5"><b>RX_PWTOG</b><span>196</span></a>
+<a class="ix" href="#L636" data-search="rx_p_add" title="section 20"><b>RX_P_ADD</b><span>676</span></a>
+<a class="ix" href="#L636" data-search="rx_p_ans" title="section 20"><b>RX_P_ANS</b><span>649</span></a>
+<a class="ix" href="#L636" data-search="rx_p_done" title="section 20"><b>RX_P_DONE</b><span>687</span></a>
+<a class="ix" href="#L636" data-search="rx_p_eq" title="section 20"><b>RX_P_EQ</b><span>655</span></a>
+<a class="ix" href="#L636" data-search="rx_p_fresh" title="section 20"><b>RX_P_FRESH</b><span>663</span></a>
+<a class="ix" href="#L636" data-search="rx_p_full" title="section 20"><b>RX_P_FULL</b><span>688</span></a>
+<a class="ix" href="#L636" data-search="rx_p_new" title="section 20"><b>RX_P_NEW</b><span>659</span></a>
+<a class="ix" href="#L693" data-search="rx_rb_end" title="section 21"><b>RX_RB_END</b><span>704</span></a>
+<a class="ix" href="#L149" data-search="rx_result" title="section 4"><b>RX_RESULT</b><span>156</span></a>
+<a class="ix" href="#L895" data-search="rx_right" title="section 28"><b>RX_RIGHT</b><span>911</span></a>
+<a class="ix" href="#L173" data-search="rx_rows1" title="section 5"><b>RX_ROWS1</b><span>186</span></a>
+<a class="ix" href="#L173" data-search="rx_rows2" title="section 5"><b>RX_ROWS2</b><span>187</span></a>
+<a class="ix" href="#L693" data-search="rx_rubout" title="section 21"><b>RX_RUBOUT</b><span>698</span></a>
+<a class="ix" href="#L895" data-search="rx_r_inc" title="section 28"><b>RX_R_INC</b><span>918</span></a>
+<a class="ix" href="#L149" data-search="rx_scrl" title="section 4"><b>RX_SCRL</b><span>166</span></a>
+<a class="ix" href="#L149" data-search="rx_scrr" title="section 4"><b>RX_SCRR</b><span>167</span></a>
+<a class="ix" href="#L149" data-search="rx_start" title="section 4"><b>RX_START</b><span>155</span></a>
+<a class="ix" href="#L282" data-search="rx_state" title="section 11"><b>RX_STATE</b><span>291</span></a>
+<a class="ix" href="#L895" data-search="rx_s_end" title="section 28"><b>RX_S_END</b><span>920</span></a>
+<a class="ix" href="#L895" data-search="rx_s_show" title="section 28"><b>RX_S_SHOW</b><span>919</span></a>
+<a class="ix" href="#L173" data-search="rx_waitoff" title="section 5"><b>RX_WAITOFF</b><span>190</span></a>
+<a class="ix" href="#L173" data-search="rx_waiton" title="section 5"><b>RX_WAITON</b><span>189</span></a>
+<a class="ix" href="#L767" data-search="save_rxstate" title="section 24"><b>SAVE_RXSTATE</b><span>792</span></a>
+<a class="ix" href="#L282" data-search="save_state" title="section 11"><b>SAVE_STATE</b><span>305</span></a>
+<a class="ix" href="#L351" data-search="scroll_tick" title="section 14"><b>SCROLL_TICK</b><span>368</span></a>
+<a class="ix" href="#L218" data-search="scr_auto" title="section 7"><b>SCR_AUTO</b><span>225</span></a>
+<a class="ix" href="#L218" data-search="scr_manual" title="section 7"><b>SCR_MANUAL</b><span>224</span></a>
+<a class="ix" href="#L282" data-search="scr_max" title="section 11"><b>SCR_MAX</b><span>295</span></a>
+<a class="ix" href="#L282" data-search="scr_mode" title="section 11"><b>SCR_MODE</b><span>296</span></a>
+<a class="ix" href="#L1275" data-search="ser_get" title="section 40"><b>SER_GET</b><span>1280</span></a>
+<a class="ix" href="#L308" data-search="ser_head" title="section 12"><b>SER_HEAD</b><span>325</span></a>
+<a class="ix" href="#L1222" data-search="ser_init" title="section 38"><b>SER_INIT</b><span>1228</span></a>
+<a class="ix" href="#L1240" data-search="ser_isr" title="section 39"><b>SER_ISR</b><span>1247</span></a>
+<a class="ix" href="#L138" data-search="ser_mask" title="section 3"><b>SER_MASK</b><span>146</span></a>
+<a class="ix" href="#L1240" data-search="ser_out" title="section 39"><b>SER_OUT</b><span>1269</span></a>
+<a class="ix" href="#L126" data-search="ser_reload" title="section 2"><b>SER_RELOAD</b><span>133</span></a>
+<a class="ix" href="#L138" data-search="ser_ring" title="section 3"><b>SER_RING</b><span>145</span></a>
+<a class="ix" href="#L1240" data-search="ser_room" title="section 39"><b>SER_ROOM</b><span>1261</span></a>
+<a class="ix" href="#L126" data-search="ser_scon" title="section 2"><b>SER_SCON</b><span>135</span></a>
+<a class="ix" href="#L308" data-search="ser_tail" title="section 12"><b>SER_TAIL</b><span>326</span></a>
+<a class="ix" href="#L126" data-search="ser_tmod" title="section 2"><b>SER_TMOD</b><span>134</span></a>
+<a class="ix" href="#L1378" data-search="se_cursor" title="section 45"><b>SE_CURSOR</b><span>1415</span></a>
+<a class="ix" href="#L1378" data-search="se_done" title="section 45"><b>SE_DONE</b><span>1420</span></a>
+<a class="ix" href="#L1378" data-search="se_from_zero" title="section 45"><b>SE_FROM_ZERO</b><span>1401</span></a>
+<a class="ix" href="#L1378" data-search="se_pad" title="section 45"><b>SE_PAD</b><span>1402</span></a>
+<a class="ix" href="#L1378" data-search="se_start" title="section 45"><b>SE_START</b><span>1390</span></a>
+<a class="ix" href="#L1378" data-search="se_write" title="section 45"><b>SE_WRITE</b><span>1411</span></a>
+<a class="ix" href="#L1275" data-search="sg_have" title="section 40"><b>SG_HAVE</b><span>1285</span></a>
+<a class="ix" href="#L1378" data-search="show_equation" title="section 45"><b>SHOW_EQUATION</b><span>1386</span></a>
+<a class="ix" href="#L1378" data-search="show_eq_final" title="section 45"><b>SHOW_EQ_FINAL</b><span>1389</span></a>
+<a class="ix" href="#L1599" data-search="show_line1" title="section 53"><b>SHOW_LINE1</b><span>1604</span></a>
+<a class="ix" href="#L1599" data-search="show_line2" title="section 53"><b>SHOW_LINE2</b><span>1608</span></a>
+<a class="ix" href="#L1589" data-search="show_prompt" title="section 52"><b>SHOW_PROMPT</b><span>1592</span></a>
+<a class="ix" href="#L1599" data-search="show_text" title="section 53"><b>SHOW_TEXT</b><span>1611</span></a>
+<a class="ix" href="#L1356" data-search="show_title" title="section 44"><b>SHOW_TITLE</b><span>1359</span></a>
+<a class="ix" href="#L1356" data-search="sht_end" title="section 44"><b>SHT_END</b><span>1375</span></a>
+<a class="ix" href="#L1356" data-search="sht_loop" title="section 44"><b>SHT_LOOP</b><span>1365</span></a>
+<a class="ix" href="#L1356" data-search="sht_pad" title="section 44"><b>SHT_PAD</b><span>1369</span></a>
+<a class="ix" href="#L1240" data-search="si_rx" title="section 39"><b>SI_RX</b><span>1253</span></a>
+<a class="ix" href="#L1523" data-search="splash" title="section 50"><b>SPLASH</b><span>1529</span></a>
+<a class="ix" href="#L351" data-search="splash_time" title="section 14"><b>SPLASH_TIME</b><span>370</span></a>
+<a class="ix" href="#L1589" data-search="sp_two" title="section 52"><b>SP_TWO</b><span>1595</span></a>
+<a class="ix" href="#L1523" data-search="sp_wait" title="section 50"><b>SP_WAIT</b><span>1536</span></a>
+<a class="ix" href="#L767" data-search="srs_1" title="section 24"><b>SRS_1</b><span>796</span></a>
+<a class="ix" href="#L767" data-search="srs_2" title="section 24"><b>SRS_2</b><span>799</span></a>
+<a class="ix" href="#L767" data-search="srs_3" title="section 24"><b>SRS_3</b><span>802</span></a>
+<a class="ix" href="#L1728" data-search="ss_loop" title="section 57"><b>SS_LOOP</b><span>1745</span></a>
+<a class="ix" href="#L282" data-search="stack_top" title="section 11"><b>STACK_TOP</b><span>290</span></a>
+<a class="ix" href="#L1626" data-search="string_one" title="section 54"><b>STRING_ONE</b><span>1633</span></a>
+<a class="ix" href="#L1626" data-search="string_two" title="section 54"><b>STRING_TWO</b><span>1638</span></a>
+<a class="ix" href="#L202" data-search="st_ans" title="section 6"><b>ST_ANS</b><span>212</span></a>
+<a class="ix" href="#L202" data-search="st_done" title="section 6"><b>ST_DONE</b><span>213</span></a>
+<a class="ix" href="#L202" data-search="st_eq" title="section 6"><b>ST_EQ</b><span>210</span></a>
+<a class="ix" href="#L202" data-search="st_idle" title="section 6"><b>ST_IDLE</b><span>209</span></a>
+<a class="ix" href="#L202" data-search="st_menu" title="section 6"><b>ST_MENU</b><span>214</span></a>
+<a class="ix" href="#L1599" data-search="st_next" title="section 53"><b>ST_NEXT</b><span>1612</span></a>
+<a class="ix" href="#L1599" data-search="st_pad" title="section 53"><b>ST_PAD</b><span>1620</span></a>
+<a class="ix" href="#L202" data-search="st_title" title="section 6"><b>ST_TITLE</b><span>215</span></a>
+<a class="ix" href="#L202" data-search="st_wait" title="section 6"><b>ST_WAIT</b><span>211</span></a>
+<a class="ix" href="#L1728" data-search="success_signal" title="section 57"><b>SUCCESS_SIGNAL</b><span>1744</span></a>
+<a class="ix" href="#L1423" data-search="tc_room" title="section 46"><b>TC_ROOM</b><span>1445</span></a>
+<a class="ix" href="#L282" data-search="tick" title="section 11"><b>TICK</b><span>303</span></a>
+<a class="ix" href="#L1194" data-search="tick_idle" title="section 37"><b>TICK_IDLE</b><span>1202</span></a>
+<a class="ix" href="#L1163" data-search="tick_scroll" title="section 36"><b>TICK_SCROLL</b><span>1170</span></a>
+<a class="ix" href="#L308" data-search="title_buf" title="section 12"><b>TITLE_BUF</b><span>328</span></a>
+<a class="ix" href="#L1423" data-search="title_char" title="section 46"><b>TITLE_CHAR</b><span>1440</span></a>
+<a class="ix" href="#L308" data-search="title_len" title="section 12"><b>TITLE_LEN</b><span>330</span></a>
+<a class="ix" href="#L308" data-search="title_max" title="section 12"><b>TITLE_MAX</b><span>329</span></a>
+<a class="ix" href="#L1194" data-search="ti_end" title="section 37"><b>TI_END</b><span>1219</span></a>
+<a class="ix" href="#L282" data-search="tmpa" title="section 11"><b>TMPA</b><span>297</span></a>
+<a class="ix" href="#L282" data-search="tmpb" title="section 11"><b>TMPB</b><span>298</span></a>
+<a class="ix" href="#L1163" data-search="ts_draw" title="section 36"><b>TS_DRAW</b><span>1190</span></a>
+<a class="ix" href="#L1163" data-search="ts_end" title="section 36"><b>TS_END</b><span>1191</span></a>
+<a class="ix" href="#L1163" data-search="ts_menu" title="section 36"><b>TS_MENU</b><span>1174</span></a>
+<a class="ix" href="#L1163" data-search="ts_mode" title="section 36"><b>TS_MODE</b><span>1176</span></a>
+<a class="ix" href="#L1163" data-search="ts_step" title="section 36"><b>TS_STEP</b><span>1189</span></a>
+<a class="ix" href="#L351" data-search="us50_loops" title="section 14"><b>US50_LOOPS</b><span>362</span></a>
+<a class="ix" href="#L282" data-search="view_pos" title="section 11"><b>VIEW_POS</b><span>294</span></a>
+</div></section>
+<footer><span>Generated from output_commented.asm &mdash; 1803 lines, 2611 bytes assembled.</span><span>Group A &middot; June 2026</span></footer>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'),empty=document.getElementById('empty');
+  var secs=[].slice.call(document.querySelectorAll('[data-search]'));
+  var groups=[].slice.call(document.querySelectorAll('[data-group]'));
+  function run(){
+    var v=q.value.trim().toLowerCase(),hits=0;
+    secs.forEach(function(el){
+      var on=!v||el.getAttribute('data-search').indexOf(v)>-1;
+      el.hidden=!on; if(on)hits++;
+    });
+    groups.forEach(function(g){
+      g.hidden=!g.querySelector('[data-search]:not([hidden])');
+    });
+    empty.style.display=hits?'none':'block';
+  }
+  q.addEventListener('input',run);
+  document.addEventListener('keydown',function(ev){
+    if(ev.key==='/'&&document.activeElement!==q){ev.preventDefault();q.focus();}
+    if(ev.key==='Escape'&&document.activeElement===q){q.value='';run();q.blur();}
+  });
+})();
+</script>

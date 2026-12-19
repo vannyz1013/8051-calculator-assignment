@@ -1,0 +1,69 @@
+# Microprocessors Assignment — 8051 Calculator
+
+UGEA2633 Microprocessor & Microcontroller System, June 2026 session (UTAR), Group 19.
+
+A keypad-and-LCD calculator for the **AT89S52** (8051 family) at **11.0592 MHz**,
+written in 8051 assembly for the MCU 8051 IDE assembler. It does arithmetic,
+bitwise logic, number-base display (decimal / hex / binary), menus, password lock,
+power saving, and a few extras.
+
+These are the final versions of the programs printed in **Appendix (iii)** of the
+submitted slides.
+
+## The code
+
+| File | What it is | Slides (Appendix iii) |
+|---|---|---|
+| [`two-board/input_latest.asm`](two-board/input_latest.asm) | Board A: keypad + all the maths. No LCD; sends everything over UART | pp. 155–264 |
+| [`two-board/output_latest.asm`](two-board/output_latest.asm) | Board B: LCD display, menus, password, power save, LEDs | pp. 265–348 |
+| [`single-board/combined_calculator.asm`](single-board/combined_calculator.asm) | Everything on one AT89S52 (keypad + LCD) | pp. 349–454 |
+
+Each `.asm` has its assembled `.hex` next to it — that is the file to burn.
+
+### Two-board wiring (UART link)
+
+```
+Board A pin 11 (TxD, P3.1)  ---->  Board B pin 10 (RxD, P3.0)
+Board A pin 10 (RxD, P3.0)  <----  Board B pin 11 (TxD, P3.1)
+GND                         ----   GND
+```
+
+The forward wire carries the equation and the answer; the back wire tells the
+keypad board when the display is locked or asleep. Both boards must use the same
+11.0592 MHz crystal.
+
+### Single-board wiring
+
+```
+LCD D0..D7    P1.0..P1.7      LCD RS/RW/E   P3.5 / P3.6 / P3.7
+Keypad rows   P2.0..P2.3      columns       P2.4..P2.7
+```
+
+The full pinout is in the header comment of each `.asm` file.
+
+## Building
+
+Open the `.asm` in MCU 8051 IDE and assemble, or from the command line:
+
+```
+mcu8051ide --assemble input_latest.asm
+```
+
+This writes `.hex`, `.lst` and `.bin` next to the source. Burn the **`.hex`**, not
+the `.bin`: the IDE's `.bin` export is not reliable.
+
+## Docs
+
+| | |
+|---|---|
+| [`docs/two-board/calculator-user-manual.html`](docs/two-board/calculator-user-manual.html), [`8051-calculator-manual.pdf`](docs/two-board/8051-calculator-manual.pdf) | User manual: every key, menu and error message |
+| [`docs/two-board/combined_circuit.html`](docs/two-board/combined_circuit.html) | Two-board circuit and how the link works |
+| [`docs/two-board/input_latest_explained.html`](docs/two-board/input_latest_explained.html), [`output_latest_explained.html`](docs/two-board/output_latest_explained.html) | Walk-through of each program |
+| [`docs/two-board/output_function_map.html`](docs/two-board/output_function_map.html) | Map of the display board's routines |
+| [`docs/two-board/demo-script.html`](docs/two-board/demo-script.html) | The demonstration script |
+| [`docs/two-board/combined_actual_circuit.pdf`](docs/two-board/combined_actual_circuit.pdf) | Photos of the real two-board circuit |
+| [`docs/single-board/display_design.html`](docs/single-board/display_design.html) | Display design notes |
+| [`docs/single-board/output-circuit-diagram.pdf`](docs/single-board/output-circuit-diagram.pdf) | Photos of the real single-board circuit |
+| [`photos/`](photos/) | Hand-written pin maps for the input and output boards |
+
+HTML docs are self-contained: download and open them in a browser.

@@ -1,0 +1,1292 @@
+<title>Display Board Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+
+<style>
+:root{
+  --bg:#F4F6F8;
+  --surface:#FFFFFF;
+  --surface-2:#EDF1F4;
+  --ink:#141D26;
+  --ink-2:#3B4A58;
+  --muted:#657485;
+  --border:#DCE3EA;
+  --border-strong:#C3CED8;
+  --accent:#0A6B78;
+  --accent-ink:#075059;
+  --accent-wash:#E2F0F1;
+  --led-red:#C43D2E;
+  --led-orange:#C97A16;
+  --led-green:#2F8B4E;
+  --led-blue:#2E62B8;
+  --code-bg:#1A232D;
+  --code-ink:#DCE6EE;
+  --code-dim:#7C8FA1;
+  --code-key:#79C7D1;
+  --code-cmt:#6F8494;
+  --shadow:0 1px 2px rgba(20,29,38,.05), 0 8px 24px -16px rgba(20,29,38,.28);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E141A;
+    --surface:#161E26;
+    --surface-2:#1C262F;
+    --ink:#E7EEF4;
+    --ink-2:#C0CCD7;
+    --muted:#8B9AA8;
+    --border:#26323D;
+    --border-strong:#35434F;
+    --accent:#48B8C4;
+    --accent-ink:#7FD3DB;
+    --accent-wash:#123134;
+    --led-red:#E4796A;
+    --led-orange:#E0A54B;
+    --led-green:#5FBE7E;
+    --led-blue:#6E9BE8;
+    --code-bg:#0A1016;
+    --code-ink:#DCE6EE;
+    --code-dim:#7C8FA1;
+    --code-key:#79C7D1;
+    --code-cmt:#66798A;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E141A;
+  --surface:#161E26;
+  --surface-2:#1C262F;
+  --ink:#E7EEF4;
+  --ink-2:#C0CCD7;
+  --muted:#8B9AA8;
+  --border:#26323D;
+  --border-strong:#35434F;
+  --accent:#48B8C4;
+  --accent-ink:#7FD3DB;
+  --accent-wash:#123134;
+  --led-red:#E4796A;
+  --led-orange:#E0A54B;
+  --led-green:#5FBE7E;
+  --led-blue:#6E9BE8;
+  --code-bg:#0A1016;
+  --code-ink:#DCE6EE;
+  --code-dim:#7C8FA1;
+  --code-key:#79C7D1;
+  --code-cmt:#66798A;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size:17px;
+  line-height:1.65;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.ui{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+code,pre,.mono{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace}
+
+/* ---------- shell ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 96px}
+.masthead{
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+  padding:48px 0 40px;
+  margin-bottom:40px;
+}
+.masthead .wrap{padding-bottom:0}
+.eyebrow{
+  font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  margin:0 0 14px;
+}
+h1{
+  font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.1;
+  letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;
+}
+.standfirst{
+  font-size:19px;color:var(--ink-2);max-width:62ch;margin:0 0 24px;
+}
+.filepath{
+  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+  color:var(--muted);background:var(--surface-2);border:1px solid var(--border);
+  border-radius:5px;padding:5px 10px;word-break:break-all;
+}
+
+.cols{display:grid;grid-template-columns:1fr;gap:40px}
+@media (min-width:1000px){
+  .cols{grid-template-columns:232px minmax(0,1fr);gap:56px;align-items:start}
+  nav.toc{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto}
+}
+nav.toc{font-family:"Archivo",sans-serif;font-size:13.5px}
+nav.toc .tochead{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 12px;
+}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.toc a{
+  display:flex;gap:10px;text-decoration:none;color:var(--ink-2);
+  padding:5px 8px;border-radius:6px;border-left:2px solid transparent;
+}
+nav.toc a:hover{background:var(--surface);color:var(--accent);border-left-color:var(--accent)}
+nav.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc .n{color:var(--muted);font-variant-numeric:tabular-nums;min-width:1.4em}
+
+/* ---------- parts ---------- */
+section.part{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:32px;
+  margin:0 0 28px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:20px;
+}
+@media (max-width:640px){ section.part{padding:22px 18px} }
+.partnum{
+  font-family:"Archivo",sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  display:block;margin-bottom:8px;
+}
+section.part > h2{
+  font-size:clamp(23px,3.2vw,29px);font-weight:700;letter-spacing:-.015em;
+  margin:0 0 6px;line-height:1.2;text-wrap:balance;
+}
+.oneline{
+  color:var(--muted);font-style:italic;margin:0 0 22px;font-size:16.5px;
+}
+section.part h3{
+  font-size:17px;font-weight:600;margin:30px 0 10px;letter-spacing:-.005em;
+  color:var(--ink);
+}
+section.part h3:first-of-type{margin-top:22px}
+p{margin:0 0 14px;max-width:70ch}
+ul,ol.steps{margin:0 0 16px;padding-left:22px;max-width:70ch}
+li{margin-bottom:8px}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps > li{
+  counter-increment:s;position:relative;padding-left:38px;margin-bottom:12px;
+}
+ol.steps > li::before{
+  content:counter(s);
+  position:absolute;left:0;top:2px;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--accent-wash);color:var(--accent-ink);
+  font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+  font-variant-numeric:tabular-nums;
+}
+
+code{
+  font-size:.86em;background:var(--surface-2);border:1px solid var(--border);
+  padding:1px 5px;border-radius:4px;color:var(--accent-ink);white-space:nowrap;
+}
+pre{
+  background:var(--code-bg);color:var(--code-ink);
+  border-radius:9px;padding:16px 18px;overflow-x:auto;
+  font-size:13px;line-height:1.6;margin:0 0 18px;
+  border:1px solid var(--border-strong);
+}
+pre code{background:none;border:none;padding:0;color:inherit;white-space:pre}
+pre .c{color:var(--code-cmt)}
+pre .k{color:var(--code-key)}
+
+/* ---------- callouts ---------- */
+.note{
+  border-left:3px solid var(--accent);
+  background:var(--accent-wash);
+  padding:14px 18px;border-radius:0 8px 8px 0;margin:0 0 18px;
+}
+.note strong{font-family:"Archivo",sans-serif;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--accent-ink);display:block;margin-bottom:4px}
+.note p:last-child{margin-bottom:0}
+
+.analogy{
+  background:var(--surface-2);border:1px dashed var(--border-strong);
+  border-radius:9px;padding:14px 18px;margin:0 0 18px;
+}
+.analogy strong{font-family:"Archivo",sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.analogy p:last-child{margin-bottom:0}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:0 0 20px;border:1px solid var(--border);border-radius:9px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+th{
+  font-family:"Archivo",sans-serif;font-size:11.5px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  background:var(--surface-2);white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:none}
+td.mono,th.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.mono{color:var(--accent-ink)}
+
+/* ---------- LED chips ---------- */
+.leds{display:grid;gap:10px;margin:0 0 20px}
+.led{
+  display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
+  padding:12px 14px;background:var(--surface-2);border-radius:9px;
+  border:1px solid var(--border);
+}
+.dot{width:13px;height:13px;border-radius:50%;margin-top:6px;flex:none}
+.led b{font-family:"Archivo",sans-serif;font-size:13.5px;letter-spacing:.04em}
+.led span{display:block;font-size:15px;color:var(--ink-2)}
+.d-red{background:var(--led-red);box-shadow:0 0 0 3px color-mix(in srgb,var(--led-red) 22%,transparent)}
+.d-org{background:var(--led-orange);box-shadow:0 0 0 3px color-mix(in srgb,var(--led-orange) 22%,transparent)}
+.d-grn{background:var(--led-green);box-shadow:0 0 0 3px color-mix(in srgb,var(--led-green) 22%,transparent)}
+.d-blu{background:var(--led-blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--led-blue) 22%,transparent)}
+
+/* ---------- LCD mock ---------- */
+.lcd{
+  font-family:"IBM Plex Mono",monospace;font-size:14px;line-height:1.9;
+  background:var(--code-bg);color:#8FE3B0;border:1px solid var(--border-strong);
+  border-radius:7px;padding:12px 14px;display:inline-block;margin:0 0 18px;
+  white-space:pre;letter-spacing:.08em;
+}
+.lcd .off{color:#2A3742}
+
+/* ---------- flow diagram ---------- */
+.flow{margin:4px 0 22px;overflow-x:auto}
+.flow svg{display:block;min-width:660px}
+
+/* ---------- key facts ---------- */
+.facts{
+  display:grid;gap:14px;margin:0 0 4px;
+  grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+}
+.fact{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:9px;padding:14px 16px;
+}
+.fact b{
+  display:block;font-family:"Archivo",sans-serif;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:5px;
+}
+.fact span{font-size:15px;color:var(--ink-2)}
+
+/* ---------- Q&A ---------- */
+.qa{border-top:1px solid var(--border);padding-top:16px;margin-top:16px}
+.qa:first-of-type{border-top:none;padding-top:0;margin-top:0}
+h3.grp{
+  font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--accent);
+  margin:34px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--accent-wash);
+}
+h3.grp + .qa{border-top:none;padding-top:0;margin-top:0}
+.qa pre{margin-top:10px;margin-bottom:0}
+.qa .q{font-family:"Archivo",sans-serif;font-weight:600;font-size:16px;margin:0 0 8px;color:var(--ink)}
+.qa p{margin-bottom:0}
+
+footer{
+  margin-top:44px;padding-top:22px;border-top:1px solid var(--border);
+  color:var(--muted);font-size:14.5px;
+}
+a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">UGEA2633 · Part 1 Topic 2 · Calculator (Display)</p>
+    <h1>How Your Display Board Firmware Works</h1>
+    <p class="standfirst">A plain-English walk through all 2,250 lines, broken into parts. No assembly knowledge assumed — every instruction you meet is explained the first time it appears.</p>
+    <p class="filepath">combined_latest\output_latest.asm &nbsp;·&nbsp; AT89S52 @ 11.0592&nbsp;MHz</p>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="cols">
+
+<nav class="toc" aria-label="Contents">
+  <p class="tochead">The 14 parts</p>
+  <ol>
+    <li><a href="#p1"><span class="n">1</span> The big idea</a></li>
+    <li><a href="#p2"><span class="n">2</span> Nicknames (EQU)</a></li>
+    <li><a href="#p3"><span class="n">3</span> Where things live</a></li>
+    <li><a href="#p4"><span class="n">4</span> Switch-on: MAIN</a></li>
+    <li><a href="#p5"><span class="n">5</span> The main loop</a></li>
+    <li><a href="#p6"><span class="n">6</span> The sorting office</a></li>
+    <li><a href="#p7"><span class="n">7</span> The handlers</a></li>
+    <li><a href="#p8"><span class="n">8</span> The serial wire</a></li>
+    <li><a href="#p9"><span class="n">9</span> The three buffers</a></li>
+    <li><a href="#p10"><span class="n">10</span> Drawing on the LCD</a></li>
+    <li><a href="#p11"><span class="n">11</span> Scrolling</a></li>
+    <li><a href="#p12"><span class="n">12</span> The four LEDs</a></li>
+    <li><a href="#p13"><span class="n">13</span> Extras &amp; the prank</a></li>
+    <li><a href="#p14"><span class="n">14</span> Delays</a></li>
+  </ol>
+  <p class="tochead" style="margin-top:22px">Revision</p>
+  <ol>
+    <li><a href="#cheat"><span class="n">A</span> Instruction cheat sheet</a></li>
+    <li><a href="#viva"><span class="n">B</span> 40 viva questions</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============ PART 1 ============ -->
+<section class="part" id="p1">
+  <span class="partnum">Part 1</span>
+  <h2>The big idea: this board is only a screen</h2>
+  <p class="oneline">It never calculates anything. It listens on a wire and puts what it hears on the LCD.</p>
+
+  <p>Your project is <strong>two separate microcontroller boards</strong> joined by two wires:</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Board</th><th>What it has</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Partner's board</strong><br>(Topic 1, Input &amp; Computing)</td><td>The keypad</td><td>Reads key presses, does the maths, decides the answer</td></tr>
+      <tr><td><strong>Your board</strong><br>(Topic 2, Display) — <em>this file</em></td><td>The 16×2 LCD and 4 LEDs</td><td>Shows whatever it is told to show. Nothing else.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>So the whole program is really just this one sentence repeated forever:</p>
+
+  <div class="analogy">
+    <strong>Think of it like</strong>
+    <p>A TV. The TV does not make the programme — it just receives a signal and puts pictures on the glass. Your board is the TV. The partner's board is the studio. If you unplug the wire, your board keeps running happily and simply stops being told anything.</p>
+  </div>
+
+  <h3>The two wires</h3>
+  <ul>
+    <li><strong>Forward wire</strong> — partner's TxD (pin 11) → your RxD (pin 10). This carries the equation and the answer. This is the important one.</li>
+    <li><strong>Back wire</strong> — your TxD (pin 11) → partner's RxD (pin 10). This carries only <em>two or three</em> bytes ever: "I'm busy, don't count keys as numbers" and "I'm back".</li>
+    <li>Both boards must also share a <strong>ground</strong> wire, or the signal has nothing to measure against.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Why 11.0592 MHz matters</strong>
+    <p>That odd crystal number divides down exactly into 9600 baud. On a normal 12&nbsp;MHz crystal, the same settings give about 8929 baud — roughly 7% wrong — and every single character arrives as garbage. Both boards must use 11.0592&nbsp;MHz.</p>
+  </div>
+
+  <h3>What appears on the screen</h3>
+  <div class="lcd">┌────────────────┐
+│12+34=          │  ← line 1: the equation
+│46              │  ← line 2: the answer
+└────────────────┘</div>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section class="part" id="p2">
+  <span class="partnum">Part 2</span>
+  <h2>The nickname list at the top</h2>
+  <p class="oneline">Lines 200–430 don't <em>do</em> anything. They just give friendly names to numbers.</p>
+
+  <p><code>EQU</code> means <strong>"equals"</strong>. It is not an instruction the chip runs — it is a note to the assembler saying "wherever you see this word, put this number instead."</p>
+
+<pre><code>LCD_BUS        <span class="k">EQU</span> P1        <span class="c">; "LCD_BUS" now means port 1</span>
+RX_START       <span class="k">EQU</span> 002H      <span class="c">; "RX_START" now means the number 2</span>
+LCD_COLS       <span class="k">EQU</span> 16        <span class="c">; the screen is 16 characters wide</span></code></pre>
+
+  <p><code>BIT</code> does the same thing for a single pin or single flag:</p>
+
+<pre><code>LED_ERROR      <span class="k">BIT</span> P2.0      <span class="c">; the red LED is pin P2.0</span>
+F_ERR          <span class="k">BIT</span> 000H      <span class="c">; a yes/no flag stored in RAM</span></code></pre>
+
+  <div class="analogy">
+    <strong>Think of it like</strong>
+    <p>Saving phone numbers under names. You could dial 012-3456789 every time, but "Mum" is easier to read and if the number changes you only edit it in one place.</p>
+  </div>
+
+  <h3>The three families of nicknames</h3>
+
+  <p><strong>(a) Hardware pins</strong> — which leg of the chip is wired to what:</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Name</th><th class="mono">Pin</th><th>Wired to</th></tr></thead>
+    <tbody>
+      <tr><td>LCD_BUS</td><td class="mono">P1.0–P1.7</td><td>The LCD's 8 data lines (pins 1–8)</td></tr>
+      <tr><td>LCD_RS / LCD_RW / LCD_EN</td><td class="mono">P3.5 / P3.6 / P3.7</td><td>The LCD's 3 control lines</td></tr>
+      <tr><td>LED_ERROR / WAIT / OK / POWER</td><td class="mono">P2.0–P2.3</td><td>Red, orange, green, blue LEDs</td></tr>
+      <tr><td>RxD / TxD</td><td class="mono">P3.0 / P3.1</td><td>The two wires to the partner board</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p><strong>(b) Protocol bytes</strong> — the secret code the two boards agreed on. Any byte below 32 is a <em>command</em>, not a letter:</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th class="mono">Byte</th><th>Name</th><th>Meaning when it arrives</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">002H</td><td>RX_START</td><td>Start a brand new equation, wipe the screen</td></tr>
+      <tr><td class="mono">003H</td><td>RX_RESULT</td><td>Everything after this is the answer</td></tr>
+      <tr><td class="mono">004H</td><td>RX_MENU1</td><td>A menu is opening; its title comes next</td></tr>
+      <tr><td class="mono">005H / 006H</td><td>RX_NOTE1 / NOTE2</td><td>Start / end of a one-line message for line 2</td></tr>
+      <tr><td class="mono">007H</td><td>RX_LIT</td><td>Treat the <em>next</em> byte as a letter, not a command</td></tr>
+      <tr><td class="mono">008H</td><td>RX_BACK</td><td>Rub out the last character (their CLR key)</td></tr>
+      <tr><td class="mono">00CH</td><td>RX_CLEAR</td><td>Clear everything, go home</td></tr>
+      <tr><td class="mono">00DH</td><td>RX_END</td><td>The answer is finished — show it</td></tr>
+      <tr><td class="mono">00EH / 00FH</td><td>RX_SCRL / SCRR</td><td>Scroll line 2 left / right</td></tr>
+      <tr><td class="mono">32–126</td><td>—</td><td>An ordinary printable character: <code>1</code>, <code>+</code>, <code>=</code>…</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p><strong>(c) States</strong> — a single number in <code>RX_STATE</code> that remembers "what am I in the middle of?":</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th class="mono">Value</th><th>Name</th><th>Means</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">0</td><td>ST_IDLE</td><td>Nothing happening, home screen showing</td></tr>
+      <tr><td class="mono">1</td><td>ST_EQ</td><td>Collecting the equation as it's typed</td></tr>
+      <tr><td class="mono">2</td><td>ST_WAIT</td><td>Saw <code>=</code>, waiting for the answer</td></tr>
+      <tr><td class="mono">3</td><td>ST_ANS</td><td>Collecting an answer / note / menu list</td></tr>
+      <tr><td class="mono">4</td><td>ST_DONE</td><td>Answer is on screen</td></tr>
+      <tr><td class="mono">5</td><td>ST_MENU</td><td>A menu is open</td></tr>
+      <tr><td class="mono">6</td><td>ST_TITLE</td><td>Collecting a menu title</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <strong>The state is the whole trick</strong>
+    <p>The same character <code>4</code> means different things at different times. If <code>RX_STATE</code> is ST_EQ it joins the equation on line 1. If it's ST_ANS it joins the answer on line 2. If it's ST_TITLE it joins a menu title. One variable decides where every letter goes.</p>
+  </div>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section class="part" id="p3">
+  <span class="partnum">Part 3</span>
+  <h2>Where everything is stored</h2>
+  <p class="oneline">The chip has only 256 bytes of internal RAM. Here is the floor plan.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th class="mono">Address</th><th>Holds</th><th>Why there</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">00H–07H</td><td>Registers R0–R7</td><td>The chip's 8 scratch boxes (bank 0 only)</td></tr>
+      <tr><td class="mono">08H–1FH</td><td>The stack</td><td>Where <code>LCALL</code> saves the return address</td></tr>
+      <tr><td class="mono">20H</td><td>The 8 flag bits</td><td>This byte is bit-addressable, so single bits can be set</td></tr>
+      <tr><td class="mono">21H–2FH</td><td>Variables</td><td>RX_STATE, EQ_LEN, VIEW_POS, counters…</td></tr>
+      <tr><td class="mono">30H–43H</td><td>EQ_BUF — the equation, 20 bytes</td><td>Line 1's text</td></tr>
+      <tr><td class="mono">44H–48H</td><td>Password digits + try counter</td><td>Kept apart so a lock can't damage a half-typed sum</td></tr>
+      <tr><td class="mono">49H–4AH</td><td>Ring buffer head &amp; tail</td><td>Down here so they can be addressed directly (fast)</td></tr>
+      <tr><td class="mono">4BH–5BH</td><td>TITLE_BUF — menu title, 16 bytes</td><td>Separate, so a menu doesn't destroy your equation</td></tr>
+      <tr><td class="mono">7EH–7FH</td><td>PW_STATE + its mirror copy</td><td>Survives the reset button (see Part 13)</td></tr>
+      <tr><td class="mono">80H–9FH</td><td>SER_RING — incoming post box, 32 bytes</td><td>Upper RAM; only reachable via <code>@R0</code></td></tr>
+      <tr><td class="mono">A0H–FFH</td><td>OUT_BUF — line 2's text, 96 bytes</td><td>Big, because the C menu's option list is 92 characters</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>The flag bits</h3>
+  <p>Eight yes/no switches packed into one byte (address 20H). <code>SETB</code> turns one on, <code>CLR</code> turns it off, <code>JB</code> jumps if it's on, <code>JNB</code> jumps if it's off.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Flag</th><th>Means "yes" when…</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">F_ERR</td><td>The answer that arrived starts with "ERR"</td></tr>
+      <tr><td class="mono">F_NOTE</td><td>Line 2 is holding a message, not an answer</td></tr>
+      <tr><td class="mono">F_MENU</td><td>That message is a whole menu (owns line 1 too)</td></tr>
+      <tr><td class="mono">F_LIT</td><td>The next byte is a letter no matter what its value is</td></tr>
+      <tr><td class="mono">F_1ROW</td><td>Put a finished sum on ONE row if it fits (menu option C&nbsp;A)</td></tr>
+      <tr><td class="mono">F_TXDONE</td><td>The byte we sent on the back wire has left</td></tr>
+      <tr><td class="mono">F_SLEEP</td><td>Power-save screen is showing</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>The interrupt table (lines 528–539)</h3>
+<pre><code>        <span class="k">ORG</span> 0000H
+        <span class="k">LJMP</span> MAIN          <span class="c">; on reset, jump to MAIN</span>
+        <span class="k">ORG</span> 0003H
+        <span class="k">RETI</span>              <span class="c">; external int 0 - not used, just return</span>
+        <span class="k">ORG</span> 0023H
+        <span class="k">LJMP</span> SER_ISR       <span class="c">; a byte arrived on the wire!</span></code></pre>
+  <p><code>ORG</code> means "put the next instruction at this exact address". The 8051 chip is hard-wired: when it resets it runs address 0000H, and when a serial byte arrives it jumps to address 0023H. You cannot move those. So you put a jump there pointing at your real code.</p>
+</section>
+
+<!-- ============ PART 4 ============ -->
+<section class="part" id="p4">
+  <span class="partnum">Part 4</span>
+  <h2>Switch-on: the MAIN routine</h2>
+  <p class="oneline">Everything that happens once, in order, before the board starts listening.</p>
+
+  <ol class="steps">
+    <li><code>MOV SP,#STACK_TOP</code> — point the stack at address 07H so it grows into the free space at 08H and doesn't smash the registers.</li>
+    <li><code>LCALL PORT_INIT</code> — set the pins to a safe state: LCD data lines 0, all LEDs off, and P3 = <code>01FH</code> which puts RxD high (needed to receive) while keeping RS/RW/E low (so the LCD isn't accidentally triggered).</li>
+    <li><code>LCALL SER_INIT</code> — start the UART at 9600 baud and switch the serial interrupt on.</li>
+    <li><code>SETB LED_POWER</code> — <span style="color:var(--led-blue);font-weight:600">blue LED on</span>. It never goes off again; it just means "I'm alive".</li>
+    <li><code>LCALL LINK_HOLD</code> — send byte 001H back to the partner: "don't act on keys yet, I'm still booting."</li>
+    <li>Clear all the variables — <code>EQ_LEN</code>=0, <code>OUT_LEN</code>=0, <code>RX_STATE</code>=ST_IDLE, every flag cleared, scroll set to manual.</li>
+    <li><code>LCALL LCD_INIT</code> — wake the LCD module up (see Part 10).</li>
+    <li><code>LCALL LCD_CGRAM</code> — upload the 8 custom characters (√, ², bar shapes, smiley, heart) into the LCD's own memory.</li>
+    <li><code>LCALL SPLASH</code> — show the "Group A Calculator ♥" banner for 4 seconds so you can see the board started properly.</li>
+    <li><code>LCALL PW_TEST</code> — decide: was this a reset button press (RAM still good) or a real power-up (RAM is random rubbish)?</li>
+    <li>If a password lockout was still running when reset was pressed, <code>PW_SERVE</code> makes you finish it — you can't escape by pressing reset.</li>
+    <li><code>MAIN_OPEN</code> — draw the empty typing screen, then <code>LINK_CLEAR</code> tells the partner "OK, go, and start a fresh line."</li>
+  </ol>
+
+  <div class="note">
+    <strong>Why the splash comes before the password</strong>
+    <p>If the lock screen appeared the instant you powered on, you'd have no proof the board booted correctly or whose board it is. Show identity first, then ask for credentials.</p>
+  </div>
+</section>
+
+<!-- ============ PART 5 ============ -->
+<section class="part" id="p5">
+  <span class="partnum">Part 5</span>
+  <h2>The main loop — five lines that run forever</h2>
+  <p class="oneline">Check the post box. If there's a letter, deal with it. If not, waste 1 ms and tick the timers.</p>
+
+<pre><code>MAIN_LOOP:  <span class="k">LCALL</span> GET_BYTE     <span class="c">; anything waiting?</span>
+            <span class="k">JC</span> ML_DISPATCH     <span class="c">; carry = 1 means yes -> go deal with it</span>
+            <span class="k">MOV</span> R5,#1
+            <span class="k">LCALL</span> DELAY_MS     <span class="c">; no -> pass about 1 millisecond</span>
+            <span class="k">LCALL</span> TICK_SCROLL  <span class="c">; nudge the auto-scroll along</span>
+            <span class="k">LCALL</span> TICK_IDLE    <span class="c">; count towards power-save</span>
+            <span class="k">SJMP</span> MAIN_LOOP    <span class="c">; and round again</span></code></pre>
+
+  <p><strong>The carry flag is the answer.</strong> The 8051 has one special bit called C (carry). Lots of routines here use it as a yes/no answer: <code>GET_BYTE</code> sets C=1 for "here's a byte" and C=0 for "nothing". <code>JC</code> = jump if carry, <code>JNC</code> = jump if no carry.</p>
+
+  <div class="analogy">
+    <strong>Think of it like</strong>
+    <p>Checking your letterbox every few seconds. Nothing there? Do a small chore (water the plants = tick the timers) and check again. Something there? Open it and act on it.</p>
+  </div>
+
+  <div class="note">
+    <strong>Nothing here blocks</strong>
+    <p>The loop never sits waiting for a byte. That matters because the partner board sends a whole burst — a menu is 90+ characters — and if this loop stalled, those bytes would pile up. They're safe anyway (the interrupt catches them, Part 8), but the loop staying quick keeps the screen feeling responsive.</p>
+  </div>
+</section>
+
+<!-- ============ PART 6 ============ -->
+<section class="part" id="p6">
+  <span class="partnum">Part 6</span>
+  <h2>The sorting office — that long chain of CJNE</h2>
+  <p class="oneline">Lines 633–806. One byte came in. This decides what it means.</p>
+
+  <p>This is the scariest-looking part of the file and the simplest to understand. It is just a long list of "is it this? no. Is it that? no. Is it…"</p>
+
+<pre><code>ML_D1A: <span class="k">CJNE</span> A,#RX_START,ML_D2   <span class="c">; if A is NOT 002H, jump to ML_D2</span>
+        <span class="k">LJMP</span> RX_NEWEQ            <span class="c">; it WAS 002H - go start a new equation</span>
+ML_D2:  <span class="k">CJNE</span> A,#RX_RESULT,ML_D2N  <span class="c">; if A is NOT 003H, jump to ML_D2N</span>
+        <span class="k">LJMP</span> RX_ANSBEGIN         <span class="c">; it WAS 003H - the answer starts here</span>
+ML_D2N: <span class="k">CJNE</span> A,#RX_NOTE1,ML_D2M   <span class="c">; ...and so on, about 25 times</span></code></pre>
+
+  <p><code>CJNE X,#Y,label</code> reads as: <strong>C</strong>ompare and <strong>J</strong>ump if <strong>N</strong>ot <strong>E</strong>qual. If they are different, jump away. If they are the same, fall through to the next line.</p>
+
+  <div class="analogy">
+    <strong>Think of it like</strong>
+    <p>A post office sorting table. Pick up the letter, look at the address. Kuala Lumpur? No → next tray. Penang? No → next tray. Ipoh? Yes → drop it in that tray and you're done.</p>
+  </div>
+
+  <h3>Two things happen before the sorting starts</h3>
+
+  <p><strong>1 — Wake up from sleep.</strong> If the board was asleep, this byte only wakes the screen; it is thrown away and <em>not</em> typed. That's why you can't accidentally start a calculation while waking the board up.</p>
+
+  <p><strong>2 — The "literal" escape hatch.</strong> If <code>F_LIT</code> is set, this byte is text no matter what number it is, and goes straight to printing.</p>
+
+<pre><code>        <span class="k">JNB</span> F_LIT,ML_D1    <span class="c">; flag not set? carry on sorting normally</span>
+        <span class="k">CLR</span> F_LIT          <span class="c">; flag was set - use it up</span>
+        <span class="k">LJMP</span> RX_PRINT      <span class="c">; and print this byte whatever it is</span>
+ML_D1:  <span class="k">CJNE</span> A,#RX_LIT,ML_D1A
+        <span class="k">SETB</span> F_LIT         <span class="c">; 007H arrived: arm the flag for next time</span>
+        <span class="k">LJMP</span> MAIN_LOOP</code></pre>
+
+  <div class="note">
+    <strong>Why this exists</strong>
+    <p>Your custom √ and ² characters live at codes 008H and 009H. But 008H already means "rub out"! So the partner board sends <code>007H 008H</code> — "the next one is text" followed by the √. Without this, a square root symbol would delete a character instead of appearing.</p>
+  </div>
+
+  <h3>The end of the chain</h3>
+<pre><code>ML_PRINT: <span class="k">MOV</span> A,TMPA
+          <span class="k">CLR</span> C
+          <span class="k">SUBB</span> A,#020H        <span class="c">; is it below space (32)?</span>
+          <span class="k">JC</span> ML_IGNORE        <span class="c">; yes - unknown command, bin it</span>
+          <span class="k">MOV</span> A,TMPA
+          <span class="k">CLR</span> C
+          <span class="k">SUBB</span> A,#07FH        <span class="c">; is it 127 or above?</span>
+          <span class="k">JNC</span> ML_IGNORE       <span class="c">; yes - bin it</span>
+          <span class="k">LJMP</span> RX_PRINT       <span class="c">; between 32 and 126: it's a real character</span></code></pre>
+
+  <p><strong>Notice <code>CLR C</code> before every <code>SUBB</code>.</strong> The 8051 has no plain "subtract" — only "subtract with borrow". If you don't clear the carry first, a leftover carry from an earlier instruction silently makes the answer 1 too small. Your lecturer will look for this.</p>
+</section>
+
+<!-- ============ PART 7 ============ -->
+<section class="part" id="p7">
+  <span class="partnum">Part 7</span>
+  <h2>The handlers — what each byte actually does</h2>
+  <p class="oneline">Lines 808–1125. One short routine per kind of message.</p>
+
+  <h3>RX_NEWEQ — 002H, "start a new equation"</h3>
+  <p>Wipes both text buffers, resets the scroll position, sets state to ST_EQ, turns off the red/green/orange LEDs, clears the LCD and draws the empty line. A clean slate.</p>
+
+  <h3>RX_PRINT — an ordinary character arrived</h3>
+  <p>This one asks <em>where does it go?</em> by looking at <code>RX_STATE</code>:</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>If state is…</th><th>The character goes to…</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">ST_TITLE</td><td><code>TITLE_CHAR</code> → the menu title buffer</td></tr>
+      <tr><td class="mono">ST_ANS</td><td><code>OUT_CHAR</code> → line 2's buffer</td></tr>
+      <tr><td class="mono">ST_EQ or ST_WAIT</td><td><code>EQ_APPEND</code> → the equation on line 1</td></tr>
+      <tr><td>anything else</td><td>Start a fresh equation first, then add it</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>That last row is deliberate forgiveness: if a character turns up without a 002H first, the board starts an equation anyway rather than showing a blank screen in front of your assessor.</p>
+
+  <p>Then, if the character was <code>=</code>:</p>
+<pre><code>        <span class="k">MOV</span> A,TMPA
+        <span class="k">CJNE</span> A,#'=',RX_P_DONE
+        <span class="k">MOV</span> RX_STATE,#ST_WAIT   <span class="c">; now waiting for the answer</span>
+        <span class="k">SETB</span> LED_WAIT           <span class="c">; orange LED on = "they're computing"</span>
+        <span class="k">MOV</span> DPTR,#MSG_WAIT
+        <span class="k">LCALL</span> SHOW_LINE2        <span class="c">; "Computing..." on line 2</span></code></pre>
+
+  <h3>RX_ANSEND — 00DH, "the answer is complete"</h3>
+  <p>The most decision-heavy routine in the file. In order:</p>
+  <ol class="steps">
+    <li>State becomes ST_DONE, orange LED off, scroll reset to the start.</li>
+    <li><code>IS_ERROR</code> checks whether the answer's first three letters are <code>E R R</code>. If so, set F_ERR and force two-row layout — "ERR DIVIDE BY 0" is 15 characters and would shove the equation off the screen.</li>
+    <li>If one-row mode was asked for (F_1ROW), try <code>EQ_APPEND_ANS</code> to glue " 46" onto the end of "12+34=". If it fits in 15 columns, line 2 is switched off entirely and the whole sum sits on one row.</li>
+    <li>If it doesn't fit, fall back to two rows: equation on top, answer below.</li>
+    <li>Finally the LED: <span style="color:var(--led-green);font-weight:600">green</span> for a good answer, <span style="color:var(--led-red);font-weight:600">red</span> for an error.</li>
+  </ol>
+
+  <div class="note">
+    <strong>"All or nothing" in EQ_APPEND_ANS</strong>
+    <p>It <em>measures first</em>, then copies. If it copied until the buffer filled, you'd get "12+34= 4" when the answer was 46 — a truncated number, which is worse than showing nothing. So it either fits completely or it doesn't happen at all.</p>
+  </div>
+
+  <h3>Notes vs menus</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th></th><th>NOTE (005H…006H)</th><th>MENU (004H…00BH…006H)</th></tr></thead>
+    <tbody>
+      <tr><th>What it is</th><td>A short confirmation: "Scroll: AUTO"</td><td>A title plus a long option list</td></tr>
+      <tr><th>Uses line 1?</th><td>No — your equation stays there untouched</td><td>Yes — the title goes there</td></tr>
+      <tr><th>Uses line 2?</th><td>Yes</td><td>Yes, and it scrolls</td></tr>
+      <tr><th>Ends as state</th><td>Back to whatever it interrupted</td><td>ST_MENU, so it can keep scrolling</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p><code>SAVE_RXSTATE</code> parks whatever the board was doing so it can be put back exactly when the note or menu ends. It only saves the <em>first</em> time, so a menu's title, separator and end bytes can't each overwrite it.</p>
+</section>
+
+<!-- ============ PART 8 ============ -->
+<section class="part" id="p8">
+  <span class="partnum">Part 8</span>
+  <h2>The serial wire and the ring buffer</h2>
+  <p class="oneline">Lines 1459–1572. The one genuinely clever bit of the program.</p>
+
+  <div class="flow" role="img" aria-label="A byte travels from the wire, into the interrupt, into the ring buffer, out through GET BYTE, into the dispatcher, and onto the LCD.">
+    <svg viewBox="0 0 700 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55" marker-end="url(#ar)">
+        <path d="M106,46 H128"/><path d="M212,46 H234"/><path d="M330,46 H352"/>
+        <path d="M442,46 H464"/><path d="M572,46 H594"/>
+      </g>
+      <g font-family="Archivo, sans-serif" font-size="11" text-anchor="middle">
+        <g>
+          <rect x="4" y="28" width="100" height="36" rx="7" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+          <text x="54" y="45" fill="var(--ink)" font-weight="600">the wire</text>
+          <text x="54" y="57" fill="var(--muted)" font-size="9.5">P3.0 RxD</text>
+        </g>
+        <g>
+          <rect x="130" y="28" width="82" height="36" rx="7" fill="var(--accent-wash)" stroke="var(--accent)"/>
+          <text x="171" y="45" fill="var(--ink)" font-weight="600">SER_ISR</text>
+          <text x="171" y="57" fill="var(--muted)" font-size="9.5">interrupt</text>
+        </g>
+        <g>
+          <rect x="236" y="28" width="94" height="36" rx="7" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+          <text x="283" y="45" fill="var(--ink)" font-weight="600">SER_RING</text>
+          <text x="283" y="57" fill="var(--muted)" font-size="9.5">32 slots</text>
+        </g>
+        <g>
+          <rect x="354" y="28" width="88" height="36" rx="7" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+          <text x="398" y="45" fill="var(--ink)" font-weight="600">GET_BYTE</text>
+          <text x="398" y="57" fill="var(--muted)" font-size="9.5">main loop</text>
+        </g>
+        <g>
+          <rect x="466" y="28" width="106" height="36" rx="7" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+          <text x="519" y="45" fill="var(--ink)" font-weight="600">dispatcher</text>
+          <text x="519" y="57" fill="var(--muted)" font-size="9.5">CJNE chain</text>
+        </g>
+        <g>
+          <rect x="596" y="28" width="100" height="36" rx="7" fill="var(--accent-wash)" stroke="var(--accent)"/>
+          <text x="646" y="45" fill="var(--ink)" font-weight="600">the LCD</text>
+          <text x="646" y="57" fill="var(--muted)" font-size="9.5">P1 + P3.5-7</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <h3>SER_INIT — turning the radio on</h3>
+<pre><code>SER_INIT: <span class="k">MOV</span> TMOD,#020H   <span class="c">; timer 1, mode 2 (8-bit auto-reload)</span>
+          <span class="k">MOV</span> TH1,#0FDH    <span class="c">; reload value = -3 -> 9600 baud</span>
+          <span class="k">MOV</span> TL1,#0FDH
+          <span class="k">SETB</span> TR1          <span class="c">; start timer 1 running</span>
+          <span class="k">MOV</span> SCON,#050H   <span class="c">; UART mode 1, receiving enabled</span>
+          <span class="k">MOV</span> SER_HEAD,#0  <span class="c">; empty the ring</span>
+          <span class="k">MOV</span> SER_TAIL,#0
+          <span class="k">SETB</span> ES           <span class="c">; enable the serial interrupt</span>
+          <span class="k">SETB</span> EA           <span class="c">; enable interrupts globally</span></code></pre>
+
+  <p>Timer 1 is used as the <strong>baud rate clock</strong>. It counts up, overflows, reloads 0FDH, overflows again — and the speed of that beat sets 9600 bits per second. It free-runs forever and is used for nothing else.</p>
+
+  <h3>The problem the ring buffer solves</h3>
+  <p>At 9600 baud a byte lands every ~1 millisecond. But this board sometimes goes away for a whole second — blinking an LED, running the loading-bar animation. Bytes would be lost.</p>
+
+  <div class="analogy">
+    <strong>Think of it like</strong>
+    <p>You're in the shower and the postman comes. You can't answer the door — but he drops the letters through the slot into a basket. When you're dressed, you take them out one at a time, oldest first. The basket is the ring buffer.</p>
+  </div>
+
+  <h3>How a "ring" works</h3>
+  <p>Two pointers into the same 32 slots:</p>
+  <ul>
+    <li><strong>HEAD</strong> — where the interrupt will drop the <em>next</em> letter in.</li>
+    <li><strong>TAIL</strong> — where the main loop will take the <em>next</em> letter out.</li>
+    <li>HEAD == TAIL → the basket is empty.</li>
+  </ul>
+  <p>When a pointer reaches slot 31 it wraps back to 0, which is why it's called a ring. The wrap is done with one instruction: <code>ANL A,#01FH</code> keeps only the bottom 5 bits, so 32 becomes 0 automatically.</p>
+
+  <h3>SER_ISR — the interrupt</h3>
+<pre><code>SER_ISR:  <span class="k">PUSH</span> ACC          <span class="c">; save what the main program was using</span>
+          <span class="k">PUSH</span> PSW
+          <span class="k">PUSH</span> 000H         <span class="c">; R0, by its address - there is no PUSH R0</span>
+          <span class="k">JNB</span> TI,SI_RX      <span class="c">; was it a SEND that finished?</span>
+          <span class="k">CLR</span> TI
+          <span class="k">SETB</span> F_TXDONE     <span class="c">; yes - tell BACK_PUT it may carry on</span>
+SI_RX:    <span class="k">JNB</span> RI,SER_OUT    <span class="c">; was it a byte ARRIVING?</span>
+          <span class="k">CLR</span> RI
+          ...store SBUF into the ring at HEAD, move HEAD on...
+SER_OUT:  <span class="k">POP</span> 000H          <span class="c">; put everything back exactly as found</span>
+          <span class="k">POP</span> PSW
+          <span class="k">POP</span> ACC
+          <span class="k">RETI</span>               <span class="c">; RETI, not RET - it re-enables interrupts</span></code></pre>
+
+  <p><strong>The golden rule of an interrupt:</strong> it can fire at any moment, between any two instructions of the main program. So it must put everything back exactly as it found it — hence the PUSH/POP pairs. The main program must never be able to tell it ran.</p>
+
+  <p>One serial interrupt can mean two different things (a byte arrived, or a byte finished sending), so <em>both</em> RI and TI are tested every time.</p>
+
+  <h3>Why no interrupt has to be disabled</h3>
+  <p>The interrupt only ever <em>writes</em> HEAD and only ever <em>reads</em> TAIL. <code>SER_GET</code> does exactly the opposite. One writer each — so they physically cannot corrupt each other, and you never need to turn interrupts off to read the buffer.</p>
+
+  <h3>GET_BYTE and PEND_BYTE</h3>
+<pre><code>GET_BYTE: <span class="k">MOV</span> A,PEND_BYTE
+          <span class="k">JZ</span> GB_SER          <span class="c">; nothing put back? read the ring</span>
+          <span class="k">MOV</span> PEND_BYTE,#0
+          <span class="k">SETB</span> C
+          <span class="k">RET</span>                <span class="c">; hand back the byte that was pushed back</span></code></pre>
+  <p><code>PEND_BYTE</code> is an "undo". The prank screen waits for a key press, then <em>puts that key back</em> so the main loop still sees it. Without this, the key that dismissed the joke was swallowed and you had to type your next sum twice.</p>
+
+  <h3>The back wire</h3>
+<pre><code>BACK_PUT: <span class="k">CLR</span> F_TXDONE
+          <span class="k">MOV</span> SBUF,A         <span class="c">; writing SBUF starts the transmission</span>
+BP_WAIT:  <span class="k">JNB</span> F_TXDONE,BP_WAIT   <span class="c">; wait for the ISR to say "gone"</span>
+          <span class="k">RET</span></code></pre>
+  <p>Three one-line routines use it: <code>LINK_HOLD</code> (001H, "don't count keys"), <code>LINK_RUN</code> (002H, "carry on as you were"), <code>LINK_CLEAR</code> (003H, "carry on, but wipe your line first").</p>
+
+  <div class="note">
+    <strong>The bug this fixed — worth knowing for the viva</strong>
+    <p>Before the back wire existed, the four password digits typed on the partner's keypad were <em>also</em> counted over there as a number. The first sum of the session came out as <code>12341+1= 12342</code> instead of <code>1+1= 2</code>. LINK_HOLD is what stops that.</p>
+  </div>
+</section>
+
+<!-- ============ PART 9 ============ -->
+<section class="part" id="p9">
+  <span class="partnum">Part 9</span>
+  <h2>The three text buffers</h2>
+  <p class="oneline">Three lists of characters in RAM, each with its own length counter.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Buffer</th><th class="mono">Size</th><th>Holds</th><th>Add with</th></tr></thead>
+    <tbody>
+      <tr><td>EQ_BUF</td><td class="mono">20</td><td>The equation (line 1)</td><td><code>EQ_APPEND</code></td></tr>
+      <tr><td>OUT_BUF</td><td class="mono">96</td><td>Answer / error / menu list (line 2)</td><td><code>OUT_CHAR</code></td></tr>
+      <tr><td>TITLE_BUF</td><td class="mono">16</td><td>A menu title (line 1 while open)</td><td><code>TITLE_CHAR</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>All three append routines follow the same three-step shape:</p>
+
+<pre><code>EQ_APPEND: <span class="k">MOV</span> TMPB,A          <span class="c">; 1. park the character somewhere safe</span>
+           <span class="k">MOV</span> A,EQ_LEN
+           <span class="k">CJNE</span> A,#EQ_MAX,EA_ROOM
+           <span class="k">SETB</span> C               <span class="c">;    full - report failure and stop</span>
+           <span class="k">RET</span>
+EA_ROOM:   <span class="k">ADD</span> A,#EQ_BUF       <span class="c">; 2. address = start + how many already there</span>
+           <span class="k">MOV</span> R0,A
+           <span class="k">MOV</span> A,TMPB
+           <span class="k">MOV</span> @R0,A           <span class="c">; 3. write it there and count it</span>
+           <span class="k">INC</span> EQ_LEN
+           <span class="k">CLR</span> C               <span class="c">;    carry 0 = it worked</span></code></pre>
+
+  <p><code>@R0</code> means "the byte whose address is in R0" — a pointer. The 8051 only lets R0 and R1 do this, which is why you see them everywhere and never <code>@R3</code>.</p>
+
+  <p><code>OUT_CHAR</code> is the forgiving one: when the buffer is full it just quietly drops the character rather than reporting an error, because the control byte that ends the message never goes through the buffer anyway.</p>
+
+  <div class="note">
+    <strong>Why OUT_BUF is 96 bytes and not 64</strong>
+    <p>The C menu's option list, written out properly ("1. AND  2. OR  3. XOR…"), is 92 characters. An earlier version had a 48-byte buffer and a 79-character list, so options 8, 9 and 0 were silently unreachable — you could never scroll to them because they were never stored.</p>
+  </div>
+</section>
+
+<!-- ============ PART 10 ============ -->
+<section class="part" id="p10">
+  <span class="partnum">Part 10</span>
+  <h2>Talking to the LCD</h2>
+  <p class="oneline">Two low-level routines do all the work. Everything else calls them.</p>
+
+  <h3>The two that touch the hardware</h3>
+<pre><code>LCD_WCMD: <span class="k">MOV</span> LCD_BUS,A    <span class="c">; put the byte on P1</span>
+          <span class="k">CLR</span> LCD_RS       <span class="c">; RS = 0 means "this is a COMMAND"</span>
+          <span class="k">CLR</span> LCD_RW       <span class="c">; RW = 0 means "I am writing"</span>
+          <span class="k">SETB</span> LCD_EN      <span class="c">; E high...</span>
+          <span class="k">NOP</span>
+          <span class="k">NOP</span>              <span class="c">; ...hold it a moment...</span>
+          <span class="k">CLR</span> LCD_EN       <span class="c">; ...E low: the LCD reads P1 on this edge</span>
+          <span class="k">LCALL</span> DELAY_2MS  <span class="c">; commands are slow - wait 2 ms</span>
+
+LCD_WDATA: ...identical, but SETB LCD_RS ("this is a CHARACTER")
+                            and only DELAY_50US (data is fast)</code></pre>
+
+  <p>That falling edge of E is the whole protocol. The LCD ignores P1 completely until E goes from high to low; at that instant it grabs whatever is on the bus.</p>
+
+  <h3>The command numbers</h3>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th class="mono">Value</th><th>Name</th><th>Tells the LCD</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">038H</td><td>CMD_FUNC</td><td>8-bit bus, 5×8 font, <strong>two</strong> lines</td></tr>
+      <tr><td class="mono">030H</td><td>CMD_FUNC1</td><td>Same, but <strong>one</strong> line</td></tr>
+      <tr><td class="mono">00CH</td><td>CMD_ON</td><td>Display on, cursor off</td></tr>
+      <tr><td class="mono">006H</td><td>CMD_ENTRY</td><td>Move right after each character</td></tr>
+      <tr><td class="mono">001H</td><td>CMD_CLEAR</td><td>Wipe everything (slow — 1.5 ms)</td></tr>
+      <tr><td class="mono">080H</td><td>LINE1</td><td>Put the cursor at the start of line 1</td></tr>
+      <tr><td class="mono">0C0H</td><td>LINE2</td><td>Put the cursor at the start of line 2</td></tr>
+      <tr><td class="mono">040H</td><td>CMD_CGRAM</td><td>Switch to custom-character memory</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>LCD_INIT — the wake-up ritual</h3>
+  <p>Wait 20 ms (the module needs &gt;15 ms after power), then send CMD_FUNC <strong>three times</strong>. That repetition isn't a mistake — it's in the HD44780 datasheet, and it's how the controller is guaranteed to end up in 8-bit mode whatever state it woke in. Then display on, entry mode, clear.</p>
+
+  <h3>LCD_CGRAM — your 8 custom characters</h3>
+<pre><code>LCD_CGRAM: <span class="k">MOV</span> A,#CMD_CGRAM
+           <span class="k">LCALL</span> LCD_WCMD      <span class="c">; "the next writes go to character memory"</span>
+           <span class="k">MOV</span> DPTR,#CG_DATA
+           <span class="k">MOV</span> R2,#64          <span class="c">; 8 characters x 8 rows each</span>
+CG_LOOP:   <span class="k">CLR</span> A
+           <span class="k">MOVC</span> A,@A+DPTR      <span class="c">; read one row from program memory</span>
+           <span class="k">LCALL</span> LCD_WDATA
+           <span class="k">INC</span> DPTR
+           <span class="k">DJNZ</span> R2,CG_LOOP</code></pre>
+
+  <p>Each character is 5 pixels wide and 8 rows tall, so 8 bytes each, and only the bottom 5 bits of each byte are used. The heart is:</p>
+<pre><code><span class="k">DB</span> 000H,00AH,01FH,01FH,00EH,004H,000H,000H
+      .....      00000
+      .#.#.      01010   <span class="c">= 00AH</span>
+      #####      11111   <span class="c">= 01FH</span>
+      #####      11111   <span class="c">= 01FH</span>
+      .###.      01110   <span class="c">= 00EH</span>
+      ..#..      00100   <span class="c">= 004H</span></code></pre>
+
+  <p>They're stored at codes 08H–0FH rather than 00H–07H so a custom character can never be mistaken for the 0 that ends a text string.</p>
+
+  <h3>LCD_ONE and LCD_TWO — real one-line mode</h3>
+  <p>These re-send the function set with the N bit changed. With N=0 the controller <strong>stops driving the bottom row completely</strong> — it goes dark, not just blank. That is what makes menu option C 9 a genuine one-line display rather than a cheat.</p>
+  <p>They check <code>LCD_LINES</code> first, so asking for a mode you're already in costs nothing. That check is what fixed the "C 9 and C 0 feel very laggy" complaint.</p>
+
+  <h3>SHOW_EQUATION — drawing line 1</h3>
+  <p>The equation buffer holds 20 characters but only 15 columns are shown, plus a cursor. So:</p>
+  <ol class="steps">
+    <li>If the equation is 15 characters or shorter, start from character 0.</li>
+    <li>If it's longer, start from <code>EQ_LEN − 15</code> — i.e. show the <em>tail</em>, so the newest key you pressed is always visible.</li>
+    <li>Write those characters, then the cursor character, then pad the rest with spaces.</li>
+  </ol>
+  <p>The cursor arrives in R5: <code>SHOW_EQUATION</code> uses <code>_</code> (still typing), <code>SHOW_EQ_FINAL</code> uses a space (the sum is over — an underscore after "12+34=" would suggest it isn't).</p>
+
+  <h3>SHOW_LINE1 / SHOW_LINE2 — printing fixed messages</h3>
+<pre><code>ST_NEXT: <span class="k">CLR</span> A
+         <span class="k">MOVC</span> A,@A+DPTR   <span class="c">; fetch a character from the message</span>
+         <span class="k">JZ</span> ST_PAD        <span class="c">; a 0 byte marks the end of the string</span>
+         <span class="k">LCALL</span> LCD_WDATA
+         <span class="k">INC</span> DPTR
+         <span class="k">DJNZ</span> R2,ST_NEXT  <span class="c">; but never more than 16 characters</span></code></pre>
+  <p><code>MOVC A,@A+DPTR</code> reads from <strong>program</strong> memory (the ROM, where your <code>DB</code> strings live), not RAM. That's why messages use <code>MOV DPTR,#MSG_...</code> first.</p>
+</section>
+
+<!-- ============ PART 11 ============ -->
+<section class="part" id="p11">
+  <span class="partnum">Part 11</span>
+  <h2>Scrolling — the marked extra functions</h2>
+  <p class="oneline">Two variables do all of it: where the window sits, and how far it may go.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">VIEW_POS</td><td>Which character of the buffer appears in column 0 of line 2</td></tr>
+      <tr><td class="mono">SCR_MAX</td><td>The furthest right you can go: <code>OUT_LEN − 16</code>, or 0 if it all fits</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="analogy">
+    <strong>Think of it like</strong>
+    <p>A long banner behind a wall with a 16-character window cut in it. The text never moves; the <em>window</em> slides along it. VIEW_POS is where the window is.</p>
+  </div>
+
+  <h3>RENDER_OUT — draw the window</h3>
+<pre><code>RENDER_OUT: <span class="k">LCALL</span> LCD_TWO      <span class="c">; make sure the bottom row is switched on</span>
+            <span class="k">MOV</span> A,#LINE2
+            <span class="k">LCALL</span> LCD_WCMD
+            <span class="k">MOV</span> A,VIEW_POS
+            <span class="k">MOV</span> R3,A            <span class="c">; R3 = which character to draw</span>
+            <span class="k">MOV</span> R2,#16          <span class="c">; 16 columns to fill</span>
+RO_LOOP:    ...if R3 is past OUT_LEN, write a space instead of text...
+            <span class="k">DJNZ</span> R2,RO_LOOP</code></pre>
+
+  <h3>Manual scrolling — extra function 4</h3>
+  <p>Bytes 00EH and 00FH arrive when the partner presses <code>*</code> or <code>D</code>. <code>RX_LEFT</code> decreases VIEW_POS, <code>RX_RIGHT</code> increases it, and both <strong>wrap around</strong> — at the left edge you jump to SCR_MAX, at the right edge back to 0. If SCR_MAX is 0 (everything already fits) they do nothing at all.</p>
+
+  <h3>Automatic scrolling — extra function 3</h3>
+<pre><code>TICK_SCROLL: <span class="c">; called once per main-loop pass, ~1 ms</span>
+             ...only if state is ST_DONE or ST_MENU...
+             ...only if SCR_MODE is SCR_AUTO...
+             ...only if SCR_MAX is not 0...
+             <span class="k">INC</span> TICK
+             <span class="k">MOV</span> A,TICK
+             <span class="k">CJNE</span> A,#250,TS_END   <span class="c">; 250 passes = about a quarter second</span>
+             <span class="k">MOV</span> TICK,#0
+             ...move VIEW_POS on one, wrapping to 0 at the end...
+             <span class="k">LCALL</span> RENDER_OUT</code></pre>
+
+  <p>This is how you get timing without a hardware timer: count how many times you've been round the loop. 250 passes × ~1 ms = one step every quarter second.</p>
+
+  <div class="note">
+    <strong>Best demo trick</strong>
+    <p>The menus are the same code as a long answer — same VIEW_POS, same SCR_MAX, same window. The C menu's list is 92 characters through a 16-character window, so it <em>can never</em> fit. Open it and the scrolling is impossible to miss.</p>
+  </div>
+</section>
+
+<!-- ============ PART 12 ============ -->
+<section class="part" id="p12">
+  <span class="partnum">Part 12</span>
+  <h2>The four LEDs</h2>
+  <p class="oneline">Active HIGH: <code>SETB</code> lights one, <code>CLR</code> puts it out.</p>
+
+  <div class="leds">
+    <div class="led"><span class="dot d-red"></span><div><b>RED — P2.0</b><span>Something went wrong. One blink, about 2 seconds — long enough to still be lit while you read the message it came with. Fires for any answer starting "ERR", and for a refused password.</span></div></div>
+    <div class="led"><span class="dot d-org"></span><div><b>ORANGE — P2.1</b><span>"They're computing." Lit the moment <code>=</code> arrives, put out when the answer lands. Also blinks once per second during a password lockout.</span></div></div>
+    <div class="led"><span class="dot d-grn"></span><div><b>GREEN — P2.2</b><span>Success, about 1 second. A finished calculation, an applied menu choice, or an accepted password.</span></div></div>
+    <div class="led"><span class="dot d-blu"></span><div><b>BLUE — P2.3</b><span>Powered and listening. Lit in MAIN and never cleared — on for the whole session.</span></div></div>
+  </div>
+
+<pre><code>ERROR_SIGNAL: <span class="k">SETB</span> LED_ERROR
+              <span class="k">MOV</span> R3,#ERR_HOLD    <span class="c">; 8</span>
+ES_LOOP:      <span class="k">MOV</span> R5,#250
+              <span class="k">LCALL</span> DELAY_MS      <span class="c">; 250 ms</span>
+              <span class="k">DJNZ</span> R3,ES_LOOP     <span class="c">; 8 x 250 ms = 2 seconds</span>
+              <span class="k">CLR</span> LED_ERROR</code></pre>
+
+  <p><code>DJNZ R3,label</code> means "<strong>D</strong>ecrease R3, then <strong>J</strong>ump if <strong>N</strong>ot <strong>Z</strong>ero". It's the 8051's for-loop, and you'll see it in every delay and every drawing loop.</p>
+
+  <div class="note">
+    <strong>Red is deliberately slower than green</strong>
+    <p>Green confirms something you asked for and already expected — one second is plenty. Red is telling you something you did <em>not</em> expect, so it has to hold long enough to pull your eye across and still be lit while you read the error. Both are one clean blink, never left on, so an LED never means anything after it goes out.</p>
+  </div>
+</section>
+
+<!-- ============ PART 13 ============ -->
+<section class="part" id="p13">
+  <span class="partnum">Part 13</span>
+  <h2>Extras: password, prank, splash</h2>
+  <p class="oneline">The "own ideas" marks — plus one big block that is now switched off.</p>
+
+  <h3>The password block (lines 1127–1380) — currently dormant</h3>
+  <p><strong>Know this for the viva.</strong> The whole password system is still in the file and still works, but <code>PW_DEFAULT EQU 000H</code> means it never runs at startup. The lock screen moved to the <em>partner's</em> board, because the board holding the keypad has to own the lock — this board has no keys of its own.</p>
+  <p>What's still worth being able to explain:</p>
+  <ul>
+    <li><strong>Reset-proof lockout.</strong> Three wrong tries → 5 second cooling-off. The countdown lives in <code>PW_STATE</code>, and internal RAM survives a reset as long as power stays on. Press reset during the lockout and MAIN finds the half-served counter and makes you finish it.</li>
+    <li><strong>The mirror trick.</strong> <code>PW_MIRROR</code> holds the ones-complement of <code>PW_STATE</code>. If the two still agree at startup, this was a warm reset and the state is real. If they don't, it was a cold power-up and the bytes are random rubbish. That's how the code tells the difference.</li>
+    <li><strong>Blinks you can count.</strong> The lockout loop already spends 1 second per count as two 500 ms delays — so lighting orange across the first and clearing it across the second gives exactly one flash per second remaining. No extra timer needed.</li>
+    <li><strong>Flushing the ring.</strong> <code>MOV SER_TAIL,SER_HEAD</code> throws away anything already in the buffer before the field is drawn, so a stray power-up byte can't be counted as your first digit.</li>
+  </ul>
+
+  <h3>JOKE_DEMO — the pattern animation (extra function 2)</h3>
+  <ol class="steps">
+    <li>Clear the screen and show <code>!! SYSTEM ERROR</code> — a fake crash.</li>
+    <li>Blink red, so it looks convincing.</li>
+    <li>Run a loading bar across line 2. <code>CNT1</code> counts whole filled blocks; <code>CNT2</code> grows the block at the leading edge through four custom heights (CH_BAR1 → BAR3 → BAR5 → BAR7) so the fill looks smooth instead of jumping.</li>
+    <li>At 16 blocks, reveal: <code>GOTCHA! ☺♥</code> / <code>Just kidding :)</code>.</li>
+    <li><code>JOKE_WAIT</code> holds it until a key arrives — then <strong>puts that key back</strong> in PEND_BYTE, so your next sum isn't swallowed.</li>
+  </ol>
+
+  <h3>STRING_ONE / STRING_TWO — basic functions 1 and 2</h3>
+  <p>C 9 and C 0 on the partner's keypad. They're <em>settings</em>, not screens you have to escape from: set the flag, switch the LCD's line mode, show the confirmation string, and carry straight on. The next key simply draws over them.</p>
+
+  <div class="lcd">C 9  →  ┌────────────────┐
+        │1+1= 2          │
+        <span class="off">│                │</span> row is dark
+        └────────────────┘</div>
+
+  <h3>SPLASH and IDLE_SCREEN</h3>
+  <p>Deliberately the same two lines, so the board has one "home face" you recognise — like a phone's lock screen. SPLASH just holds it for 4 seconds first.</p>
+
+  <h3>TICK_IDLE — power save, also switched off</h3>
+  <p>This routine now starts with <code>RET</code>, so it returns immediately. The timing moved to the partner board because only the board with the keypad can make sure the waking key isn't also typed. When both boards ran their own timers they disagreed: whichever expired first woke itself, and pressing <code>1</code> on the home screen printed a 1 instead of asking for the password. <strong>One timer, one owner.</strong></p>
+</section>
+
+<!-- ============ PART 14 ============ -->
+<section class="part" id="p14">
+  <span class="partnum">Part 14</span>
+  <h2>The delays</h2>
+  <p class="oneline">The chip has no "wait" instruction, so you make it count to a big number.</p>
+
+<pre><code>DELAY_50US: <span class="k">MOV</span> R7,#23
+D50_LOOP:   <span class="k">DJNZ</span> R7,D50_LOOP   <span class="c">; 23 spins ~= 50 microseconds</span>
+            <span class="k">RET</span>
+
+DELAY_MS:   <span class="k">MOV</span> R6,#20         <span class="c">; R5 milliseconds, nested loops</span>
+DMS_OUT:    <span class="k">MOV</span> R7,#23
+DMS_IN:     <span class="k">DJNZ</span> R7,DMS_IN
+            <span class="k">DJNZ</span> R6,DMS_OUT
+            <span class="k">DJNZ</span> R5,DELAY_MS</code></pre>
+
+  <p>Each <code>DJNZ</code> takes 2 machine cycles, and at 11.0592&nbsp;MHz one machine cycle is about 1.085&nbsp;µs. Multiply out and you get the timings above.</p>
+
+  <div class="facts">
+    <div class="fact"><b>DELAY_50US</b><span>After writing a character — the LCD needs ~37&nbsp;µs to absorb it</span></div>
+    <div class="fact"><b>DELAY_2MS</b><span>After a command — CLEAR alone takes 1.52&nbsp;ms</span></div>
+    <div class="fact"><b>DELAY_MS</b><span>General purpose, R5 milliseconds</span></div>
+    <div class="fact"><b>DELAY_500MS</b><span>Half a second, used by the splash and the lockout</span></div>
+  </div>
+
+  <div class="note">
+    <strong>If you simulate this</strong>
+    <p><code>MS_LOOPS EQU 20</code> is the value for the real 11.0592&nbsp;MHz board. Set it to 1 to make a simulator run at a sensible speed — but put it back to 20 before you program the actual chip, or every delay will be twenty times too short.</p>
+  </div>
+</section>
+
+<!-- ============ CHEAT SHEET ============ -->
+<section class="part" id="cheat">
+  <span class="partnum">Revision A</span>
+  <h2>Every instruction in this file, explained once</h2>
+  <p class="oneline">If you learn these twenty, you can read the whole 2,250 lines.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th class="mono">Instruction</th><th>In plain English</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">MOV a,b</td><td>Copy b into a. The workhorse — most of the file is this.</td></tr>
+      <tr><td class="mono">MOV A,@R0</td><td>Copy into A the byte <em>at the address held in R0</em>. A pointer.</td></tr>
+      <tr><td class="mono">MOVC A,@A+DPTR</td><td>Read from <strong>program</strong> memory — used for text strings and tables.</td></tr>
+      <tr><td class="mono">ADD / ADDC</td><td>Add. ADDC also adds the carry, for 16-bit sums.</td></tr>
+      <tr><td class="mono">SUBB A,#n</td><td>Subtract. Always needs <code>CLR C</code> first — there's no plain subtract.</td></tr>
+      <tr><td class="mono">INC / DEC</td><td>Add 1 / take 1 away.</td></tr>
+      <tr><td class="mono">ANL / ORL / XRL</td><td>Bitwise AND / OR / XOR. Used to mask off bits, e.g. <code>ANL A,#00FH</code> keeps only the bottom 4 bits.</td></tr>
+      <tr><td class="mono">CPL A</td><td>Flip every bit (used to make the password mirror).</td></tr>
+      <tr><td class="mono">DIV AB</td><td>Divide A by B. Quotient lands in A, remainder in B — that's how a number becomes two digits.</td></tr>
+      <tr><td class="mono">CJNE x,y,lbl</td><td>Compare; jump to lbl if <em>not</em> equal. If equal, fall through.</td></tr>
+      <tr><td class="mono">DJNZ r,lbl</td><td>Decrease r; jump to lbl if it's not zero yet. The for-loop.</td></tr>
+      <tr><td class="mono">JZ / JNZ</td><td>Jump if A is zero / not zero.</td></tr>
+      <tr><td class="mono">JC / JNC</td><td>Jump if the carry flag is 1 / 0. Used everywhere as yes/no.</td></tr>
+      <tr><td class="mono">JB / JNB bit,lbl</td><td>Jump if that bit is set / clear.</td></tr>
+      <tr><td class="mono">SETB / CLR</td><td>Turn one bit on / off. Used for LEDs, LCD control lines, flags.</td></tr>
+      <tr><td class="mono">SJMP / LJMP</td><td>Jump. SJMP is short-range, LJMP reaches anywhere.</td></tr>
+      <tr><td class="mono">LCALL / RET</td><td>Call a subroutine / come back from it.</td></tr>
+      <tr><td class="mono">RETI</td><td>Return from an <em>interrupt</em>. Different from RET — it also re-enables interrupts.</td></tr>
+      <tr><td class="mono">PUSH / POP</td><td>Save something on the stack / take it back.</td></tr>
+      <tr><td class="mono">NOP</td><td>Do nothing for one cycle. Used to hold the LCD's E pin high briefly.</td></tr>
+      <tr><td class="mono">EQU / BIT / DB / ORG</td><td>Not instructions — directives. Name a number / name a bit / put these bytes in ROM / place the next code at this address.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Course rules this file follows deliberately</h3>
+  <ul>
+    <li>Hex numbers starting A–F always get a leading zero: <code>#0FFH</code>, never <code>#FFH</code>.</li>
+    <li>Every <code>SUBB</code> has <code>CLR C</code> in front of it.</li>
+    <li><code>PUSH ACC</code>, never <code>PUSH A</code> — PUSH needs a direct address.</li>
+    <li>Only <code>@R0</code> and <code>@R1</code> as pointers; the chip doesn't allow the others.</li>
+    <li>Only register bank 0, so the stack at 08H can't collide with banks 1–3.</li>
+    <li><code>LCALL</code> throughout rather than <code>ACALL</code>, which can't leave its own 2K page.</li>
+  </ul>
+</section>
+
+<!-- ============ VIVA ============ -->
+<section class="part" id="viva">
+  <span class="partnum">Revision B</span>
+  <h2>36 questions, with answers you can say out loud</h2>
+  <p class="oneline">Grouped by topic. Read the question, try to answer, then check.</p>
+
+  <p>These are written the way you would actually speak them in the room — short, direct, no waffle. The <strong>honest answers</strong> group at the end matters as much as the rest: knowing what's <em>weak</em> about a design and saying so plainly reads far better than bluffing.</p>
+
+  <!-- ===== A ===== -->
+  <h3 class="grp">A · The big picture</h3>
+
+  <div class="qa"><p class="q">1. Show me where in this file the addition happens.</p>
+  <p><strong>It doesn't.</strong> This board holds no operands, does no arithmetic, and has no keypad. Every number on this screen was worked out on the partner's board and sent down the wire. Unplug the wire mid-demo and this board carries on running — it just stops being told anything.</p></div>
+
+  <div class="qa"><p class="q">2. What travels on each of the two wires?</p>
+  <p>Forward (their pin 11 → my pin 10): the equation as it's typed, then the answer, plus menu and note text. That's the whole assignment requirement. Back (my pin 11 → their pin 10): three bytes only — 001H "I'm locked or asleep, don't act on keys", 002H "I'm back", 003H "I'm back and wipe your line".</p></div>
+
+  <div class="qa"><p class="q">3. Why must both boards use an 11.0592 MHz crystal?</p>
+  <p>The timer 1 reload value 0FDH divides that clock exactly into 9600 baud. On a 12 MHz crystal the same reload gives about 8929 baud — roughly 7% out — and every character arrives corrupted. 11.0592 MHz exists precisely because it divides cleanly into the standard baud rates.</p></div>
+
+  <div class="qa"><p class="q">4. Why is the calculator split across two boards at all?</p>
+  <p>Because that's the assignment: Topic 1 is the Calculator (Input &amp; Computing) and Topic 2 is the Calculator (Display). Part 2 asks the two to talk to each other. Splitting the roles cleanly — one board owns the keypad and the maths, the other owns the screen — is what makes the boundary visible to an assessor.</p></div>
+
+  <div class="qa"><p class="q">5. Which part of the code satisfies which marked function?</p>
+  <p>Basic 1 (string on 1 line) → <code>STRING_ONE</code>, a real N=0 one-line display. Basic 2 (display data from an input) → <code>RX_PRINT</code> / <code>SHOW_EQUATION</code>. Extra 1 (2 lines) → <code>STRING_TWO</code>. Extra 2 (patterns) → <code>JOKE_DEMO</code>'s growing bar and custom faces. Extra 3 (auto scroll) → <code>TICK_SCROLL</code>. Extra 4 (manual scroll) → <code>RX_LEFT</code> / <code>RX_RIGHT</code>. Extra 5 (own ideas) → the password lock, four LEDs, error detection, the one-row layout, eight custom characters.</p></div>
+
+  <!-- ===== B ===== -->
+  <h3 class="grp">B · The main loop and the dispatcher</h3>
+
+  <div class="qa"><p class="q">6. In your main loop, what does <code>JC</code> do and where did that carry come from?</p>
+  <p><code>JC</code> means jump if the carry flag is 1. It came from <code>GET_BYTE</code> on the line above: that routine sets carry to 1 when it has a byte for you and clears it to 0 when nothing is waiting. The carry is being used as a plain yes/no answer, which is the normal 8051 way of returning a true/false from a subroutine.</p></div>
+
+  <div class="qa"><p class="q">7. Why does the main loop never sit and wait for a byte?</p>
+  <p>Because the board still has jobs to do while nothing is arriving — stepping the auto-scroll and counting towards power save. If it blocked, those would stop. It checks, and if there's nothing it spends about a millisecond on the timers and checks again.</p></div>
+
+  <div class="qa"><p class="q">8. Explain <code>CJNE A,#RX_START,ML_D2</code>.</p>
+  <p>Compare A with the number 2. If they are <em>not</em> equal, jump to ML_D2 and keep looking. If they <em>are</em> equal, don't jump — fall through to the next line, which handles "start a new equation". The whole dispatcher is that instruction about 25 times over, like a post office sorting letters into trays.</p></div>
+
+  <div class="qa"><p class="q">9. Why is there a <code>CLR C</code> before every single <code>SUBB</code>?</p>
+  <p>The 8051 has no plain subtract instruction — only <code>SUBB</code>, subtract <em>with borrow</em>, which also subtracts whatever the carry flag happens to hold. If you don't clear it first, a leftover carry from some earlier instruction silently makes your answer 1 too small. Worse, it's intermittent, so it looks like a random fault.</p></div>
+
+  <div class="qa"><p class="q">10. What is byte 007H for, and why is it needed?</p>
+  <p>It means "the next byte is text whatever its value is". My custom √ and ² characters live at codes 008H and 009H, but 008H is already the "rub out" command. So the partner board sends <code>007H</code> then <code>008H</code>, and the dispatcher checks the <code>F_LIT</code> flag before it checks for any command. Without it, sending a square root symbol would delete a character instead of printing one.</p></div>
+
+  <div class="qa"><p class="q">11. What happens if a printable character arrives with no 002H start byte first?</p>
+  <p>The board starts an equation anyway. That's deliberate forgiveness — a missing start byte should never produce a blank screen in front of an assessor. <code>RX_P_FRESH</code> does the clearing that 002H would have done, then adds the character.</p></div>
+
+  <!-- ===== C ===== -->
+  <h3 class="grp">C · Serial and the ring buffer</h3>
+
+  <div class="qa"><p class="q">12. Why use a serial interrupt? Why not just check RI in the main loop?</p>
+  <p>Because this board blocks for whole seconds in places — the two-second red LED blink, the loading-bar animation. At 9600 baud a byte lands every millisecond, and the partner board sends a menu as one unbroken burst of 90+ characters. Polling would miss most of them. The interrupt catches every byte into a ring buffer and the main loop reads them back at its own pace.</p></div>
+
+  <div class="qa"><p class="q">13. Why does <code>SER_ISR</code> start with PUSH and end with POP?</p>
+  <p>An interrupt can fire between any two instructions of the main program. The main program was probably in the middle of using A, the flags and R0. So the ISR saves them, does its job, and puts them back exactly as it found them. The interrupted code must not be able to tell it ever ran.</p></div>
+
+  <div class="qa"><p class="q">14. Why <code>PUSH 000H</code> and not <code>PUSH R0</code>?</p>
+  <p>There is no <code>PUSH R0</code> instruction — PUSH only takes a direct address. Address 000H <em>is</em> where register bank 0 keeps R0, so pushing 000H pushes R0. This also only works because the program uses bank 0 and nothing else.</p></div>
+
+  <div class="qa"><p class="q">15. Why does the ISR end in <code>RETI</code> and not <code>RET</code>?</p>
+  <p><code>RETI</code> returns <em>and</em> tells the interrupt hardware that this interrupt is finished, so the same one can fire again. A plain <code>RET</code> jumps back correctly but leaves the interrupt marked as still in progress, and it would never fire a second time — the board would receive exactly one byte and then go deaf.</p></div>
+
+  <div class="qa"><p class="q">16. Explain <code>ANL A,#SER_MASK</code> where SER_MASK is 01FH.</p>
+  <p>01FH is 00011111 in binary, so ANDing keeps only the bottom five bits and throws the rest away. Five bits count 0 to 31 — exactly my 32 slots. So when an index steps past 31 it becomes 0 again automatically. That's the "ring" wrapping round, in one instruction instead of a compare-and-reset.</p></div>
+
+  <div class="qa"><p class="q">17. How does the buffer know it's empty?</p>
+  <p>HEAD equals TAIL. HEAD is where the interrupt will write next, TAIL is where the main loop will read next. When they're at the same slot there's nothing between them, so there's nothing waiting.</p></div>
+
+  <div class="qa"><p class="q">18. Why don't you disable interrupts while reading the buffer?</p>
+  <p>Because there's no shared variable to corrupt. The interrupt only ever <em>writes</em> HEAD and only ever <em>reads</em> TAIL. <code>SER_GET</code> does exactly the opposite. One writer for each index means neither can tread on the other, so nothing needs to be switched off.</p></div>
+
+  <div class="qa"><p class="q">19. What happens if the ring buffer fills up?</p>
+  <p>The ISR checks whether the next slot would land on the tail. If it would, it drops the incoming byte and returns. That's a deliberate choice: it protects the older bytes that haven't been read yet rather than overwriting them. Losing the newest byte is recoverable; corrupting the middle of a message isn't.</p></div>
+
+  <div class="qa"><p class="q">20. Your ring is 32 bytes. How did you choose 32?</p>
+  <p><strong>Honest answer:</strong> it's headroom, not a measured minimum. Simulation with 16 slots passed every test. Upper RAM is 128 bytes total and it's shared — the ring takes the first 32 and the line-2 text buffer takes the other 96 — so 32 is what's left over once the text buffer has what it genuinely needs.</p></div>
+
+  <div class="qa"><p class="q">21. What is PEND_BYTE for?</p>
+  <p>It's an undo. The prank screen waits for a key press to dismiss it, but that key is also the start of your next sum — so after using it to end the wait, it's put back in PEND_BYTE and <code>GET_BYTE</code> hands it to the main loop as though nothing happened. Without it, the key was swallowed and you had to type your next sum twice.</p></div>
+
+  <!-- ===== D ===== -->
+  <h3 class="grp">D · The timing maths</h3>
+
+  <div class="qa"><p class="q">22. Derive 9600 baud from TH1 = 0FDH.</p>
+  <p>UART mode 1 with SMOD = 0:</p>
+<pre><code>baud = (1/32) x crystal / (12 x (256 - TH1))
+     = (1/32) x 11059200 / (12 x (256 - 253))
+     = (1/32) x 11059200 / 36
+     = (1/32) x 307200
+     = 9600</code></pre>
+  <p>0FDH is 253, so 256 − 253 = 3: timer 1 overflows every 3 counts.</p></div>
+
+  <div class="qa"><p class="q">23. Show me how <code>MOV R7,#23</code> plus <code>DJNZ</code> gives 50 microseconds.</p>
+<pre><code>machine cycle = 12 / 11.0592 MHz = 1.085 us
+DJNZ          = 2 machine cycles  = 2.17 us
+23 x 2.17 us  = 49.9 us</code></pre>
+  <p>Which is the ~37 µs the LCD needs to absorb a character, with a little margin.</p></div>
+
+  <div class="qa"><p class="q">24. And 1 millisecond?</p>
+  <p>Nest it: the 50 µs loop run 20 times is 1 ms. That's <code>MS_LOOPS EQU 20</code> in the outer loop. Then <code>DELAY_MS</code> repeats that whole thing R5 times, so R5 is a count in milliseconds.</p></div>
+
+  <div class="qa"><p class="q">25. How do you get a quarter-second auto-scroll step without using a hardware timer?</p>
+  <p>By counting main-loop passes. Each pass is about a millisecond, and <code>TICK_SCROLL</code> increments <code>TICK</code> once per pass. At 250 it resets and moves the window one character. 250 × 1 ms ≈ a quarter second. Timer 1 is busy generating the baud rate, so counting loop passes is the cheap way to get a second clock.</p></div>
+
+  <div class="qa"><p class="q">26. Why 2 ms after a command but only 50 µs after a character?</p>
+  <p>Because the LCD's commands aren't all the same speed. Clear Display and Return Home take about 1.52 ms; writing one character takes about 37 µs. Rather than time each command separately, <code>LCD_WCMD</code> just waits 2 ms — long enough for the slowest one — and <code>LCD_WDATA</code> waits 50 µs.</p></div>
+
+  <!-- ===== E ===== -->
+  <h3 class="grp">E · The hardware</h3>
+
+  <div class="qa"><p class="q">27. Why is P3 initialised to 01FH and not 0FFH?</p>
+  <p>Two jobs on one port. Bit 0 is RxD and needs a 1 written to it before it can be read properly — that's the standard 8051 rule for using a pin as an input. Bits 5, 6 and 7 are the LCD's RS, RW and E, and they must idle at 0. 01FH does both in one write. Writing 0FFH would drive E high on the way past and clock a stray command into the LCD.</p></div>
+
+  <div class="qa"><p class="q">28. What does the E pin actually do?</p>
+  <p>It's the "read it now" signal. The LCD completely ignores the data bus until E goes from high back to low. On that falling edge it grabs whatever is on P1. That's why every write is: put the byte on the bus, set E, wait a moment, clear E.</p></div>
+
+  <div class="qa"><p class="q">29. And RS and RW?</p>
+  <p>RS = 0 means "this byte is a command" (clear the screen, move the cursor); RS = 1 means "this byte is a character to display". RW = 0 means "I'm writing to you", RW = 1 would mean "I'm reading from you" — this design never reads, so RW is always held at 0.</p></div>
+
+  <div class="qa"><p class="q">30. Why must the two boards share a ground wire?</p>
+  <p>Serial is a voltage on a wire, and a voltage only means anything relative to a reference. Without a shared ground the receiving board has no common zero to measure against, so it can't reliably tell a high from a low. Two data wires and a ground is the minimum.</p></div>
+
+  <div class="qa"><p class="q">31. What is the potentiometer on LCD pin 3 for?</p>
+  <p>Contrast. Pin 3 is Vo, the contrast voltage, and the pot's wiper feeds it. Set wrong you get either a completely blank screen or a row of solid black boxes — both look like the board has failed when actually the code is running perfectly.</p></div>
+
+  <div class="qa"><p class="q">32. Your LEDs are active HIGH. What does that mean here?</p>
+  <p>The pin supplies the current, so a 1 lights the LED and a 0 puts it out — <code>SETB</code> on, <code>CLR</code> off. <code>PORT_INIT</code> writes 000H to P2 so all four start off. If they were active low the whole thing would be inverted and I'd write 0FFH to start them off.</p></div>
+
+  <!-- ===== F ===== -->
+  <h3 class="grp">F · "What if…"</h3>
+
+  <div class="qa"><p class="q">33. What if I delete one <code>CLR C</code> before a <code>SUBB</code>?</p>
+  <p>That subtraction may come out 1 too small — but only sometimes, depending on what the previous instruction left in the carry. So it would look like an occasional random wrong answer rather than a consistent bug, which is the hardest kind to find.</p></div>
+
+  <div class="qa"><p class="q">34. What if I unplug the serial wire in the middle of a calculation?</p>
+  <p>Nothing crashes. This board keeps looping, the blue LED stays on, and the screen just holds whatever was last drawn. When you plug it back in it carries on receiving. That's the clearest way to show where one board's job ends and the other's begins.</p></div>
+
+  <div class="qa"><p class="q">35. What if I set <code>MS_LOOPS</code> to 1?</p>
+  <p>Every delay in the program becomes twenty times too short. The LCD won't be given time to finish each command, so the screen fills with garbage. That value is only there so the code can be run quickly in a simulator — it must be 20 for the real 11.0592 MHz board.</p></div>
+
+  <div class="qa"><p class="q">36. What if the partner board sends a menu list longer than 96 characters?</p>
+  <p><code>OUT_CHAR</code> silently drops the extra characters — it doesn't crash and the closing byte still arrives, because control bytes never go through the buffer. But the options past the end become unreachable, because you can never scroll to text that was never stored. That actually happened in an earlier version with a 48-byte buffer and a 79-character list: C-menu options 8, 9 and 0 were invisible. That's why the buffer is 96 now.</p></div>
+
+  <!-- ===== G ===== -->
+  <h3 class="grp">G · The awkward ones — answer these honestly</h3>
+
+  <div class="qa"><p class="q">37. There's a whole password system in here that never runs. Explain.</p>
+  <p>It works, but <code>PW_DEFAULT EQU 000H</code> means it isn't switched on at startup. The lock moved to the partner's board because <strong>the board holding the keypad has to own the lock screen</strong> — this board has no keys of its own, so it could only ever be told about password digits <em>after</em> the other board had already counted them as part of a number. The code is left in place and still functional; only the default changed.</p></div>
+
+  <div class="qa"><p class="q">38. <code>TICK_IDLE</code> starts with a <code>RET</code>. Why is there dead code?</p>
+  <p>Same reason, and it's a genuine bug fix. Both boards used to run their own 30-second idle timer, and whichever expired first won. Usually this one did — it woke itself on the next byte and redrew, so pressing <code>1</code> on the home screen printed a 1 instead of asking for the password. Only the board with the keypad can guarantee the waking key isn't also typed. One timer, one owner. The routine is left in for reference; deleting the <code>RET</code> hands the timing back.</p></div>
+
+  <div class="qa"><p class="q">39. Why is line 2's buffer 96 bytes when the screen is only 16 wide?</p>
+  <p>Because line 2 scrolls. The C menu's option list, written out the way the manual prints it, is 92 characters long, and all of it has to be stored so it can be scrolled through a 16-character window. The screen width limits what you <em>see</em>, not what you hold.</p></div>
+
+  <div class="qa"><p class="q">40. How would you prove to me this board isn't doing the maths?</p>
+  <p>Pull the serial wire out mid-demo. The screen freezes on the last thing it was told, the blue LED stays lit, and nothing new appears no matter what I press on the keypad. Plug it back in and it resumes. A board doing its own arithmetic would carry on working.</p></div>
+
+  <footer>
+    Walkthrough of <span class="mono">combined_latest\output_latest.asm</span> — 2,250 lines, AT89S52 at 11.0592&nbsp;MHz. Comments in the source were corrected on 23 Aug 2026 so nothing in the file contradicts itself; the assembled machine code is unchanged.
+  </footer>
+</section>
+
+
+</main>
+</div>
+</div>

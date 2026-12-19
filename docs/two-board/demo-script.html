@@ -1,0 +1,344 @@
+
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  --paper:#F5F4EF; --surface:#FFFFFF; --sunk:#EDEBE3;
+  --ink:#161E1B; --body:#2C3733; --muted:#69766F; --faint:#8E9A93;
+  --rule:#DFDED5; --rule-soft:#EBEAE2;
+  --accent:#1B6E5B;
+  --leader:#2F5A50; --in1:#8A5A1F; --in2:#7A4869; --out3:#2A5C82;
+  --tint-leader:#E7EFEC; --tint-in1:#F4EBDE; --tint-in2:#F1E9EF; --tint-out3:#E4EDF4;
+  --demo:#8A3A1F; --demo-tint:#F6E8E1;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1412; --surface:#161D1A; --sunk:#1B2320;
+    --ink:#EAEDE8; --body:#CBD3CD; --muted:#94A19A; --faint:#76837C;
+    --rule:#28322E; --rule-soft:#212a26;
+    --accent:#59B79C;
+    --leader:#77BEAC; --in1:#D8A45F; --in2:#C68DB6; --out3:#7FB4DC;
+    --tint-leader:#172622; --tint-in1:#2A2117; --tint-in2:#261D24; --tint-out3:#152430;
+    --demo:#E09272; --demo-tint:#2B1D16;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1412; --surface:#161D1A; --sunk:#1B2320;
+  --ink:#EAEDE8; --body:#CBD3CD; --muted:#94A19A; --faint:#76837C;
+  --rule:#28322E; --rule-soft:#212a26;
+  --accent:#59B79C;
+  --leader:#77BEAC; --in1:#D8A45F; --in2:#C68DB6; --out3:#7FB4DC;
+  --tint-leader:#172622; --tint-in1:#2A2117; --tint-in2:#261D24; --tint-out3:#152430;
+  --demo:#E09272; --demo-tint:#2B1D16;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper); color:var(--body);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:17px; line-height:1.6; margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:60rem;margin:0 auto;padding:3rem 1.5rem 5rem}
+
+/* ---- masthead ---- */
+.mast{border-bottom:2px solid var(--ink);padding-bottom:1.5rem;margin-bottom:2rem}
+.eyebrow{
+  font-family:Archivo,system-ui,sans-serif;font-size:.72rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem
+}
+h1{
+  font-family:Archivo,system-ui,sans-serif;font-weight:700;color:var(--ink);
+  font-size:clamp(2.1rem,5.5vw,3.1rem);line-height:1.02;letter-spacing:-.02em;
+  margin:0 0 .7rem;text-wrap:balance
+}
+.standfirst{font-size:1.06rem;color:var(--muted);margin:0;max-width:44rem}
+
+.facts{
+  display:flex;flex-wrap:wrap;gap:0 2.2rem;margin-top:1.5rem;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;
+  color:var(--muted);font-variant-numeric:tabular-nums
+}
+.facts b{color:var(--ink);font-weight:600}
+
+/* ---- speaker legend / filter ---- */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem;margin:2rem 0 .8rem}
+.chip{
+  display:block;width:100%;text-align:left;cursor:pointer;
+  background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--c);
+  border-radius:3px;padding:.6rem .8rem;color:inherit;font:inherit
+}
+.chip:hover{border-color:var(--c)}
+.chip[aria-pressed="true"]{background:var(--tint);border-color:var(--c)}
+.chip .nm{
+  display:block;font-family:Archivo,system-ui,sans-serif;font-weight:600;
+  font-size:.9rem;color:var(--c);letter-spacing:.01em
+}
+.chip .tm{
+  display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;
+  color:var(--muted);font-variant-numeric:tabular-nums;margin-top:.15rem
+}
+.hint{font-size:.85rem;color:var(--faint);margin:0 0 2.5rem}
+.hint button{
+  background:none;border:0;padding:0;color:var(--accent);font:inherit;
+  cursor:pointer;text-decoration:underline;text-underline-offset:2px
+}
+
+/* ---- speaker block ---- */
+.block{margin:0 0 2.6rem}
+.band{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem;
+  border-top:2px solid var(--c);padding:.7rem 0 .55rem;margin-bottom:.4rem
+}
+.band .nm{
+  font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:1.15rem;
+  color:var(--c);letter-spacing:-.01em
+}
+.band .rng,.band .brd{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;
+  color:var(--muted);font-variant-numeric:tabular-nums
+}
+.band .brd{color:var(--faint)}
+
+/* ---- one beat ---- */
+.beat{
+  display:grid;grid-template-columns:5.5rem 1fr;gap:0 1.4rem;
+  border-bottom:1px solid var(--rule-soft);padding:1.15rem 0
+}
+.beat:last-child{border-bottom:0}
+.clock{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;
+  padding-top:.15rem
+}
+.clock .at{display:block;font-size:1rem;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.clock .dur{display:block;font-size:.75rem;color:var(--faint);margin-top:.1rem}
+.clock .tag{
+  display:inline-block;margin-top:.45rem;font-size:.62rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--demo);
+  background:var(--demo-tint);border-radius:2px;padding:.12rem .3rem
+}
+h2{
+  font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:1.06rem;
+  color:var(--ink);margin:0;letter-spacing:-.01em;text-wrap:balance
+}
+h2 .no{color:var(--faint);font-weight:500;margin-right:.45rem;font-variant-numeric:tabular-nums}
+.screen{
+  font-family:Archivo,system-ui,sans-serif;font-size:.78rem;color:var(--muted);
+  margin:.25rem 0 .6rem
+}
+.screen::before{
+  content:"On screen";font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  font-size:.64rem;color:var(--faint);margin-right:.5rem
+}
+.say{margin:0;max-width:38rem;color:var(--body)}
+.say em{font-style:italic;color:var(--ink)}
+.press{
+  display:flex;gap:.7rem;align-items:baseline;margin:.7rem 0 0;padding:.5rem .7rem;
+  background:var(--sunk);border-left:3px solid var(--demo);border-radius:0 3px 3px 0;
+  overflow-x:auto
+}
+.press .lbl{
+  font-family:Archivo,system-ui,sans-serif;font-size:.62rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--demo);flex:none;padding-top:.15rem
+}
+.press code{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85rem;
+  color:var(--ink);white-space:nowrap
+}
+
+/* ---- handover ---- */
+.hand{
+  display:flex;align-items:center;gap:.8rem;margin:1.6rem 0;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;color:var(--muted);
+  font-variant-numeric:tabular-nums
+}
+.hand::before,.hand::after{content:"";height:1px;background:var(--rule);flex:1}
+
+footer{
+  margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule);
+  font-size:.82rem;color:var(--faint)
+}
+footer p{margin:.35rem 0}
+
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+@media (max-width:34rem){
+  .beat{grid-template-columns:1fr;gap:.4rem}
+  .clock{display:flex;align-items:baseline;gap:.6rem;padding-top:0}
+  .clock .dur,.clock .tag{margin-top:0}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  .who,.hint{display:none}
+  .block{break-inside:auto}
+  .beat{break-inside:avoid;padding:.55rem 0}
+  .band{break-after:avoid}
+}
+</style>
+
+<title>8051 Demo Rundown</title>
+<div class="wrap">
+<header class="mast">
+<p class="eyebrow">UGEA2633 &middot; Group A &middot; combined circuit demonstration</p>
+<h1>8051 Demo Rundown</h1>
+<p class="standfirst">The fifteen minutes, beat by beat: when to speak, what to say, and which keys to press on the boards while you say it.</p>
+<p class="facts"><span><b>15:00</b> total</span><span><b>24</b> beats</span><span><b>12</b> on the hardware &mdash; 9:15</span><span><b>4</b> speakers, <b>4</b> handovers</span></p>
+</header>
+<div class="who">
+<button class="chip" type="button" aria-pressed="false" data-who="leader" style="--c:var(--leader);--tint:var(--tint-leader)"><span class="nm">Leader</span><span class="tm">4:20 on the floor &middot; both boards</span></button>
+<button class="chip" type="button" aria-pressed="false" data-who="in1" style="--c:var(--in1);--tint:var(--tint-in1)"><span class="nm">Input member 1</span><span class="tm">3:10 on the floor &middot; keypad board</span></button>
+<button class="chip" type="button" aria-pressed="false" data-who="in2" style="--c:var(--in2);--tint:var(--tint-in2)"><span class="nm">Input member 2</span><span class="tm">3:05 on the floor &middot; keypad board</span></button>
+<button class="chip" type="button" aria-pressed="false" data-who="out3" style="--c:var(--out3);--tint:var(--tint-out3)"><span class="nm">Output member 3</span><span class="tm">4:25 on the floor &middot; display board</span></button>
+</div>
+<p class="hint">Pick a speaker to read only their beats, or <button type="button" id="all">show the whole rundown</button>.</p>
+<section class="block" data-who="leader" style="--c:var(--leader)">
+<div class="band"><span class="nm">Leader</span><span class="rng">0:15 &ndash; 3:25 &middot; 3:10</span><span class="brd">both boards &middot; 5 slides</span></div>
+<article class="beat">
+<div class="clock"><span class="at">0:15</span><span class="dur">25s</span></div>
+<div><h2><span class="no">01</span>What you'll see</h2><p class="screen">The running order, and who speaks when</p><p class="say">Good morning. We're Group A, and this is our 8051 calculator — two boards, one machine. In the next fifteen minutes the four of us will take you through it. I'll cover what it is and how you drive it, then Input 1 takes the maths, Input 2 the logic, and Output 3 the display. Both boards stay powered the whole way, so stop us and ask for any sum you like.</p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">0:40</span><span class="dur">35s</span></div>
+<div><h2><span class="no">02</span>One calculator, two boards</h2><p class="screen">The two boards, and the three wires between them</p><p class="say">It looks like two circuits. It's one calculator, cut in half. This board — the one with the sixteen buttons — reads your keys and does every piece of arithmetic, and it has no screen at all. This one has the LCD and the four lights, and it does no maths whatsoever; it only shows what it's told to show. Three wires join them: one each way for talking, plus a shared ground. Pull them out and the left board keeps calculating — the screen just stops changing.</p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">1:15</span><span class="dur">40s</span></div>
+<div><h2><span class="no">03</span>The keypad</h2><p class="screen">The 4×4 pad, with every key labelled</p><p class="say">Sixteen keys. Ten are digits; the other six do everything else. A opens the maths menu, B the logic menu, C the settings menu. Star clears, hash is equals, and D brings back your last answer. Now notice what is <em>not</em> on this pad — there's no plus key and no equals key printed anywhere. Hash is equals, and every operation is picked from a menu. That's the one idea to hold on to for the rest of the demo.</p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">1:55</span><span class="dur">60s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">04</span>Turning it on</h2><p class="screen">The password screen, four underscores</p><p class="say">I'll power it up. — The welcome screen holds for about three seconds; we do nothing. Then it asks for a password: four underscores, four digits wanted. Let me get it wrong first. — WRONG PASSWORD, two tries left, and the red light flashed. Now the real code. — Each digit turns an underscore into a star. ACCESS GRANTED, and the green light. Three wrong tries locks it for five seconds, and RESET doesn't skip the wait — it remembers where the countdown got to.</p>
+<p class="press"><span class="lbl">Press</span><code>power on, wait 3 s, then 1 2 3 4  (try 9 9 9 9 first to show the red light)</code></p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">2:55</span><span class="dur">30s</span></div>
+<div><h2><span class="no">05</span>Every sum is the same four moves</h2><p class="screen">Number → menu → number → #</p><p class="say">Everything from here is this one line. Number, menu, number, hash. Type your first number. Press A or B and pick the operation. Type the second number. Press hash. Four moves, and they never change — whether you're adding two numbers or taking a square root. Input 1 will show you.</p>
+</div></article>
+</section>
+<p class="hand" data-hand="in1">handover at 3:25 &mdash; Input member 1 takes over</p>
+<section class="block" data-who="in1" style="--c:var(--in1)">
+<div class="band"><span class="nm">Input member 1</span><span class="rng">3:25 &ndash; 6:35 &middot; 3:10</span><span class="brd">keypad board &middot; 4 slides</span></div>
+<article class="beat">
+<div class="clock"><span class="at">3:25</span><span class="dur">70s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">06</span>12 + 34, one key at a time</h2><p class="screen">The four key presses, and the answer on the LCD</p><p class="say">Twelve plus thirty-four, one key at a time. One, two — the digits appear as I press them. Now A: the maths menu opens. Line one is the title, line two is the list of operations sliding past — it's longer than the screen, so star and D move it along. One is plus, so the menu closes and the plus joins my sum. Three, four. And hash. It says Computing for a moment, then the answer arrives on line two — forty-six — and the green light comes on for about a second.</p>
+<p class="press"><span class="lbl">Press</span><code>1 2   A 1   3 4   #</code></p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">4:35</span><span class="dur">35s</span></div>
+<div><h2><span class="no">07</span>Menu A - maths</h2><p class="screen">All nine operations, A1 to A9</p><p class="say">That was A1, and there are nine. A1 to A4 are add, subtract, multiply and divide. A5 is power — x to the y. A6 is remainder. A7 squares, A8 is square root, and A9 is ten to the power x. You press A, then the number next to the one you want. Nothing else changes: it is still number, menu, number, hash.</p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">5:10</span><span class="dur">45s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">08</span>Menu A - worked examples</h2><p class="screen">Six sums typed out, with their answers</p><p class="say">Let me run a few. Fifty, A2, eight — forty-two. Seventeen, A4, five — three. Not three point four: three. This calculator has no decimal point anywhere. If you want what's left over, that's A6 — seventeen, A6, five — two. So divide gives you the whole part, and remainder gives you the rest.</p>
+<p class="press"><span class="lbl">Press</span><code>5 0 A 2 8 #    1 7 A 4 5 #    1 7 A 6 5 #</code></p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">5:55</span><span class="dur">40s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">09</span>The three that work on their own</h2><p class="screen">√81 = 9 on the LCD</p><p class="say">Three of them need one number only, so they don't need hash at all. Eight, one, then A8 — nine. That square root sign is a character we drew into the LCD ourselves. Seven, A7 gives forty-nine. Three, A9 gives a thousand. Square root always rounds down, so root ten is three, not three point one six — and ten to the x only accepts x from zero to four. Input 2 has the logic side.</p>
+<p class="press"><span class="lbl">Press</span><code>8 1 A 8     7 A 7     3 A 9</code></p>
+</div></article>
+</section>
+<p class="hand" data-hand="in2">handover at 6:35 &mdash; Input member 2 takes over</p>
+<section class="block" data-who="in2" style="--c:var(--in2)">
+<div class="band"><span class="nm">Input member 2</span><span class="rng">6:35 &ndash; 9:40 &middot; 3:05</span><span class="brd">keypad board &middot; 5 slides</span></div>
+<article class="beat">
+<div class="clock"><span class="at">6:35</span><span class="dur">45s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">10</span>Carrying on from the answer</h2><p class="screen">Ans+4= 50 on the LCD</p><p class="say">There's an answer on the screen, and what happens next depends on which key you press. Press a digit and a brand-new sum starts — the old one is gone. But press D, A or B and it carries on from the answer. — Fifty. See that the line starts with 'Ans': that's the last answer put back into the sum. Before you've done anything at all, Ans counts as zero. And hash on a completely empty line answers zero, which is what a real calculator does.</p>
+<p class="press"><span class="lbl">Press</span><code>A 1 4 #  gives 50,  then  7 #  gives 7</code></p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">7:20</span><span class="dur">45s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">11</span>Menu B - logic</h2><p class="screen">All seven logic operations, B1 to B7</p><p class="say">Menu B is the logic operations, and these work on the bits inside a number. B1 to B7 are AND, OR, XOR, NAND, NOR, XNOR and NOT — NOT takes one number only. — Eight. That's twelve AND ten. Switch the display to binary and the same answer reads 00001000, which is where the eight comes from. Logic works on eight bits, so both numbers have to be between zero and 255.</p>
+<p class="press"><span class="lbl">Press</span><code>1 2 B 1 1 0 #   gives 8</code></p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">8:05</span><span class="dur">35s</span></div>
+<div><h2><span class="no">12</span>The * key and the D key</h2><p class="screen">What each key does, and when</p><p class="say">These two keys change job depending on what's on the screen, and that is deliberate. Star is clear: one press removes one digit, or removes the whole operator and hands your first number back. On an empty line it clears everything. D is Ans. But open any menu and both of them stop being clear and Ans — they scroll the list instead. That's what the star-arrow-D in the menu title is telling you.</p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">8:40</span><span class="dur">40s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">13</span>Error messages</h2><p class="screen">All eight ERR messages, and what each one means</p><p class="say">There are eight error messages. Every one starts with ERR and flashes the red light, and none of them break anything — press star and carry on. — Divide by zero, refused. Now watch this one: it stops me straight away with 8-BIT ONLY, before I even press hash, because logic can't take a number above 255. Three hundred times two would have been fine. Three hundred AND two is not.</p>
+<p class="press"><span class="lbl">Press</span><code>5 A 4 0 #    then    3 0 0 B 1 2</code></p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">9:20</span><span class="dur">20s</span></div>
+<div><h2><span class="no">14</span>The rules and limits</h2><p class="screen">Every limit in one table</p><p class="say">Everything it refuses to do is on one slide. Numbers nought to 65535, whole numbers only. Logic, nought to 255. Twenty characters on a line, one operation per sum — chain longer ones with D. And no decimals anywhere. Output 3 will take you through the display board.</p>
+</div></article>
+</section>
+<p class="hand" data-hand="out3">handover at 9:40 &mdash; Output member 3 takes over</p>
+<section class="block" data-who="out3" style="--c:var(--out3)">
+<div class="band"><span class="nm">Output member 3</span><span class="rng">9:40 &ndash; 14:05 &middot; 4:25</span><span class="brd">display board &middot; 7 slides</span></div>
+<article class="beat">
+<div class="clock"><span class="at">9:40</span><span class="dur">30s</span></div>
+<div><h2><span class="no">15</span>Menu C - settings</h2><p class="screen">All eleven settings, C1 to CA</p><p class="say">Menu C is the settings, and it's the biggest of the three — eleven entries. Scrolling mode, the number base, lock it now, the prank, the password on or off, the two screen demos, and whether an answer sits on one row or two. Each choice confirms itself on line two, so you always know it took.</p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">10:10</span><span class="dur">45s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">16</span>Decimal, hex and binary</h2><p class="screen">The same answer in binary, filling the screen</p><p class="say">The same answer, three ways of writing it, one at a time. C5 gives hexadecimal — twelve plus thirty-four now reads 002E, and the screen tags line one so you always know what you're looking at. Four hex digits, because this chip holds sixteen bits. C3 gives binary — sixteen digits, exactly filling the screen, and the leading zeros are meant to be there. C4 back to decimal. You always type in decimal; this only changes how the answer is written.</p>
+<p class="press"><span class="lbl">Press</span><code>C 5 then 1 2 A 1 3 4 #,  C 3 for binary,  C 4 back</code></p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">10:55</span><span class="dur">40s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">17</span>Scrolling</h2><p class="screen">How the 16-character window slides</p><p class="say">The screen is sixteen characters wide and the menus are much longer — menu C's list is ninety-two characters, nearly six screens. So line two is a window onto the text, and you slide it. Star and D move it left and right. C2 and the window walks along by itself, over and over. C1 gives me the control back. Answers never need this: the longest answer possible is a sixteen-digit binary number, which is exactly one screen.</p>
+<p class="press"><span class="lbl">Press</span><code>press A, then * and D;  C 2 for auto,  C 1 back</code></p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">11:35</span><span class="dur">25s</span></div>
+<div><h2><span class="no">18</span>The four lights</h2><p class="screen">The four LEDs, each in its own colour</p><p class="say">Four lights on this board. Blue is power, and it stays on — if blue is dark, this board has no power, and that's the first thing to check. Orange means it's working the sum out. Green means that worked, for about a second. Red means something was wrong, for about two, and then it goes out.</p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">12:00</span><span class="dur">45s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">19</span>Password and sleep</h2><p class="screen">Sleep, locking, and turning the password off</p><p class="say">It locks itself like a phone. Leave it about half a minute and the screen goes back to the welcome screen; any key wakes it, and that key is not typed into your sum. C6 locks it immediately — for when you walk away from the bench. — And back in. C8 turns the password off altogether, and that is the one setting that survives a RESET. The code itself is fixed in the program, so changing it means re-assembling.</p>
+<p class="press"><span class="lbl">Press</span><code>C 6 to lock, then 1 2 3 4 to get back in</code></p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">12:45</span><span class="dur">45s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">20</span>The prank</h2><p class="screen">The fake crash, mid-loading-bar</p><p class="say">This one exists to be shown off. C7 arms it — and now I'll hand it to someone. Do a sum for me. — Watch. The screen fakes a crash, fills a loading bar across the bottom row, and then owns up. GOTCHA. Just kidding. C7 again switches it off.</p>
+<p class="press"><span class="lbl">Press</span><code>C 7, hand it over, let them finish a sum</code></p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">13:30</span><span class="dur">35s</span><span class="tag">demo</span></div>
+<div><h2><span class="no">21</span>The other two extras</h2><p class="screen">One-line mode, two-line mode, keypad test</p><p class="say">Two more. C9 puts the LCD into genuine one-line mode — the bottom row stops being driven at all, it isn't just blanked. C0 puts both rows back, with the custom root, squared, heart and smiley characters we loaded ourselves. And there's a keypad test mode: hold any key while you press RESET on the input board and you get a map of the keypad with an X under whichever key you're pressing. That one is for checking wiring.</p>
+<p class="press"><span class="lbl">Press</span><code>C 9 then C 0;  hold a key and press RESET</code></p>
+</div></article>
+</section>
+<p class="hand" data-hand="leader">handover at 14:05 &mdash; Leader takes over</p>
+<section class="block" data-who="leader" style="--c:var(--leader)">
+<div class="band"><span class="nm">Leader</span><span class="rng">14:05 &ndash; 15:00 &middot; 0:55</span><span class="brd">both boards &middot; 3 slides</span></div>
+<article class="beat">
+<div class="clock"><span class="at">14:05</span><span class="dur">20s</span></div>
+<div><h2><span class="no">22</span>Troubleshooting - wiring</h2><p class="screen">Three wiring faults and their causes</p><p class="say">Three faults we have actually had. Blank screen: the contrast pot, or this board has no power — check the blue light. Screen never changes when you press keys: the wire from keypad pin 11 to display pin 10 is loose, or the grounds aren't joined. Random characters instead of your sum: one board is on the wrong crystal. Both must be 11.0592 megahertz.</p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">14:25</span><span class="dur">20s</span></div>
+<div><h2><span class="no">23</span>Troubleshooting - not a fault</h2><p class="screen">Three things that look like bugs and are not</p><p class="say">And three that get reported as bugs and aren't. The screen going back to the welcome screen on its own is the thirty-second sleep — press any key. Star and D 'not working' means you're inside a menu, where they scroll instead. And 1234 stuck on the front of your first sum means the second wire is missing: the input board never heard that the display had reset.</p>
+</div></article>
+<article class="beat">
+<div class="clock"><span class="at">14:45</span><span class="dur">15s</span></div>
+<div><h2><span class="no">24</span>What to remember</h2><p class="screen">Number → menu → number → #, and the six keys</p><p class="say">So: number, menu, number, hash. A is maths, B is logic, C is settings; star clears, D reuses the last answer, hash works it out. The boards stay on — ask us for any sum you like. Thank you.</p>
+</div></article>
+</section>
+<footer>
+<p>Times come straight from the deck, so they cannot drift: <code>tools/ppt/mkscript.py</code> reads the running order out of <code>mkpresent.py</code> and only the spoken lines live in the script itself.</p>
+<p>An em dash in the middle of a line is a pause for the boards to catch up &mdash; press the keys, let the screen settle, then carry on.</p>
+</footer>
+</div>
+<script>
+var chips = document.querySelectorAll('.chip');
+function show(who){
+  chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.dataset.who === who)); });
+  document.querySelectorAll('.block').forEach(function(b){
+    b.hidden = !!who && b.dataset.who !== who;
+  });
+  document.querySelectorAll('.hand').forEach(function(h){ h.hidden = !!who; });
+}
+chips.forEach(function(c){
+  c.addEventListener('click', function(){
+    show(c.getAttribute('aria-pressed') === 'true' ? null : c.dataset.who);
+  });
+});
+document.getElementById('all').addEventListener('click', function(){ show(null); });
+</script>

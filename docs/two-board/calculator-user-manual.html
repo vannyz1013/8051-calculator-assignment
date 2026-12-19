@@ -1,0 +1,873 @@
+<title>Group A Calculator Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;700&display=swap">
+
+<style>
+:root{
+  --paper:#e9ecee;
+  --surface:#ffffff;
+  --surface-2:#f3f5f6;
+  --line:#cfd6da;
+  --line-soft:#e0e6e9;
+  --ink:#14181c;
+  --ink-2:#3d474e;
+  --muted:#556169;
+  --accent:#0d6a62;
+  --accent-ink:#0a534d;
+  --accent-wash:#dff0ed;
+  --led-red:#cf3a2c;
+  --led-orange:#d9860f;
+  --led-green:#2c8f52;
+  --led-blue:#2f66cc;
+  --screen-bg:#0c1a17;
+  --screen-ink:#8ef0c0;
+  --screen-dim:#3d6a5b;
+  --screen-edge:#04100d;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1114;
+    --surface:#161a1e;
+    --surface-2:#1c2126;
+    --line:#2c343a;
+    --line-soft:#232a2f;
+    --ink:#e7eaec;
+    --ink-2:#bcc4c9;
+    --muted:#8e999f;
+    --accent:#43c3b1;
+    --accent-ink:#6fd8c7;
+    --accent-wash:#12302d;
+    --led-red:#f0705f;
+    --led-orange:#f0ad3d;
+    --led-green:#57c07c;
+    --led-blue:#6d9bf0;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1114;
+  --surface:#161a1e;
+  --surface-2:#1c2126;
+  --line:#2c343a;
+  --line-soft:#232a2f;
+  --ink:#e7eaec;
+  --ink-2:#bcc4c9;
+  --muted:#8e999f;
+  --accent:#43c3b1;
+  --accent-ink:#6fd8c7;
+  --accent-wash:#12302d;
+  --led-red:#f0705f;
+  --led-orange:#f0ad3d;
+  --led-green:#57c07c;
+  --led-blue:#6d9bf0;
+}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+
+.wrap{max-width:800px;margin:0 auto;padding:0 22px 96px}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding:56px 0 34px;
+  border-bottom:2px solid var(--ink);
+  margin-bottom:38px;
+}
+.eyebrow{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 14px;
+}
+h1{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:clamp(34px,7vw,54px);line-height:1.02;font-weight:700;
+  letter-spacing:-.022em;margin:0 0 16px;text-wrap:balance;
+}
+.standfirst{font-size:19px;color:var(--ink-2);margin:0;max-width:36em}
+.masthead-meta{
+  display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px;
+  font-family:"Archivo",system-ui,sans-serif;font-size:12.5px;color:var(--muted);
+}
+.masthead-meta b{color:var(--ink-2);font-weight:600}
+
+/* ---------- contents ---------- */
+.toc{
+  background:var(--surface);border:1px solid var(--line);
+  padding:20px 22px;margin:0 0 46px;
+}
+.toc h2{
+  font-family:"Archivo",system-ui,sans-serif;font-size:11.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;
+}
+.toc ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 24px;
+  font-family:"Archivo",system-ui,sans-serif;font-size:14.5px;
+}
+.toc a{color:var(--ink-2);text-decoration:none;display:block;padding:3px 0;border-bottom:1px solid transparent}
+.toc a:hover,.toc a:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 54px;scroll-margin-top:20px}
+h2.sec{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-size:clamp(22px,3.6vw,29px);font-weight:700;letter-spacing:-.014em;
+  margin:0 0 6px;text-wrap:balance;
+}
+.sec-num{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:12px;color:var(--accent);letter-spacing:.08em;
+  display:block;margin-bottom:8px;
+}
+.sec-sub{color:var(--muted);font-size:16px;margin:0 0 22px;max-width:34em}
+p{margin:0 0 15px;max-width:34em}
+p.wide{max-width:none}
+strong{font-weight:600}
+h3{
+  font-family:"Archivo",system-ui,sans-serif;font-size:17px;font-weight:600;
+  margin:30px 0 10px;letter-spacing:-.005em;
+}
+ul.plain{margin:0 0 16px;padding-left:20px;max-width:34em}
+ul.plain li{margin-bottom:7px}
+
+/* ---------- keycaps ---------- */
+.key{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:26px;height:26px;padding:0 6px;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:700;
+  background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);border-bottom-width:2.5px;border-radius:5px;
+  vertical-align:-5px;line-height:1;
+}
+.key.hot{background:var(--accent-wash);border-color:var(--accent);color:var(--accent-ink)}
+
+.pad{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:9px;
+  max-width:330px;margin:22px 0 10px;
+}
+.pad .cap{
+  aspect-ratio:1/1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;
+  background:var(--surface);border:1px solid var(--line);border-bottom-width:3px;
+  border-radius:9px;
+}
+.pad .cap b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:20px;font-weight:700}
+.pad .cap span{
+  font-family:"Archivo",system-ui,sans-serif;font-size:9.5px;color:var(--muted);
+  letter-spacing:.03em;text-align:center;line-height:1.15;padding:0 3px;
+}
+.pad .cap.fn{background:var(--accent-wash);border-color:var(--accent)}
+.pad .cap.fn b,.pad .cap.fn span{color:var(--accent-ink)}
+.padnote{font-size:14px;color:var(--muted);max-width:34em;margin:0 0 8px}
+
+/* ---------- LCD screen ---------- */
+.lcd{
+  background:var(--screen-bg);border:1px solid var(--screen-edge);
+  border-radius:6px;padding:14px 16px;margin:0;
+  box-shadow:inset 0 0 0 1px rgba(142,240,192,.10);
+  overflow-x:auto;
+}
+.lcd-row{
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:15px;line-height:1.55;letter-spacing:.09em;
+  color:var(--screen-ink);white-space:pre;
+}
+.lcd-row.empty{color:var(--screen-dim)}
+figure{margin:22px 0}
+figcaption{
+  font-family:"Archivo",system-ui,sans-serif;font-size:13px;color:var(--muted);
+  margin-top:9px;max-width:34em;
+}
+figcaption b{color:var(--ink-2);font-weight:600}
+
+/* ---------- step walkthrough ---------- */
+.steps{list-style:none;margin:24px 0 0;padding:0;counter-reset:s}
+.steps > li{
+  counter-increment:s;position:relative;
+  padding:0 0 26px 46px;border-left:1px solid var(--line);margin-left:13px;
+}
+.steps > li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps > li::before{
+  content:counter(s);position:absolute;left:-13px;top:0;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--accent);color:#fff;
+  font-family:"Archivo",system-ui,sans-serif;font-size:12.5px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+.steps h4{
+  font-family:"Archivo",system-ui,sans-serif;font-size:16px;font-weight:600;
+  margin:2px 0 8px;
+}
+.steps p{margin-bottom:10px}
+.steps figure{margin:12px 0 0}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:460px}
+th{
+  font-family:"Archivo",system-ui,sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);
+  background:var(--surface-2);white-space:nowrap;
+}
+td{padding:11px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.k{white-space:nowrap;width:1%}
+code{
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;
+  background:var(--surface-2);border:1px solid var(--line-soft);
+  padding:1px 5px;border-radius:4px;color:var(--ink-2);
+}
+.lcd code{background:none;border:none;color:inherit;padding:0}
+
+/* ---------- callouts ---------- */
+.note{
+  border-left:3px solid var(--accent);background:var(--surface);
+  padding:14px 18px;margin:22px 0;
+}
+.note.warn{border-left-color:var(--led-orange)}
+.note p{margin:0;max-width:none;font-size:16px}
+.note p + p{margin-top:9px}
+.note-label{
+  font-family:"Archivo",system-ui,sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--accent);
+  display:block;margin-bottom:5px;
+}
+.note.warn .note-label{color:var(--led-orange)}
+
+/* ---------- LEDs ---------- */
+.leds{list-style:none;margin:22px 0;padding:0;display:grid;gap:12px}
+.leds li{
+  display:grid;grid-template-columns:16px 1fr;gap:14px;align-items:start;
+  background:var(--surface);border:1px solid var(--line);padding:13px 16px;
+}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:5px}
+.leds b{
+  font-family:"Archivo",system-ui,sans-serif;font-size:14px;font-weight:600;
+  display:block;margin-bottom:2px;
+}
+.leds span{font-size:15px;color:var(--ink-2)}
+
+/* ---------- misc ---------- */
+.rule{border:none;border-top:1px solid var(--line);margin:0 0 46px}
+.endnote{
+  font-family:"Archivo",system-ui,sans-serif;font-size:13px;color:var(--muted);
+  border-top:2px solid var(--ink);padding-top:16px;margin-top:20px;
+}
+a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){
+  body{font-size:16px}
+  .steps > li{padding-left:34px}
+}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">UGEA2633 &middot; Group A &middot; Two-board calculator</p>
+  <h1>How to use the calculator</h1>
+  <p class="standfirst">A plain-English guide to the 8051 calculator. One board has the keys. The other board has the screen. This tells you which button to press, and what you will see when you press it.</p>
+  <div class="masthead-meta">
+    <span><b>Password:</b> 1234</span>
+    <span><b>Numbers:</b> 0 to 65535</span>
+    <span><b>Equals key:</b> #</span>
+    <span><b>Clear key:</b> *</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>What's in here</h2>
+  <ol>
+    <li><a href="#parts">1 &middot; The two boards</a></li>
+    <li><a href="#keys">2 &middot; The keypad</a></li>
+    <li><a href="#start">3 &middot; Turning it on</a></li>
+    <li><a href="#basic">4 &middot; Doing a sum</a></li>
+    <li><a href="#amenu">5 &middot; Menu A &mdash; maths</a></li>
+    <li><a href="#bmenu">6 &middot; Menu B &mdash; logic</a></li>
+    <li><a href="#star">7 &middot; The * and D keys</a></li>
+    <li><a href="#cmenu">8 &middot; Menu C &mdash; settings</a></li>
+    <li><a href="#bases">9 &middot; Decimal, hex, binary</a></li>
+    <li><a href="#scroll">10 &middot; Scrolling</a></li>
+    <li><a href="#leds">11 &middot; The four lights</a></li>
+    <li><a href="#lock">12 &middot; Password &amp; sleep</a></li>
+    <li><a href="#fun">13 &middot; The fun extras</a></li>
+    <li><a href="#errors">14 &middot; Error messages</a></li>
+    <li><a href="#limits">15 &middot; The rules &amp; limits</a></li>
+    <li><a href="#trouble">16 &middot; If something looks wrong</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section id="parts">
+  <span class="sec-num">01</span>
+  <h2 class="sec">The two boards</h2>
+  <p class="sec-sub">It looks like two circuits, but it is one calculator cut in half.</p>
+
+  <p><strong>The keypad board</strong> is the one with the 4&times;4 buttons. It reads your key presses and does all of the maths. It has no screen at all.</p>
+  <p><strong>The display board</strong> is the one with the 16&times;2 LCD and the four coloured lights. It does no maths. It only shows what the keypad board tells it to show.</p>
+  <p>Three wires join them: one wire each way for talking, plus a shared ground. If you pull those wires out, the keypad board keeps working but the screen stops changing.</p>
+
+  <div class="note">
+    <span class="note-label">Before you start</span>
+    <p>Both boards must be powered, and both must have an 11.0592&nbsp;MHz crystal. If a board has a 12&nbsp;MHz crystal instead, the letters arriving on the screen will be rubbish.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 2 -->
+<section id="keys">
+  <span class="sec-num">02</span>
+  <h2 class="sec">The keypad</h2>
+  <p class="sec-sub">Sixteen keys. Ten of them are numbers. The other six do everything else.</p>
+
+  <div class="pad">
+    <div class="cap"><b>1</b><span>digit</span></div>
+    <div class="cap"><b>2</b><span>digit</span></div>
+    <div class="cap"><b>3</b><span>digit</span></div>
+    <div class="cap fn"><b>A</b><span>maths menu</span></div>
+
+    <div class="cap"><b>4</b><span>digit</span></div>
+    <div class="cap"><b>5</b><span>digit</span></div>
+    <div class="cap"><b>6</b><span>digit</span></div>
+    <div class="cap fn"><b>B</b><span>logic menu</span></div>
+
+    <div class="cap"><b>7</b><span>digit</span></div>
+    <div class="cap"><b>8</b><span>digit</span></div>
+    <div class="cap"><b>9</b><span>digit</span></div>
+    <div class="cap fn"><b>C</b><span>settings menu</span></div>
+
+    <div class="cap fn"><b>*</b><span>clear</span></div>
+    <div class="cap"><b>0</b><span>digit</span></div>
+    <div class="cap fn"><b>#</b><span>equals</span></div>
+    <div class="cap fn"><b>D</b><span>last answer</span></div>
+  </div>
+  <p class="padnote">There is no <code>+</code> key and no <code>=</code> key printed on the pad. <span class="key hot">#</span> is equals, and every operation is picked from a menu.</p>
+
+  <h3>The six special keys in one line each</h3>
+  <ul class="plain">
+    <li><span class="key hot">A</span> opens the <strong>maths</strong> menu: plus, minus, times, divide, power, remainder, square, square root, ten to the power.</li>
+    <li><span class="key hot">B</span> opens the <strong>logic</strong> menu: AND, OR, XOR, NAND, NOR, XNOR, NOT.</li>
+    <li><span class="key hot">C</span> opens the <strong>settings</strong> menu: scrolling, number base, lock, prank, password, screen layout.</li>
+    <li><span class="key hot">*</span> is <strong>clear</strong>. One press rubs out one thing. Press it on an empty line and it clears everything.</li>
+    <li><span class="key hot">#</span> is <strong>equals</strong>. It works the sum out.</li>
+    <li><span class="key hot">D</span> is <strong>Ans</strong>. It puts your last answer back into the sum.</li>
+  </ul>
+</section>
+
+<hr class="rule">
+
+<!-- 3 -->
+<section id="start">
+  <span class="sec-num">03</span>
+  <h2 class="sec">Turning it on</h2>
+  <p class="sec-sub">Power up, wait three seconds, type 1234.</p>
+
+  <figure>
+    <div class="lcd">
+      <div class="lcd-row">  &#9786; Group A &#9786;</div>
+      <div class="lcd-row">   Calculator &#9829;</div>
+    </div>
+    <figcaption><b>First:</b> the welcome screen. It stays for about three seconds. Do nothing.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="lcd">
+      <div class="lcd-row">ENTER PASSWORD</div>
+      <div class="lcd-row">____</div>
+    </div>
+    <figcaption><b>Then:</b> the password screen. Four underscores means four digits are wanted.</figcaption>
+  </figure>
+
+  <p>Type <span class="key">1</span> <span class="key">2</span> <span class="key">3</span> <span class="key">4</span>. Each digit turns an underscore into a star, so you see <code>*___</code>, then <code>**__</code>, then <code>***_</code>, then <code>****</code>.</p>
+  <p>Get it right and the screen says <strong>ACCESS GRANTED</strong>, the green light flashes, and the calculator is ready. Get it wrong and it says <strong>WRONG PASSWORD</strong> with how many tries you have left, and the red light flashes once.</p>
+  <p>Pressed a wrong digit before the fourth one? Press <span class="key hot">*</span> to rub it out.</p>
+
+  <div class="note warn">
+    <span class="note-label">Three wrong tries</span>
+    <p>After three wrong tries the calculator makes you wait five seconds. The screen counts down, and the orange light blinks once for each second left. You cannot skip it &mdash; pressing RESET does not skip it either, because the calculator remembers where the countdown got to.</p>
+  </div>
+
+  <p>The password is <strong>1234</strong>. You can turn the whole password off from the settings menu &mdash; see <a href="#lock">section 12</a>.</p>
+</section>
+
+<hr class="rule">
+
+<!-- 4 -->
+<section id="basic">
+  <span class="sec-num">04</span>
+  <h2 class="sec">Doing a sum</h2>
+  <p class="sec-sub">Every sum is the same four moves. Learn these and you can use the whole calculator.</p>
+
+  <p class="wide"><strong>Number &rarr; menu &rarr; number &rarr; #</strong></p>
+
+  <p>Here is 12 + 34, one key at a time.</p>
+
+  <ol class="steps">
+    <li>
+      <h4>Type the first number</h4>
+      <p>Press <span class="key">1</span> then <span class="key">2</span>. The digits appear as you press them.</p>
+      <figure>
+        <div class="lcd">
+          <div class="lcd-row">12_</div>
+          <div class="lcd-row empty">&nbsp;</div>
+        </div>
+      </figure>
+    </li>
+    <li>
+      <h4>Press A to pick "plus"</h4>
+      <p>Press <span class="key hot">A</span>. The maths menu opens. Line 1 is the title, line 2 is the list of choices sliding past.</p>
+      <figure>
+        <div class="lcd">
+          <div class="lcd-row">A: Math   *&lt; D&gt;</div>
+          <div class="lcd-row">1. +   2. -   3.</div>
+        </div>
+        <figcaption>The list is too long for the screen, so it scrolls. Press <span class="key">*</span> or <span class="key">D</span> to move it along by hand.</figcaption>
+      </figure>
+      <p>Now press <span class="key">1</span>, because <code>1. +</code> is plus. The menu closes and the <code>+</code> joins your sum.</p>
+      <figure>
+        <div class="lcd">
+          <div class="lcd-row">12+_</div>
+          <div class="lcd-row empty">&nbsp;</div>
+        </div>
+      </figure>
+    </li>
+    <li>
+      <h4>Type the second number</h4>
+      <p>Press <span class="key">3</span> then <span class="key">4</span>.</p>
+      <figure>
+        <div class="lcd">
+          <div class="lcd-row">12+34_</div>
+          <div class="lcd-row empty">&nbsp;</div>
+        </div>
+      </figure>
+    </li>
+    <li>
+      <h4>Press # for the answer</h4>
+      <p>Press <span class="key hot">#</span>. The screen says <code>Computing...</code> for a moment, then the answer arrives on line 2 and the green light comes on for about a second.</p>
+      <figure>
+        <div class="lcd">
+          <div class="lcd-row">12+34=</div>
+          <div class="lcd-row">46</div>
+        </div>
+      </figure>
+    </li>
+  </ol>
+
+  <h3>What to do next</h3>
+  <p>With an answer on the screen:</p>
+  <ul class="plain">
+    <li>Press a <strong>digit</strong> and a brand new sum starts. The old one disappears.</li>
+    <li>Press <span class="key hot">D</span>, <span class="key hot">A</span> or <span class="key hot">B</span> and the new sum <strong>carries on from the answer</strong>. The line starts with <code>Ans</code>.</li>
+    <li>Press <span class="key hot">C</span> to change a setting. The answer stays on the screen.</li>
+  </ul>
+
+  <figure>
+    <div class="lcd">
+      <div class="lcd-row">Ans+4=</div>
+      <div class="lcd-row">50</div>
+    </div>
+    <figcaption>After <code>12+34= 46</code>, pressing <span class="key">A</span> <span class="key">1</span> <span class="key">4</span> <span class="key">#</span> gives 50. <code>Ans</code> means "the number I just got".</figcaption>
+  </figure>
+
+  <div class="note">
+    <span class="note-label">Two small habits</span>
+    <p>Press <span class="key">#</span> on a completely empty line and the calculator answers <code>0</code>. That is normal &mdash; a real calculator does the same.</p>
+    <p>Type a number with no operation and press <span class="key">#</span>, and you get that number back. <code>7=</code> gives <code>7</code>.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 5 -->
+<section id="amenu">
+  <span class="sec-num">05</span>
+  <h2 class="sec">Menu A &mdash; maths</h2>
+  <p class="sec-sub">Press A, then the number next to the operation you want.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Press</th><th>Operation</th><th>Example you type</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><span class="key">A</span> <span class="key">1</span></td><td>Add</td><td><code>12 A1 34 #</code></td><td>46</td></tr>
+        <tr><td class="k"><span class="key">A</span> <span class="key">2</span></td><td>Subtract</td><td><code>50 A2 8 #</code></td><td>42</td></tr>
+        <tr><td class="k"><span class="key">A</span> <span class="key">3</span></td><td>Multiply</td><td><code>12 A3 5 #</code></td><td>60</td></tr>
+        <tr><td class="k"><span class="key">A</span> <span class="key">4</span></td><td>Divide (whole numbers only)</td><td><code>17 A4 5 #</code></td><td>3</td></tr>
+        <tr><td class="k"><span class="key">A</span> <span class="key">5</span></td><td>Power, x<sup>y</sup></td><td><code>2 A5 10 #</code></td><td>1024</td></tr>
+        <tr><td class="k"><span class="key">A</span> <span class="key">6</span></td><td>Remainder (modulus)</td><td><code>17 A6 5 #</code></td><td>2</td></tr>
+        <tr><td class="k"><span class="key">A</span> <span class="key">7</span></td><td>Square, x&sup2;</td><td><code>7 A7</code></td><td>49</td></tr>
+        <tr><td class="k"><span class="key">A</span> <span class="key">8</span></td><td>Square root</td><td><code>81 A8</code></td><td>9</td></tr>
+        <tr><td class="k"><span class="key">A</span> <span class="key">9</span></td><td>Ten to the power, 10<sup>x</sup></td><td><code>3 A9</code></td><td>1000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Divide gives whole numbers</h3>
+  <p>This calculator has no decimal point. <code>17 &divide; 5</code> is <strong>3</strong>, not 3.4. If you want the leftover, use remainder: <code>17 % 5</code> is <strong>2</strong>.</p>
+
+  <h3>The last three work on their own</h3>
+  <p>Square, square root and 10<sup>x</sup> only need one number, so they do not need <span class="key">#</span>. Type the number first, pick the function, and the answer appears straight away.</p>
+
+  <figure>
+    <div class="lcd">
+      <div class="lcd-row">&#8730;81=</div>
+      <div class="lcd-row">9</div>
+    </div>
+    <figcaption>Typed as <code>8</code> <code>1</code> <span class="key">A</span> <span class="key">8</span>. The square root sign is drawn by the LCD as a custom character.</figcaption>
+  </figure>
+
+  <p>You can also do it the other way round: pick the function on an <strong>empty</strong> line, then type the number, then press <span class="key">#</span>. So <span class="key">A</span> <span class="key">8</span> <span class="key">8</span> <span class="key">1</span> <span class="key">#</span> also gives 9. Use whichever feels natural.</p>
+
+  <div class="note warn">
+    <span class="note-label">Two limits worth knowing</span>
+    <p>Square root always rounds <strong>down</strong>. <code>&#8730;10</code> gives 3, not 3.16.</p>
+    <p>10<sup>x</sup> only accepts x from 0 to 4, because 10<sup>5</sup> is bigger than this calculator can hold. Ask for more and you get <code>ERR OVERFLOW</code>.</p>
+  </div>
+
+  <h3>Plus and minus on an empty line</h3>
+  <p>If the line is empty and you pick <strong>minus</strong>, it becomes a minus <em>sign</em>, not a subtraction. So <span class="key">A</span> <span class="key">2</span> <span class="key">1</span> <span class="key">2</span> <span class="key">#</span> gives <strong>-12</strong>.</p>
+  <p>Every other operation on an empty line carries on from your last answer instead. Picking multiply on an empty line writes <code>Ans&times;</code>.</p>
+</section>
+
+<hr class="rule">
+
+<!-- 6 -->
+<section id="bmenu">
+  <span class="sec-num">06</span>
+  <h2 class="sec">Menu B &mdash; logic</h2>
+  <p class="sec-sub">Press B, then the number. These work on the bits inside a number.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Press</th><th>Operation</th><th>Example</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><span class="key">B</span> <span class="key">1</span></td><td>AND</td><td><code>12 B1 10 #</code></td><td>8</td></tr>
+        <tr><td class="k"><span class="key">B</span> <span class="key">2</span></td><td>OR</td><td><code>12 B2 10 #</code></td><td>14</td></tr>
+        <tr><td class="k"><span class="key">B</span> <span class="key">3</span></td><td>XOR</td><td><code>12 B3 10 #</code></td><td>6</td></tr>
+        <tr><td class="k"><span class="key">B</span> <span class="key">4</span></td><td>NAND</td><td><code>12 B4 10 #</code></td><td>247</td></tr>
+        <tr><td class="k"><span class="key">B</span> <span class="key">5</span></td><td>NOR</td><td><code>12 B5 10 #</code></td><td>241</td></tr>
+        <tr><td class="k"><span class="key">B</span> <span class="key">6</span></td><td>XNOR</td><td><code>12 B6 10 #</code></td><td>249</td></tr>
+        <tr><td class="k"><span class="key">B</span> <span class="key">7</span></td><td>NOT (needs one number only)</td><td><code>B7 5 #</code></td><td>250</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="lcd">
+      <div class="lcd-row">12 AND 10=</div>
+      <div class="lcd-row">8</div>
+    </div>
+    <figcaption>Switch to binary (<span class="key">C</span> <span class="key">3</span>) and the same sum shows the bits: <code>00001000</code>.</figcaption>
+  </figure>
+
+  <div class="note warn">
+    <span class="note-label">Logic only goes up to 255</span>
+    <p>Logic works on 8 bits, so both numbers must be <strong>0 to 255</strong>. You are still allowed to <em>type</em> a bigger number &mdash; the calculator only complains when you try to use it in a logic operation, and it says <code>ERR 8-BIT ONLY</code> straight away instead of waiting for <span class="key">#</span>.</p>
+    <p>So <code>300 &times; 2</code> is fine, but <code>300 AND 2</code> is refused.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 7 -->
+<section id="star">
+  <span class="sec-num">07</span>
+  <h2 class="sec">The * key and the D key</h2>
+  <p class="sec-sub">These two change job depending on what is on the screen. That is not a fault.</p>
+
+  <h3>* &mdash; clear</h3>
+  <ul class="plain">
+    <li>Typed a wrong digit? One press removes <strong>one digit</strong>.</li>
+    <li>Picked the wrong operation? One press removes <strong>the whole operator</strong> and gives your first number back.</li>
+    <li>Line already empty? One press clears <strong>everything</strong> and the screen says <code>Cleared</code>.</li>
+  </ul>
+
+  <h3>D &mdash; Ans</h3>
+  <ul class="plain">
+    <li>On an empty line, it starts a new sum with your last answer: <code>Ans+...</code></li>
+    <li>Waiting for a second number, it drops the last answer in: <code>4+Ans</code></li>
+    <li>Before you have done any sum, the last answer counts as 0.</li>
+  </ul>
+
+  <h3>While a menu is open</h3>
+  <p>Inside menu A, B or C, <span class="key hot">*</span> and <span class="key hot">D</span> stop being clear and Ans. They <strong>scroll the list</strong> left and right so you can read the options that do not fit on the screen. That is what the <code>*&lt; D&gt;</code> in the menu title is reminding you.</p>
+
+  <h3>Getting out of a menu</h3>
+  <p>Press the same letter again &mdash; <span class="key">A</span> closes menu A, <span class="key">B</span> closes menu B, <span class="key">C</span> closes menu C. Any key that is not on the list also closes it. Nothing is changed, and your sum comes back exactly as it was.</p>
+</section>
+
+<hr class="rule">
+
+<!-- 8 -->
+<section id="cmenu">
+  <span class="sec-num">08</span>
+  <h2 class="sec">Menu C &mdash; settings</h2>
+  <p class="sec-sub">Press C, then the key. Each choice confirms itself on line 2.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Press</th><th>What it does</th><th>Screen says</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><span class="key">C</span> <span class="key">1</span></td><td>Long text only scrolls when you press * or D</td><td><code>Scroll: MANUAL</code></td></tr>
+        <tr><td class="k"><span class="key">C</span> <span class="key">2</span></td><td>Long text scrolls by itself</td><td><code>Scroll: AUTO</code></td></tr>
+        <tr><td class="k"><span class="key">C</span> <span class="key">3</span></td><td>Show answers in binary</td><td><code>Base: BINARY</code></td></tr>
+        <tr><td class="k"><span class="key">C</span> <span class="key">4</span></td><td>Show answers in decimal <em>(normal)</em></td><td><code>Base: DECIMAL</code></td></tr>
+        <tr><td class="k"><span class="key">C</span> <span class="key">5</span></td><td>Show answers in hexadecimal</td><td><code>Base: HEX</code></td></tr>
+        <tr><td class="k"><span class="key">C</span> <span class="key">6</span></td><td>Lock the calculator right now</td><td>password screen</td></tr>
+        <tr><td class="k"><span class="key">C</span> <span class="key">7</span></td><td>Arm or disarm the prank</td><td><code>Prank: ON / OFF</code></td></tr>
+        <tr><td class="k"><span class="key">C</span> <span class="key">8</span></td><td>Turn the password on or off</td><td><code>Password: ON / OFF</code></td></tr>
+        <tr><td class="k"><span class="key">C</span> <span class="key">9</span></td><td>One-line screen demo</td><td><code>1-LINE: ABC 123+</code></td></tr>
+        <tr><td class="k"><span class="key">C</span> <span class="key">0</span></td><td>Two-line screen demo</td><td><code>2-LINE: ABC 123+</code></td></tr>
+        <tr><td class="k"><span class="key">C</span> <span class="key">A</span></td><td>Answer on one row, or on two rows</td><td><code>Answer: 1 ROW / 2 ROWS</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>One row or two rows</h3>
+  <p>Normally the sum sits on line 1 and the answer on line 2. Choose <strong>1 ROW</strong> and short answers are joined onto the end of the sum instead.</p>
+  <p><span class="key">C</span> <span class="key">9</span> and <span class="key">C</span> <span class="key">0</span> move this setting too, because they switch the whole LCD between one row and two: <span class="key">C</span> <span class="key">9</span> also puts answers on one row, and <span class="key">C</span> <span class="key">0</span> puts them back on two.</p>
+
+  <figure>
+    <div class="lcd">
+      <div class="lcd-row">12+34= 46</div>
+      <div class="lcd-row empty">&nbsp;</div>
+    </div>
+    <figcaption>The same sum after <span class="key">C</span> <span class="key">A</span>. If the two together are too wide to fit, the calculator quietly puts them back on two rows.</figcaption>
+  </figure>
+
+  <div class="note">
+    <span class="note-label">What survives a reset</span>
+    <p>Only the password on/off setting is remembered across a RESET. Everything else goes back to normal &mdash; decimal, prank off, answer on two rows. Scrolling mode lives on the display board, so reset that board to put it back to manual.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 9 -->
+<section id="bases">
+  <span class="sec-num">09</span>
+  <h2 class="sec">Decimal, hex and binary</h2>
+  <p class="sec-sub">Same answer, three ways of writing it. One is on at a time.</p>
+
+  <p>Pick one with <span class="key">C</span> <span class="key">4</span> (decimal), <span class="key">C</span> <span class="key">5</span> (hex) or <span class="key">C</span> <span class="key">3</span> (binary). In hex and binary the screen adds a tag to the end of line 1 so you always know what you are looking at.</p>
+
+  <figure>
+    <div class="lcd">
+      <div class="lcd-row">12+34= (HEX)</div>
+      <div class="lcd-row">002E</div>
+    </div>
+    <figcaption><b>Hex.</b> Four digits for a maths answer, because this chip holds 16 bits and four hex digits are exactly 16 bits.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="lcd">
+      <div class="lcd-row">12+34= (BIN)</div>
+      <div class="lcd-row">0000000000101110</div>
+    </div>
+    <figcaption><b>Binary.</b> Sixteen digits, exactly filling the screen. The leading zeros are meant to be there &mdash; they keep the bits lined up between one answer and the next.</figcaption>
+  </figure>
+
+  <p><strong>Logic answers are shorter</strong>, because logic only uses 8 bits: two hex digits, or eight binary digits. So <code>12 AND 10</code> shows as <code>08</code> in hex and <code>00001000</code> in binary.</p>
+  <p>You always <em>type</em> your numbers in ordinary decimal. The base setting only changes how the answer is written.</p>
+</section>
+
+<hr class="rule">
+
+<!-- 10 -->
+<section id="scroll">
+  <span class="sec-num">10</span>
+  <h2 class="sec">Scrolling</h2>
+  <p class="sec-sub">The screen is 16 characters wide. The menu lists are much longer than that.</p>
+
+  <p>Line 2 shows a 16-character window onto whatever is being displayed. When the text is longer than the window, you slide the window along:</p>
+  <ul class="plain">
+    <li><span class="key hot">*</span> slides the window <strong>left</strong>.</li>
+    <li><span class="key hot">D</span> slides the window <strong>right</strong>.</li>
+    <li>Or press <span class="key">C</span> <span class="key">2</span> and the window walks along by itself, over and over. Press <span class="key">C</span> <span class="key">1</span> to go back to sliding it yourself.</li>
+  </ul>
+
+  <p><strong>In practice it is the menus that scroll.</strong> Menu C's list is 92 characters &mdash; nearly six screens &mdash; and menus A and B are too long to fit as well. Open any of the three and try <span class="key">*</span> and <span class="key">D</span>; that is the clearest demonstration of both scrolling modes.</p>
+
+  <div class="note">
+    <span class="note-label">Answers do not need scrolling</span>
+    <p>Only one number base is on at a time, so the longest answer this calculator can produce is a 16-digit binary number &mdash; exactly one screen. That is why <span class="key">*</span> and <span class="key">D</span> stay as clear and Ans when an answer is showing: there is nothing to slide.</p>
+  </div>
+
+  <h3>Long sums scroll on their own</h3>
+  <p>Line 1 can only show 15 characters plus the cursor. If your sum is longer, line 1 quietly shows the <strong>last</strong> 15 characters and the earlier part slides off to the left. Nothing is lost &mdash; the calculator still has all 20.</p>
+</section>
+
+<hr class="rule">
+
+<!-- 11 -->
+<section id="leds">
+  <span class="sec-num">11</span>
+  <h2 class="sec">The four lights</h2>
+  <p class="sec-sub">They are on the display board, next to the LCD.</p>
+
+  <ul class="leds">
+    <li>
+      <span class="dot" style="background:var(--led-blue)"></span>
+      <div><b>Blue &mdash; powered on</b><span>Comes on when the board starts and stays on. If blue is dark, the display board has no power or is not running.</span></div>
+    </li>
+    <li>
+      <span class="dot" style="background:var(--led-orange)"></span>
+      <div><b>Orange &mdash; working on it</b><span>Lights while the calculator is working the sum out. It also blinks once per second during the five-second password lockout, so you can count the wait without reading the screen.</span></div>
+    </li>
+    <li>
+      <span class="dot" style="background:var(--led-green)"></span>
+      <div><b>Green &mdash; that worked</b><span>About one second. An answer arrived, a setting was applied, or the password was accepted.</span></div>
+    </li>
+    <li>
+      <span class="dot" style="background:var(--led-red)"></span>
+      <div><b>Red &mdash; something was wrong</b><span>About two seconds. Any <code>ERR</code> message, or a password that was refused. It blinks once and goes out &mdash; it does not stay on.</span></div>
+    </li>
+  </ul>
+</section>
+
+<hr class="rule">
+
+<!-- 12 -->
+<section id="lock">
+  <span class="sec-num">12</span>
+  <h2 class="sec">Password and sleep</h2>
+  <p class="sec-sub">It locks itself like a phone.</p>
+
+  <h3>Sleep after 30 seconds</h3>
+  <p>Leave the calculator alone for about half a minute and the screen goes back to the welcome screen. Press any key to wake it. <strong>That key is not typed into your sum</strong> &mdash; it only wakes the screen.</p>
+  <p>If the password is on, waking it asks for <code>1234</code> again. Waking from sleep clears whatever you were typing.</p>
+
+  <h3>Locking it yourself</h3>
+  <p>Press <span class="key">C</span> <span class="key">6</span> to lock immediately, for example when you walk away from the bench. This also clears your working.</p>
+
+  <h3>Turning the password off</h3>
+  <p>Press <span class="key">C</span> <span class="key">8</span>. It says <code>Password: OFF</code>, and after that the calculator starts up straight into the calculator screen and never asks. Press <span class="key">C</span> <span class="key">8</span> again to put it back on.</p>
+  <p>This one setting is remembered across a RESET. If the password is off, <span class="key">C</span> <span class="key">6</span> replies <code>Password is OFF</code> and does not lock.</p>
+
+  <div class="note">
+    <span class="note-label">Changing the code</span>
+    <p>The password is fixed in the program, at the line <code>PW_CODE: DB '1234'</code> in <code>input_latest.asm</code>. Change those four digits and re-assemble to use a different code.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 13 -->
+<section id="fun">
+  <span class="sec-num">13</span>
+  <h2 class="sec">The fun extras</h2>
+  <p class="sec-sub">Three things that exist to be shown off.</p>
+
+  <h3>The prank</h3>
+  <p>Press <span class="key">C</span> <span class="key">7</span> to arm it, then hand the calculator to someone. The next real sum they finish does not give an answer &mdash; the screen fakes a crash, fills a loading bar across the bottom row, and then owns up.</p>
+
+  <figure>
+    <div class="lcd">
+      <div class="lcd-row">!! SYSTEM ERROR</div>
+      <div class="lcd-row">&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;      </div>
+    </div>
+    <figcaption>Then it turns into <code>GOTCHA!</code> and <code>Just kidding :)</code>. Press <span class="key">C</span> <span class="key">7</span> again to switch it off.</figcaption>
+  </figure>
+
+  <h3>The screen demos</h3>
+  <p><span class="key">C</span> <span class="key">9</span> puts the LCD into genuine one-line mode &mdash; the bottom row stops being driven at all &mdash; and shows a line of text. <span class="key">C</span> <span class="key">0</span> puts both rows back and shows two lines, including the custom square-root, squared, heart and smiley characters.</p>
+
+  <figure>
+    <div class="lcd">
+      <div class="lcd-row">2-LINE: ABC 123+</div>
+      <div class="lcd-row">DEF 456 &#8730;&sup2; &#9829;&#9786;</div>
+    </div>
+  </figure>
+
+  <h3>Keypad test mode</h3>
+  <p>Hold any key down while you press RESET on the keypad board. Instead of the calculator you get a map of the keypad on line 1 and a row of dots on line 2, with an <code>X</code> under whichever key you are pressing. It is for checking the wiring. Press RESET again with nothing held to get the calculator back.</p>
+</section>
+
+<hr class="rule">
+
+<!-- 14 -->
+<section id="errors">
+  <span class="sec-num">14</span>
+  <h2 class="sec">Error messages</h2>
+  <p class="sec-sub">All of them start with ERR, and all of them flash the red light. None of them break anything &mdash; press * and carry on.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Message</th><th>What happened</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><code>ERR DIVIDE BY 0</code></td><td>You divided by zero, or asked for a remainder with zero.</td><td>Use a second number that is not 0.</td></tr>
+        <tr><td class="k"><code>ERR OVERFLOW</code></td><td>The answer is bigger than 65535.</td><td>Use smaller numbers. 10<sup>x</sup> only goes to x&nbsp;=&nbsp;4.</td></tr>
+        <tr><td class="k"><code>ERR RANGE &gt;65535</code></td><td>The number you are <em>typing</em> has gone past 65535.</td><td>Press <span class="key">*</span> to take a digit back off.</td></tr>
+        <tr><td class="k"><code>ERR 8-BIT ONLY</code></td><td>A logic operation was given a number above 255.</td><td>Keep both numbers between 0 and 255.</td></tr>
+        <tr><td class="k"><code>ERR SYNTAX</code></td><td>The sum does not make sense &mdash; two operations in a row, or a missing second number.</td><td>Press <span class="key">*</span> and type it again.</td></tr>
+        <tr><td class="k"><code>ERR ANS IS NEG</code></td><td>You tried to reuse an answer that was negative.</td><td>Type the number in yourself instead.</td></tr>
+        <tr><td class="k"><code>ERR LINE FULL</code></td><td>The sum has hit 20 characters.</td><td>Press <span class="key">*</span>, or work it out in two shorter steps using <span class="key">D</span>.</td></tr>
+        <tr><td class="k"><code>ERR KEY</code></td><td>A key was read that should not exist. Almost always a wiring fault.</td><td>Use the keypad test mode in section 13.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 15 -->
+<section id="limits">
+  <span class="sec-num">15</span>
+  <h2 class="sec">The rules and limits</h2>
+  <p class="sec-sub">Everything the calculator will refuse to do, in one place.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Thing</th><th>Limit</th></tr></thead>
+      <tbody>
+        <tr><td>Numbers you can type</td><td>0 to 65535, whole numbers only</td></tr>
+        <tr><td>Answers</td><td>0 to 65535 (subtraction may show a minus sign)</td></tr>
+        <tr><td>Logic operations</td><td>Both numbers 0 to 255</td></tr>
+        <tr><td>Length of one sum</td><td>20 characters on the line</td></tr>
+        <tr><td>Decimals</td><td>None. Divide gives the whole part; use remainder for the rest</td></tr>
+        <tr><td>Square root</td><td>Rounds down to a whole number</td></tr>
+        <tr><td>10<sup>x</sup></td><td>x from 0 to 4</td></tr>
+        <tr><td>Negative numbers</td><td>Can be shown, but cannot be fed back in with <span class="key">D</span></td></tr>
+        <tr><td>Operations per sum</td><td>One. Chain longer sums with <span class="key">D</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- 16 -->
+<section id="trouble">
+  <span class="sec-num">16</span>
+  <h2 class="sec">If something looks wrong</h2>
+  <p class="sec-sub">Work down the list. The first two fix most of it.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>What you see</th><th>Most likely cause</th></tr></thead>
+      <tbody>
+        <tr><td>Screen completely blank</td><td>Contrast pot on the LCD needs turning, or the display board has no power. Check the blue light.</td></tr>
+        <tr><td>Screen never changes when you press keys</td><td>The wire from the keypad board's pin 11 to the display board's pin 10 is loose, or the two grounds are not joined.</td></tr>
+        <tr><td>Random characters instead of your sum</td><td>One board is running the wrong crystal. Both must be 11.0592&nbsp;MHz.</td></tr>
+        <tr><td>Four keys in one row do nothing</td><td>A programmer cable left plugged into the ISP header kills the bottom row (<span class="key">*</span> <span class="key">0</span> <span class="key">#</span> <span class="key">D</span>). Unplug it.</td></tr>
+        <tr><td>Screen went back to the welcome screen on its own</td><td>Not a fault &mdash; that is the 30-second sleep. Press any key.</td></tr>
+        <tr><td>Your first sum came out with 1234 stuck on the front</td><td>The second wire (display pin 11 to keypad pin 10) is missing. Fit it, or press RESET on the keypad board instead of the display board.</td></tr>
+        <tr><td>Pressing RESET on the display board did not ask for the password</td><td>Same missing second wire. Reset the keypad board instead.</td></tr>
+        <tr><td><span class="key">*</span> and <span class="key">D</span> "stopped working"</td><td>You are inside a menu or looking at a long answer, where they scroll instead. Close the menu with its own letter.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="endnote">This manual describes the firmware in <code>combined_latest/input_latest.asm</code> (keypad and maths) and <code>combined_latest/output_latest.asm</code> (LCD and lights). Every key, message and limit above was read from those two files.</p>
+</section>
+
+</div>

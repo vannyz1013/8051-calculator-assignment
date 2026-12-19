@@ -1,0 +1,2275 @@
+<title>The Display Board, End to End</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ground:#F2F4ED; --panel:#FBFCF8; --panel-2:#EAEEE2;
+  --ink:#1B2117; --muted:#5D6A55; --rule:#D8DECB; --rule-2:#BCC5AB;
+  --accent:#2E6B4A; --accent-soft:#DCEADF; --copper:#A85F27; --copper-soft:#F3E4D4;
+  --code-bg:#EDF0E6;
+  --shadow:0 1px 2px rgba(27,33,23,.06), 0 8px 24px -16px rgba(27,33,23,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#13160F; --panel:#1B1F16; --panel-2:#232819;
+    --ink:#E7EBDF; --muted:#9BA692; --rule:#2E3426; --rule-2:#414938;
+    --accent:#84C79E; --accent-soft:#1E2C22; --copper:#E0A469; --copper-soft:#2E2418;
+    --code-bg:#1F2419;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#13160F; --panel:#1B1F16; --panel-2:#232819;
+  --ink:#E7EBDF; --muted:#9BA692; --rule:#2E3426; --rule-2:#414938;
+  --accent:#84C79E; --accent-soft:#1E2C22; --copper:#E0A469; --copper-soft:#2E2418;
+  --code-bg:#1F2419;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--ground); color:var(--ink);
+  font-family:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  font-size:17px; line-height:1.62; margin:0; padding:0;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1020px; margin:0 auto; padding:0 1.25rem 5rem;}
+h1,h2,h3,h4,.lab,.eyebrow,th,.pill,.slide-h,nav.toc a{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;}
+code,kbd,.mono,pre{font-family:"JetBrains Mono",Consolas,"Cascadia Mono",monospace;}
+
+header.top{border-bottom:2px solid var(--ink); padding:3.5rem 0 1.5rem; margin-bottom:2.5rem;}
+.eyebrow{font-size:.72rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--accent); margin:0 0 .9rem;}
+h1{font-size:clamp(2rem,5vw,2.9rem); font-weight:700; line-height:1.06; letter-spacing:-.02em;
+  margin:0 0 .75rem; text-wrap:balance;}
+.dek{font-size:1.08rem; color:var(--muted); max-width:66ch; margin:0 0 1.6rem;}
+.meta{display:flex; flex-wrap:wrap; gap:.5rem 1.75rem;
+  font-family:"JetBrains Mono",monospace; font-size:.74rem; color:var(--muted);}
+.meta b{font-weight:500; color:var(--ink);}
+
+section{margin:0 0 3.5rem; scroll-margin-top:1rem;}
+.part-head{display:flex; align-items:baseline; gap:1rem; border-top:2px solid var(--ink);
+  padding-top:1rem; margin:4.5rem 0 .6rem;}
+.part-head .tag{font-family:"JetBrains Mono",monospace; font-size:.78rem; font-weight:700;
+  color:var(--ground); background:var(--ink); padding:.16rem .5rem; border-radius:2px;}
+.part-head h2{font-size:1.55rem; font-weight:700; letter-spacing:-.01em; margin:0;}
+.part-sub{color:var(--muted); max-width:66ch; margin:0 0 2.5rem;}
+h3{font-size:1.2rem; font-weight:600; letter-spacing:-.005em; margin:0 0 .2rem; text-wrap:balance;}
+h3 .num{font-family:"JetBrains Mono",monospace; font-size:.78em; color:var(--accent); margin-right:.55rem;}
+h4,nav.toc h2{font-size:.76rem; font-weight:600; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--muted); margin:1.9rem 0 .6rem;}
+.sub{color:var(--muted); margin:.1rem 0 1.4rem; max-width:66ch;}
+p{margin:0 0 1rem; max-width:68ch;}
+ul,ol{margin:0 0 1rem; padding-left:1.15rem; max-width:68ch;}
+li{margin:0 0 .5rem;}
+li::marker{color:var(--accent);}
+a{color:var(--accent);}
+strong{font-weight:600;}
+code{font-size:.85em; background:var(--code-bg); padding:.1em .34em; border-radius:3px;
+  border:1px solid var(--rule);}
+
+.slide{background:var(--panel); border:1px solid var(--rule); border-radius:4px;
+  box-shadow:var(--shadow); margin:0 0 1.5rem; overflow:hidden;}
+.slide-h{display:flex; align-items:center; gap:.7rem; padding:.65rem 1.15rem;
+  background:var(--panel-2); border-bottom:1px solid var(--rule);
+  font-size:.7rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);}
+.slide-h .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none;}
+.slide-b{padding:1.15rem 1.35rem .2rem;}
+.slide-b ul{max-width:none;}
+.slide-b > :last-child{margin-bottom:1.1rem;}
+
+.why{border-left:3px solid var(--copper); background:var(--copper-soft);
+  padding:.85rem 1.1rem; margin:1.2rem 0; border-radius:0 3px 3px 0;}
+.why p{margin:0; max-width:none; font-size:.95rem;}
+.why .lab{display:block; font-size:.66rem; font-weight:600; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--copper); margin-bottom:.3rem;}
+
+.tw{overflow-x:auto; margin:1rem 0 1.5rem; border:1px solid var(--rule); border-radius:4px;
+  background:var(--panel);}
+table{border-collapse:collapse; width:100%; font-size:.86rem; min-width:520px;}
+th{font-size:.66rem; font-weight:600; letter-spacing:.11em; text-transform:uppercase;
+  text-align:left; color:var(--muted); background:var(--panel-2);
+  padding:.6rem .85rem; border-bottom:1px solid var(--rule-2); white-space:nowrap;}
+td{padding:.55rem .85rem; border-bottom:1px solid var(--rule); vertical-align:top;
+  font-variant-numeric:tabular-nums;}
+tr:last-child td{border-bottom:none;}
+td.m,th.m{font-family:"JetBrains Mono",monospace; font-size:.86em; white-space:nowrap;}
+
+figure{margin:1.5rem 0 1.8rem;}
+.fig-box{background:var(--panel); border:1px solid var(--rule); border-radius:4px;
+  padding:1.2rem .8rem; overflow-x:auto; box-shadow:var(--shadow);}
+.fig-box svg{display:block; margin:0 auto; max-width:100%; height:auto;}
+figcaption{color:var(--muted); font-size:.82rem; margin-top:.7rem; text-align:center;
+  max-width:70ch; margin-left:auto; margin-right:auto;}
+
+svg .bx{fill:var(--panel-2); stroke:var(--accent); stroke-width:1.5;}
+svg .bx-alt{fill:var(--copper-soft); stroke:var(--copper); stroke-width:1.5;}
+svg .bx-plain{fill:var(--panel); stroke:var(--rule-2); stroke-width:1.2;}
+svg .wire{stroke:var(--rule-2); stroke-width:1.4; fill:none;}
+svg .wire-a{stroke:var(--accent); stroke-width:1.6; fill:none;}
+svg .flow{stroke:var(--rule-2); stroke-width:1.4; fill:none;}
+/* Each diagram carries its own arrowhead, so a figure lifted out of this page
+   into a slide or a PDF still draws its arrows. */
+#dia-block .flow{marker-end:url(#arw-block);}
+#dia-boot .flow{marker-end:url(#arw-boot);}
+#dia-write .flow{marker-end:url(#arw-write);}
+#dia-result .flow{marker-end:url(#arw-result);}
+#dia-window .flow{marker-end:url(#arw-window);}
+svg .t{fill:var(--ink); font-family:Archivo,sans-serif; font-size:12px;}
+svg .tm{fill:var(--ink); font-family:"JetBrains Mono",monospace; font-size:10.5px;}
+svg .tmu{fill:var(--muted); font-family:"JetBrains Mono",monospace; font-size:9.5px;}
+svg .tt{fill:var(--ink); font-family:Archivo,sans-serif; font-size:12.5px; font-weight:600;}
+svg .lbl{fill:var(--muted); font-family:Archivo,sans-serif; font-size:10px; letter-spacing:.07em;}
+svg .ctr{text-anchor:middle;}
+svg .end{text-anchor:end;}
+svg#schem .tm{font-size:15px;}
+svg#schem .tmu{font-size:14px;}
+svg#schem .tt{font-size:18px;}
+svg#schem .lbl{font-size:14px;}
+svg .ar{fill:var(--rule-2);}
+svg .wire-off{stroke:var(--rule-2); stroke-width:1.2; fill:none; stroke-dasharray:3 4; opacity:.5;}
+svg .dim{opacity:.5;}
+svg .px-off{fill:var(--panel-2); stroke:var(--rule-2); stroke-width:1;}
+svg .px-on{fill:var(--accent);}
+svg .px-grid{stroke:var(--rule); stroke-width:.6; fill:none;}
+
+.lcdwrap{display:flex; flex-wrap:wrap; gap:.9rem; margin:1.1rem 0 1.5rem;}
+.lcd{background:#0E2410; border:3px solid var(--rule-2); border-radius:4px; padding:.65rem .8rem;
+  font-family:"JetBrains Mono",monospace; font-size:.86rem; line-height:1.5; color:#9CD46A;
+  white-space:pre; letter-spacing:.5px;}
+.lcd .cap{display:block; color:#6F9A52; font-size:.6rem; letter-spacing:.14em;
+  text-transform:uppercase; margin-bottom:.35rem; font-family:Archivo,sans-serif;}
+
+.pills{display:flex; flex-wrap:wrap; gap:.4rem; margin:.2rem 0 1.3rem;}
+.pill{font-size:.68rem; font-weight:600; letter-spacing:.05em; padding:.22rem .62rem;
+  border-radius:100px; background:var(--accent-soft); color:var(--accent);
+  border:1px solid var(--rule-2);}
+.pill.hw{background:var(--copper-soft); color:var(--copper);}
+
+pre{background:var(--code-bg); border:1px solid var(--rule); border-left:3px solid var(--accent);
+  border-radius:0 3px 3px 0; padding:.85rem 1rem; overflow-x:auto; font-size:.79rem;
+  line-height:1.55; margin:1rem 0 1.4rem;}
+pre code{background:none; border:none; padding:0; font-size:1em;}
+
+nav.toc{background:var(--panel); border:1px solid var(--rule); border-radius:4px;
+  padding:1.1rem 1.3rem .6rem; margin:0 0 3rem; box-shadow:var(--shadow);}
+nav.toc h2{margin-top:0;}
+nav.toc ol{list-style:none; padding:0; margin:0; columns:2; column-gap:2rem; max-width:none;}
+nav.toc li{margin:0 0 .38rem; break-inside:avoid; font-size:.88rem;}
+nav.toc a{text-decoration:none; color:var(--ink);}
+nav.toc a:hover{color:var(--accent); text-decoration:underline;}
+nav.toc .k{font-family:"JetBrains Mono",monospace; font-size:.78em; color:var(--accent); margin-right:.5rem;}
+@media (max-width:640px){ nav.toc ol{columns:1;} }
+a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px;}
+footer{border-top:1px solid var(--rule-2); padding-top:1.2rem; margin-top:3rem;
+  color:var(--muted); font-size:.85rem;}
+footer p{max-width:70ch;}
+
+/* ============================ PRINT / PDF ============================
+   Everything below exists because this page is printed and handed in.
+   Three things go wrong on paper without it:
+     1. Chrome drops background colours, so white-on-dark text (the part
+        tags, the LCD mock-ups) prints white on white and disappears.
+     2. The page is ~980 px wide; an A4 print area is ~718 px, so the last
+        table column, the right-hand half of the two-column code listings
+        and the LCD side of the schematic get sliced off at the paper edge.
+     3. overflow-x:auto scrolls on screen but simply clips on paper.
+   ==================================================================== */
+@media print{
+  /* Force the light palette, whatever the screen was set to. */
+  :root{
+    --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F0F2EA;
+    --ink:#000000; --muted:#3F4A39; --rule:#B9C2AC; --rule-2:#8F9B82;
+    --accent:#1F5335; --accent-soft:#E7F0E9; --copper:#7A4315; --copper-soft:#F7EDE3;
+    --code-bg:#F2F4EC; --shadow:none;
+  }
+  /* Keep the backgrounds that carry meaning, including reversed-out text. */
+  *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+
+  @page{ size:A4 portrait; margin:14mm 10mm; }
+
+  html,body{ background:#fff; font-size:10.5pt; }
+  .wrap{ max-width:none; padding:0; }
+
+  /* Nothing may rely on scrolling: let wide content shrink instead. */
+  .tw,.fig-box{ overflow:visible !important; box-shadow:none; }
+  table{ min-width:0 !important; width:100% !important; font-size:8.5pt;
+         table-layout:fixed; word-break:break-word; }
+  th,td{ padding:.28rem .4rem; }
+  td.m,th.m{ white-space:normal; }
+  th{ white-space:normal; }
+  /* table-layout:fixed shares the width equally; a monospace first column
+     (Qty, Address, Item) never needs its share, so give it back to the prose. */
+  th.m:first-child,td.m:first-child{ width:9%; }
+  pre{ font-size:7.4pt; line-height:1.4; white-space:pre-wrap; word-break:break-word;
+       overflow:visible; }
+  .fig-box svg{ width:100%; height:auto; }
+
+  /* Keep the small units whole. A .slide or a long table can be TALLER than a
+     sheet (the bill of materials, the ROM map), and break-inside:avoid on a
+     block that cannot possibly fit does not prevent the break - it just adds a
+     half-empty page before it. Those two are therefore allowed to flow, while
+     the things that must never be cut stay atomic. */
+  figure,.why,.lcdwrap,.lcd,pre{ break-inside:avoid; page-break-inside:avoid; }
+  .slide,.tw{ break-inside:auto; page-break-inside:auto; }
+  /* A table that does span two sheets repeats its header row on the second. */
+  thead{ display:table-header-group; }
+  tfoot{ display:table-footer-group; }
+  h1,h2,h3,h4,.part-head,.slide-h{ break-after:avoid; page-break-after:avoid; }
+  h3,.part-head{ break-before:auto; }
+  .part-head{ break-before:page; page-break-before:always; }
+  #reqmap{ break-before:auto; page-break-before:auto; }
+  tr,li{ break-inside:avoid; page-break-inside:avoid; }
+
+  /* The LCD mock-ups are white-on-dark: keep the dark ground or they vanish. */
+  .lcd{ background:#0E2410 !important; color:#9CD46A !important;
+        border-color:#0E2410 !important; }
+  .lcd .cap{ color:#8FBF6E !important; }
+  .part-head .tag{ background:#000 !important; color:#fff !important; }
+
+  /* Screen-only furniture. */
+  nav.toc{ break-after:page; page-break-after:always; }
+  nav.toc a{ color:var(--ink); text-decoration:none; }
+  a{ color:var(--ink); text-decoration:none; }
+  header.top{ padding-top:0; }
+}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <p class="eyebrow">UGEA2633 &middot; Presentation items (b) and (c)</p>
+  <h1>The Display Board, End to End</h1>
+  <p class="dek">Every design decision behind Topic&nbsp;2 &mdash; Calculator (Display) &mdash; as actually built in
+  <code>combined_calculator.asm</code>: what the circuit had to satisfy, how the four ports were spent, how the
+  HD44780 is driven without ever being read back, and what each additional function costs in hardware and in code.</p>
+  <div class="meta">
+    <span><b>Topic</b> 2 &mdash; Calculator (Display)</span>
+    <span><b>MCU</b> AT89S52 @ 11.0592&nbsp;MHz</span>
+    <span><b>Display</b> HD44780 16&times;2, 8-bit bus</span>
+    <span><b>Firmware</b> combined_calculator.asm</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#reqmap"><span class="k">&#8212;</span>Requirement map</a></li>
+    <li><a href="#b1"><span class="k">b.1</span>Circuit considerations</a></li>
+    <li><a href="#b2"><span class="k">b.2</span>Block diagram</a></li>
+    <li><a href="#b3"><span class="k">b.3</span>Schematic diagram</a></li>
+    <li><a href="#b4"><span class="k">b.4</span>Program considerations</a></li>
+    <li><a href="#b5"><span class="k">b.5</span>Program flowchart</a></li>
+    <li><a href="#c1"><span class="k">c.1</span>One-line / two-line string screen</a></li>
+    <li><a href="#c2"><span class="k">c.2</span>Patterns &mdash; CGRAM and the loading bar</a></li>
+    <li><a href="#c3"><span class="k">c.3</span>Auto scrolling</a></li>
+    <li><a href="#c4"><span class="k">c.4</span>Manual scrolling</a></li>
+    <li><a href="#c5"><span class="k">c.5</span>Own idea &mdash; DEC / HEX / BIN answer base</a></li>
+    <li><a href="#c6"><span class="k">c.6</span>Own idea &mdash; the scrolling menu engine</a></li>
+    <li><a href="#c7"><span class="k">c.7</span>Own idea &mdash; home screen, lock screen, LEDs</a></li>
+  </ol>
+</nav>
+
+<!-- ============================ REQUIREMENT MAP ============================ -->
+<section id="reqmap">
+  <h3>Requirement map</h3>
+  <p class="sub">Every line the brief asks of Topic&nbsp;2, against the routine that satisfies it and the key
+  sequence that demonstrates it on the bench. The two basic functions are shown here for completeness &mdash;
+  they belong to items (b) and (d) rather than (c).</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Brief</th><th>Requirement</th><th>Routine</th><th class="m">Demo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Basic 1</strong></td><td>String of characters or symbols on <strong>1 line</strong></td>
+        <td class="m">STRING_DEMO (LMODE_1)</td><td class="m">C 9</td></tr>
+      <tr><td><strong>Basic 2</strong></td><td>Display correctly <strong>data from an input</strong></td>
+        <td class="m">SHOW_EQUATION</td><td class="m">type any digit</td></tr>
+      <tr><td>Extra</td><td>String of characters or symbols on <strong>2 lines</strong></td>
+        <td class="m">STRING_DEMO (LMODE_2)</td><td class="m">C 0</td></tr>
+      <tr><td>Extra</td><td>Display some <strong>patterns</strong></td>
+        <td class="m">LCD_CGRAM, JOKE_DEMO</td><td class="m">C 7, then 1 + 1 #</td></tr>
+      <tr><td>Extra</td><td><strong>Auto scrolling</strong></td>
+        <td class="m">AUTO_VIEW</td><td class="m">C 2, C 3, then 18 - 50 #</td></tr>
+      <tr><td>Extra</td><td><strong>Manual scrolling</strong></td>
+        <td class="m">MANUAL_VIEW</td><td class="m">C 1, C 3, then 18 - 50 #</td></tr>
+      <tr><td>Extra</td><td>Own idea &mdash; answer in DEC / HEX / BIN</td>
+        <td class="m">BUILD_ANS_TEXT</td><td class="m">C 3 / C 4 / C 5</td></tr>
+      <tr><td>Extra</td><td>Own idea &mdash; scrolling menu engine</td>
+        <td class="m">MENU_SCROLL</td><td class="m">A, B or C</td></tr>
+      <tr><td>Extra</td><td>Own idea &mdash; home screen, power-save, lock screen, LEDs</td>
+        <td class="m">SHOW_SLEEP, PW_LOCK</td><td class="m">wait 10 s</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h4>Where each line of the brief is answered</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="m">Item</th><th>The brief asks for</th><th>Where it is on this page</th></tr></thead>
+    <tbody>
+      <tr><td class="m">(b)</td><td>Circuit considerations</td><td>&sect;b.1 &mdash; seven slides, ending in the bill of materials</td></tr>
+      <tr><td class="m">(b)</td><td>Block diagram</td><td>&sect;b.2 &mdash; Figure&nbsp;1</td></tr>
+      <tr><td class="m">(b)</td><td>Schematic diagram</td><td>&sect;b.3 &mdash; Figure&nbsp;2</td></tr>
+      <tr><td class="m">(b)</td><td>Program considerations</td><td>&sect;b.4 &mdash; eight slides, including the write timing of Figure&nbsp;3</td></tr>
+      <tr><td class="m">(b)</td><td>Program flowchart</td><td>&sect;b.5 &mdash; Figures&nbsp;4, 5 and 6</td></tr>
+      <tr><td class="m">(c)</td><td>Design considerations, per function</td><td>&sect;c.1&ndash;c.7, first heading of each</td></tr>
+      <tr><td class="m">(c)</td><td>Schematic diagram, per function</td><td>&sect;c.1&ndash;c.7, second heading &mdash; Figures&nbsp;7, 10, 11, 13, 14, 15 and 16</td></tr>
+      <tr><td class="m">(c)</td><td>Program considerations, per function</td><td>&sect;c.1&ndash;c.7, third heading</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="why"><span class="lab">Against the marking scheme</span>
+  <p>The brief asks for a minimum of <strong>two</strong> additional functions. Seven are present, four of them
+  named options from the list and three own ideas &mdash; so item&nbsp;(c) is satisfied several times over, and
+  items&nbsp;(b) and&nbsp;(c) between them account for 12 of the 45 raw marks in component&nbsp;A2.</p></div>
+</section>
+
+<!-- ============================ PART B ============================ -->
+<div class="part-head"><span class="tag">b</span><h2>Design</h2></div>
+<p class="part-sub">The brief for Topic&nbsp;2 asks for an LCD that shows a string of characters and shows data
+coming from an input. Everything below is the reasoning that turned those two sentences into a circuit and
+about 5.1&nbsp;kB of assembly.</p>
+
+<section id="b1">
+  <h3><span class="num">b.1</span>Circuit considerations</h3>
+  <p class="sub">Six decisions fix the whole circuit. Each one was a choice with a rejected alternative,
+  which is what makes it worth a slide.</p>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>1 &middot; Which display, and how wide a bus</div>
+    <div class="slide-b">
+      <ul>
+        <li><strong>HD44780-compatible 16&times;2 character module.</strong> A character LCD carries its own
+        controller, character generator and DDRAM, so the AT89S52 sends bytes rather than driving segments.
+        A graphic LCD would have needed a font in ROM and a frame buffer in RAM the 8051 does not have.</li>
+        <li><strong>8-bit parallel bus, not 4-bit.</strong> 4-bit mode saves four pins but doubles every
+        transfer into a high-nibble/low-nibble pair with its own strobe. Eight pins were available, so the
+        cheaper thing to spend was pins.</li>
+        <li><strong>Consequence:</strong> one whole port becomes the data bus, and writing a character is a
+        single instruction, <code>MOV P1,A</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>2 &middot; Spending the four ports</div>
+    <div class="slide-b">
+      <p>The AT89S52 has 32 I/O lines in four ports. The display needs 11, the keypad needs 8, the
+      indicators need 4. They fit &mdash; but only if each port gets exactly one job, so that nothing has to be
+      multiplexed and no read-modify-write can disturb a neighbour.</p>
+      <div class="tw">
+      <table>
+        <thead><tr><th>Port</th><th class="m">Pins</th><th>Job</th><th>Why this port</th></tr></thead>
+        <tbody>
+          <tr><td class="m">P1</td><td class="m">1&ndash;8</td><td>LCD D0&ndash;D7</td>
+            <td>A true quasi-bidirectional port with internal pull-ups, contiguous, and free of alternate
+            functions. One <code>MOV</code> puts a byte on the bus.</td></tr>
+          <tr><td class="m">P2</td><td class="m">21&ndash;28</td><td>Keypad rows / columns</td>
+            <td>Needs the internal pull-ups to hold the read-back lines high; low nibble drives, high
+            nibble reads.</td></tr>
+          <tr><td class="m">P3.5&ndash;P3.7</td><td class="m">15&ndash;17</td><td>RS, RW, E</td>
+            <td>Bit-addressable, so <code>SETB LCD_EN</code> / <code>CLR LCD_EN</code> pulse the strobe
+            without touching the LEDs on the same port.</td></tr>
+          <tr><td class="m">P3.0&ndash;P3.3</td><td class="m">10&ndash;13</td><td>Red / orange / green / blue LEDs</td>
+            <td>The remaining bit-addressable pins. P3.4 is left spare &mdash; there is no buzzer on this board.</td></tr>
+          <tr><td class="m">P0</td><td class="m">32&ndash;39</td><td>Unused</td>
+            <td>True open-drain, no internal pull-ups. Using it for the LCD bus would have meant eight
+            external 10&nbsp;k&Omega; pull-ups for no benefit. Nothing is wired to it and the program never
+            writes to it, so the port is left floating and costs neither a component nor an instruction.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="why"><span class="lab">Say this if asked why P0 is empty</span>
+      <p>Port&nbsp;0 is a true open-drain port with no internal pull-up, so as an output every pin needs an
+      external 10&nbsp;k&Omega; pull-up to V<sub>CC</sub>. The pull-up is only unnecessary when P0 is the
+      multiplexed AD0&ndash;AD7 bus, because the internal pull-ups switch in automatically during external
+      memory access &mdash; and this design keeps all code in internal ROM, which is also why EA goes to +5&nbsp;V.</p></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>3 &middot; Write-only interfacing</div>
+    <div class="slide-b">
+      <ul>
+        <li><strong>RW is wired to P3.6 and held low for the entire program.</strong> The firmware never
+        reads the busy flag; it waits out the controller's worst-case time instead.</li>
+        <li><strong>Why not tie RW straight to GND?</strong> It would save a pin and work. Keeping it on a
+        driven pin costs nothing, keeps the schematic identical to the course notes, and leaves busy-flag
+        polling available later without re-wiring the board.</li>
+        <li><strong>Why not poll the busy flag at all?</strong> Reading it means turning P1 around into an
+        input mid-transaction &mdash; writing <code>0FFH</code> to the port first, reading, then restoring the
+        direction. That is three extra states in the driver to save microseconds that no human can perceive.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>4 &middot; The two analogue details that decide whether anything is visible</div>
+    <div class="slide-b">
+      <div class="tw">
+      <table>
+        <thead><tr><th>Part</th><th>Where</th><th>What goes wrong without it</th></tr></thead>
+        <tbody>
+          <tr><td class="m">10&nbsp;k&Omega; pot</td><td>Ends to +5&nbsp;V and GND, wiper to LCD pin&nbsp;3 (V0)</td>
+            <td>Contrast is undefined: the screen looks blank, or shows a row of solid black boxes. This is the
+            single most common "the LCD is dead" fault and it is not a fault at all.</td></tr>
+          <tr><td class="m">0.1&nbsp;&micro;F</td><td>Across pins 40 and 20, as close to the chip as possible</td>
+            <td>Switching sixteen data lines at once dips the supply. Without decoupling the dips reach the
+            reset threshold.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>5 &middot; Clock and reset</div>
+    <div class="slide-b">
+      <ul>
+        <li><strong>11.0592&nbsp;MHz crystal</strong> with 22&nbsp;pF from each leg to ground. Every LCD delay
+        constant in the program (<code>US50_LOOPS EQU 23</code>, <code>MS_LOOPS EQU 20</code>) is calibrated
+        against this exact frequency. It is also the standard baud-rate crystal, which is what makes the
+        two-board Part&nbsp;2 link possible without changing the display timing.</li>
+        <li><strong>Power-on reset:</strong> 10&nbsp;&micro;F from RST to +5&nbsp;V, 10&nbsp;k&Omega; from RST to
+        GND, plus a push button. Active high &mdash; the capacitor holds RST high while the oscillator starts.
+        The course checklist quotes 8.2&nbsp;k&Omega;; 10&nbsp;k&Omega; behaves identically here.</li>
+        <li><strong>EA to +5&nbsp;V.</strong> Internal ROM only. Left floating, nothing runs at all.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>6 &middot; The indicator LEDs, and an honest answer about current</div>
+    <div class="slide-b">
+      <p>Four LEDs on P3.0&ndash;P3.3, all wired the same way: <span class="mono">pin &rarr; LED &rarr;
+      330&nbsp;&Omega; &rarr; GND</span>, so <code>SETB</code> lights and <code>CLR</code> darkens with no
+      exceptions to remember. That uniformity is why <code>PORT_INIT</code> can idle the whole port &mdash; four
+      LEDs off and three LCD control lines low &mdash; in the single instruction <code>MOV P3,#000H</code>.</p>
+      <div class="why"><span class="lab">The question the lecturer will ask</span>
+      <p>Ohm's law suggests (5&nbsp;&minus;&nbsp;2.0)&nbsp;V &divide; 330&nbsp;&Omega; &asymp; 9&nbsp;mA, but that
+      is not what flows. An 8051 port pin <em>sinks</em> about 1.6&nbsp;mA and only <em>sources</em> around
+      60&nbsp;&micro;A through its weak internal pull-up &mdash; and these LEDs are being sourced. <strong>The
+      pin sets the current, not the resistor</strong>, so they are visible indoors but deliberately dim, and
+      the 330&nbsp;&Omega; is never the limiting element. The textbook arrangement is the other way round
+      (+5&nbsp;V &rarr; LED &rarr; resistor &rarr; pin, lit by a <em>low</em> pin), where the resistor really
+      would set the 9&nbsp;mA. Knowing which element is in control is the point.</p></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>7 &middot; Bill of materials &mdash; everything in Figure&nbsp;2</div>
+    <div class="slide-b">
+      <p>Thirty-five items, of which only two exist for the display itself &mdash; the module and the
+      contrast pot. That is the point of choosing a character module: the controller, the
+      character generator and the display RAM are all inside the part, so the breadboard never sees them.</p>
+      <div class="tw">
+      <table>
+        <thead><tr><th class="m">Qty</th><th>Part</th><th class="m">Value</th><th>Where it goes</th><th>What it is for</th></tr></thead>
+        <tbody>
+          <tr><td class="m">1</td><td>Microcontroller</td><td class="m">AT89S52, DIP-40</td><td>the board</td>
+            <td>8&nbsp;kB internal ROM holds the 5171-byte program; 256&nbsp;B RAM holds both buffers</td></tr>
+          <tr><td class="m">1</td><td>Character LCD</td><td class="m">HD44780 16&times;2</td><td>D0&ndash;D7 to P1, RS/RW/E to P3.5&ndash;P3.7</td>
+            <td>carries its own controller, font and DDRAM</td></tr>
+          <tr><td class="m">1</td><td>Crystal</td><td class="m">11.0592 MHz</td><td>XTAL1 / XTAL2, pins 19 and 18</td>
+            <td>every delay constant in the program is calibrated to it</td></tr>
+          <tr><td class="m">2</td><td>Ceramic capacitor</td><td class="m">22 pF</td><td>each crystal leg to GND</td>
+            <td>oscillator load capacitance</td></tr>
+          <tr><td class="m">1</td><td>Electrolytic capacitor</td><td class="m">10 &micro;F</td><td>RST (pin 9) to +5&nbsp;V</td>
+            <td>holds RST high while the oscillator starts</td></tr>
+          <tr><td class="m">1</td><td>Resistor</td><td class="m">10 k&Omega;</td><td>RST to GND</td>
+            <td>pulls RST back down once the capacitor has charged</td></tr>
+          <tr><td class="m">1</td><td>Push button</td><td class="m">tactile</td><td>RST to +5&nbsp;V</td>
+            <td>manual reset &mdash; also the way a running lockout is tested</td></tr>
+          <tr><td class="m">1</td><td>Ceramic capacitor</td><td class="m">0.1 &micro;F</td><td>pin 40 to pin 20, close to the chip</td>
+            <td>decoupling; without it sixteen lines switching at once can reset the chip</td></tr>
+          <tr><td class="m">1</td><td>Potentiometer</td><td class="m">10 k&Omega;</td><td>+5&nbsp;V / wiper to V0 (pin 3) / GND</td>
+            <td>contrast &mdash; the single most common &ldquo;dead LCD&rdquo; that is not a fault</td></tr>
+          <tr><td class="m">4</td><td>LED</td><td class="m">red, orange, green, blue</td><td>P3.0&ndash;P3.3, anode to the pin</td>
+            <td>error, lockout, success, power &mdash; readable while the LCD says something else</td></tr>
+          <tr><td class="m">4</td><td>Resistor</td><td class="m">330 &Omega;</td><td>LED cathode to GND</td>
+            <td>series element &mdash; but the pin, not this resistor, sets the current (see &sect;6)</td></tr>
+          <tr><td class="m">16</td><td>Tactile switch</td><td class="m">&mdash;</td><td>4&times;4 matrix, rows P2.0&ndash;P2.3, columns P2.4&ndash;P2.7</td>
+            <td>the switches are the entire keypad circuit; no other component</td></tr>
+          <tr><td class="m">1</td><td>Link</td><td class="m">&mdash;</td><td>EA (pin 31) to +5&nbsp;V</td>
+            <td>internal ROM only; floating EA and nothing runs</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="why"><span class="lab">What is deliberately absent</span>
+      <p>No pull-up network (P0 is unused), no buffer or level shifter (both parts are 5&nbsp;V TTL), no
+      crystal for the LCD (it has its own internal oscillator), and no buzzer &mdash; P3.4 is left spare. Every
+      component on the list can be pointed at in Figure&nbsp;2, and every pin in the &sect;2 port table appears
+      in exactly one row here.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="b2">
+  <h3><span class="num">b.2</span>Block diagram</h3>
+  <p class="sub">Five blocks around one chip. Every port has exactly one job, which is why nothing on this
+  board has to be multiplexed or time-shared.</p>
+  <figure>
+    <div class="fig-box">
+      <svg id="dia-block" viewBox="0 0 860 430" role="img" aria-label="Block diagram: AT89S52 at centre with power/clock/reset, keypad, LCD, LED and power-save blocks around it">
+        <defs><marker id="arw-block" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="ar"/></marker></defs>
+
+        <rect x="330" y="150" width="200" height="130" rx="4" class="bx"/>
+        <text x="430" y="200" class="tt ctr">AT89S52</text>
+        <text x="430" y="220" class="tmu ctr">8 kB internal ROM</text>
+        <text x="430" y="236" class="tmu ctr">256 B internal RAM</text>
+        <text x="430" y="252" class="tmu ctr">32 I/O lines</text>
+
+        <rect x="330" y="30" width="200" height="62" rx="4" class="bx-alt"/>
+        <text x="430" y="53" class="t ctr">Power, clock, reset</text>
+        <text x="430" y="72" class="tmu ctr">+5 V &#183; 11.0592 MHz &#183; RST</text>
+        <path d="M 430 92 L 430 148" class="flow"/>
+
+        <rect x="40" y="150" width="200" height="76" rx="4" class="bx"/>
+        <text x="140" y="176" class="t ctr">4 &#215; 4 matrix keypad</text>
+        <text x="140" y="196" class="tmu ctr">rows P2.0&#8211;P2.3</text>
+        <text x="140" y="212" class="tmu ctr">cols P2.4&#8211;P2.7</text>
+        <path d="M 240 188 L 328 188" class="flow"/>
+        <text x="284" y="180" class="lbl ctr">key code</text>
+
+        <rect x="620" y="120" width="200" height="90" rx="4" class="bx"/>
+        <text x="720" y="146" class="t ctr">16 &#215; 2 LCD, HD44780</text>
+        <text x="720" y="166" class="tmu ctr">D0&#8211;D7 &#8592; P1</text>
+        <text x="720" y="182" class="tmu ctr">RS RW E &#8592; P3.5&#8211;P3.7</text>
+        <text x="720" y="198" class="tmu ctr">contrast pot on V0</text>
+        <path d="M 532 176 L 618 165" class="flow"/>
+        <text x="575" y="158" class="lbl ctr">8-bit bus</text>
+
+        <rect x="620" y="240" width="200" height="76" rx="4" class="bx"/>
+        <text x="720" y="266" class="t ctr">4 indicator LEDs</text>
+        <text x="720" y="286" class="tmu ctr">P3.0&#8211;P3.3, active high</text>
+        <text x="720" y="302" class="tmu ctr">red orange green blue</text>
+        <path d="M 532 254 L 618 268" class="flow"/>
+
+        <rect x="330" y="340" width="200" height="62" rx="4" class="bx-plain"/>
+        <text x="430" y="363" class="t ctr">Port 0 &#8212; unused</text>
+        <text x="430" y="382" class="tmu ctr">not wired, never written</text>
+        <path d="M 430 282 L 430 338" class="flow" stroke-dasharray="4 4"/>
+
+        <rect x="40" y="270" width="200" height="76" rx="4" class="bx-plain"/>
+        <text x="140" y="296" class="t ctr">Firmware state</text>
+        <text x="140" y="316" class="tmu ctr">EQ_BUF 20 B &#183; OUT_BUF 32 B</text>
+        <text x="140" y="332" class="tmu ctr">LINE_MODE, SCR_MODE, FMT_MODE</text>
+        <path d="M 240 300 L 328 268" class="flow" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;1 &mdash; Block diagram. Solid arrows are wires; dashed ones are the parts that exist
+    only in firmware. Data flows keypad&nbsp;&rarr;&nbsp;buffers&nbsp;&rarr;&nbsp;LCD in one direction only.</figcaption>
+  </figure>
+</section>
+
+<section id="b3">
+  <h3><span class="num">b.3</span>Schematic diagram</h3>
+  <p class="sub">The whole board at pin level, with DIP-40 pin numbers so it can be wired straight from the
+  drawing. The display side is the subject of Topic&nbsp;2; the keypad is drawn as well because it is on the
+  same chip and the port table in b.1 accounts for it.</p>
+  <figure>
+    <div class="fig-box">
+<svg id="schem" viewBox="0 0 1175 970" role="img" aria-label="Schematic: AT89S52 connected to a 16x2 HD44780 LCD, contrast pot, backlight resistor, crystal, reset network and four indicator LEDs">
+        <!-- ===================== MCU ===================== -->
+        <rect x="240" y="70" width="250" height="510" rx="3" class="bx"/>
+        <text x="365" y="54" class="tt ctr">AT89S52</text>
+        <text x="365" y="602" class="tmu ctr">DIP-40</text>
+
+        <!-- Pin names sit INSIDE each package, so the wiring lane between them
+             stays completely free of text. -->
+        <text x="262" y="115" class="tm">40 VCC</text>
+        <text x="262" y="150" class="tm">31 EA</text>
+        <text x="262" y="190" class="tm">19 XTAL1</text>
+        <text x="262" y="215" class="tm">18 XTAL2</text>
+        <text x="262" y="255" class="tm">9 RST</text>
+        <text x="262" y="545" class="tm">20 GND</text>
+
+        <text x="468" y="115" class="tm end">1&#8211;8 P1.0&#8211;P1.7</text>
+        <text x="468" y="195" class="tm end">15 P3.5</text>
+        <text x="468" y="230" class="tm end">16 P3.6</text>
+        <text x="468" y="265" class="tm end">17 P3.7</text>
+        <text x="468" y="455" class="tm end">10 P3.0</text>
+        <text x="468" y="490" class="tm end">11 P3.1</text>
+        <text x="468" y="525" class="tm end">12 P3.2</text>
+        <text x="468" y="560" class="tm end">13 P3.3</text>
+        <text x="502" y="355" class="tmu">21&#8211;28 P2 &#8594; keypad</text>
+
+        <!-- ============ +5 V rail, reset, crystal, decoupling ============ -->
+        <path d="M 40 110 L 238 110" class="wire"/>
+        <text x="40" y="98" class="lbl">+5 V</text>
+        <path d="M 70 110 L 70 145 L 238 145" class="wire"/>
+
+        <path d="M 120 110 L 120 225" class="wire"/>
+        <rect x="112" y="225" width="16" height="6" class="bx-alt"/>
+        <rect x="112" y="235" width="16" height="6" class="bx-alt"/>
+        <text x="104" y="234" class="tmu end">10 &#181;F</text>
+        <path d="M 120 241 L 120 250 L 238 250" class="wire"/>
+        <path d="M 120 250 L 120 300" class="wire"/>
+        <rect x="112" y="300" width="16" height="36" class="bx-plain"/>
+        <text x="104" y="323" class="tmu end">10 k&#937;</text>
+        <path d="M 120 336 L 120 362" class="wire"/>
+        <path d="M 106 362 L 134 362 M 110 368 L 130 368 M 114 374 L 126 374" class="wire"/>
+
+        <path d="M 175 185 L 238 185 M 175 210 L 238 210" class="wire"/>
+        <rect x="157" y="180" width="18" height="35" class="bx-alt"/>
+        <text x="180" y="170" class="tmu ctr">11.0592 MHz</text>
+        <text x="180" y="235" class="tmu ctr">22 pF &#215; 2</text>
+
+        <path d="M 55 110 L 55 496" class="wire" stroke-dasharray="3 3"/>
+        <rect x="47" y="496" width="16" height="6" class="bx-alt"/>
+        <rect x="47" y="506" width="16" height="6" class="bx-alt"/>
+        <text x="71" y="510" class="tmu">0.1 &#181;F</text>
+        <path d="M 55 512 L 55 540 L 238 540" class="wire"/>
+        <path d="M 55 540 L 55 566" class="wire"/>
+        <path d="M 41 566 L 69 566 M 45 572 L 65 572 M 49 578 L 61 578" class="wire"/>
+
+        <!-- ===================== LCD ===================== -->
+        <rect x="820" y="70" width="230" height="345" rx="3" class="bx"/>
+        <text x="935" y="54" class="tt ctr">16 &#215; 2 LCD &#183; HD44780</text>
+        <text x="842" y="115" class="tm">7&#8211;14 D0&#8211;D7</text>
+        <text x="842" y="195" class="tm">4 RS</text>
+        <text x="842" y="230" class="tm">5 RW</text>
+        <text x="842" y="265" class="tm">6 E</text>
+        <text x="842" y="320" class="tm">3 V0</text>
+        <text x="842" y="355" class="tm">2 VDD</text>
+        <text x="842" y="390" class="tm">1 VSS</text>
+        <text x="1028" y="135" class="tm end">15 A</text>
+        <text x="1028" y="165" class="tm end">16 K</text>
+
+        <!-- Data bus: one 8-wire bundle, drawn package edge to package edge. -->
+        <path d="M 490 110 L 820 110" class="wire-a" stroke-width="3"/>
+        <path d="M 648 122 L 662 98" class="wire-a"/>
+        <text x="655" y="92" class="lbl ctr">8</text>
+
+        <!-- Control lines. Each note sits in the clear gap ABOVE its own wire. -->
+        <text x="655" y="178" class="tmu ctr">0 = cmd, 1 = data</text>
+        <path d="M 490 190 L 820 190" class="wire-a"/>
+        <text x="655" y="213" class="tmu ctr">held LOW &#8212; write only</text>
+        <path d="M 490 225 L 820 225" class="wire-a"/>
+        <text x="655" y="248" class="tmu ctr">high&#8594;low latches</text>
+        <path d="M 490 260 L 820 260" class="wire-a"/>
+
+        <!-- Contrast pot: +5 V at the top, wiper to V0, bottom to ground. -->
+        <rect x="690" y="292" width="16" height="46" class="bx-plain"/>
+        <text x="684" y="320" class="tmu end">10 k&#937; pot</text>
+        <path d="M 698 292 L 698 282 L 640 282" class="wire"/>
+        <text x="634" y="286" class="tmu end">+5 V</text>
+        <path d="M 706 315 L 820 315" class="wire"/>
+        <path d="M 698 338 L 698 362" class="wire"/>
+        <path d="M 684 362 L 712 362 M 688 368 L 708 368 M 692 374 L 704 374" class="wire"/>
+
+        <!-- LCD supply -->
+        <path d="M 760 350 L 820 350" class="wire"/>
+        <text x="754" y="355" class="tmu end">+5 V</text>
+        <path d="M 760 385 L 820 385 M 760 385 L 760 399" class="wire"/>
+        <path d="M 746 399 L 774 399 M 750 405 L 770 405 M 754 411 L 766 411" class="wire"/>
+
+        <!-- Backlight, kept clear of the package on the right.  Pin 15 (A) goes
+             straight to +5 V: the module used on this board has its own series
+             resistor for the backlight, so there is no discrete one to draw. -->
+        <path d="M 1050 130 L 1080 130 L 1080 60" class="wire"/>
+        <text x="1080" y="52" class="tmu ctr">+5 V</text>
+        <path d="M 1050 160 L 1085 160 L 1085 174" class="wire"/>
+        <path d="M 1071 174 L 1099 174 M 1075 180 L 1095 180 M 1079 186 L 1091 186" class="wire"/>
+        <text x="1060" y="210" class="tmu">backlight</text>
+
+        <!-- ========== Indicator LEDs, in a band clear of the LCD ========== -->
+        <g>
+          <text x="580" y="432" class="tmu ctr">330 &#937; each</text>
+          <path d="M 490 450 L 520 450 M 490 485 L 520 485 M 490 520 L 520 520 M 490 555 L 520 555" class="wire"/>
+          <path d="M 520 443 L 537 450 L 520 457 z M 539 443 L 539 457" class="bx-alt"/>
+          <path d="M 520 478 L 537 485 L 520 492 z M 539 478 L 539 492" class="bx-alt"/>
+          <path d="M 520 513 L 537 520 L 520 527 z M 539 513 L 539 527" class="bx-alt"/>
+          <path d="M 520 548 L 537 555 L 520 562 z M 539 548 L 539 562" class="bx-alt"/>
+          <rect x="560" y="441" width="40" height="18" class="bx-plain"/>
+          <rect x="560" y="476" width="40" height="18" class="bx-plain"/>
+          <rect x="560" y="511" width="40" height="18" class="bx-plain"/>
+          <rect x="560" y="546" width="40" height="18" class="bx-plain"/>
+          <path d="M 539 450 L 560 450 M 600 450 L 660 450" class="wire"/>
+          <path d="M 539 485 L 560 485 M 600 485 L 660 485" class="wire"/>
+          <path d="M 539 520 L 560 520 M 600 520 L 660 520" class="wire"/>
+          <path d="M 539 555 L 560 555 M 600 555 L 660 555" class="wire"/>
+          <path d="M 660 450 L 660 588" class="wire"/>
+          <path d="M 646 588 L 674 588 M 650 594 L 670 594 M 654 600 L 666 600" class="wire"/>
+          <text x="680" y="455" class="tmu">RED &#8212; error</text>
+          <text x="680" y="490" class="tmu">ORANGE &#8212; lockout</text>
+          <text x="680" y="525" class="tmu">GREEN &#8212; success</text>
+          <text x="680" y="560" class="tmu">BLUE &#8212; power</text>
+        </g>
+
+        <!-- ============ 4 x 4 matrix keypad on P2 ============
+             Rows P2.0-P2.3 are DRIVEN low one at a time; columns P2.4-P2.7 are
+             READ back, held high by P2's internal pull-ups. No components at
+             all - the switches are the whole circuit. -->
+        <path d="M 300 580 L 300 690 L 740 690 L 740 726" class="wire-a" stroke-width="3"/>
+        <path d="M 512 702 L 526 678" class="wire-a"/>
+        <text x="519" y="672" class="lbl ctr">8</text>
+
+        <text x="885" y="718" class="tt ctr">4 &#215; 4 MATRIX KEYPAD</text>
+        <rect x="700" y="728" width="370" height="182" rx="3" class="bx"/>
+
+        <text x="790" y="752" class="tmu ctr">P2.4</text>
+        <text x="860" y="752" class="tmu ctr">P2.5</text>
+        <text x="930" y="752" class="tmu ctr">P2.6</text>
+        <text x="1000" y="752" class="tmu ctr">P2.7</text>
+
+        <g class="bx-plain">
+          <rect x="768" y="770" width="44" height="24"/><rect x="838" y="770" width="44" height="24"/>
+          <rect x="908" y="770" width="44" height="24"/><rect x="978" y="770" width="44" height="24"/>
+          <rect x="768" y="802" width="44" height="24"/><rect x="838" y="802" width="44" height="24"/>
+          <rect x="908" y="802" width="44" height="24"/><rect x="978" y="802" width="44" height="24"/>
+          <rect x="768" y="834" width="44" height="24"/><rect x="838" y="834" width="44" height="24"/>
+          <rect x="908" y="834" width="44" height="24"/><rect x="978" y="834" width="44" height="24"/>
+          <rect x="768" y="866" width="44" height="24"/><rect x="838" y="866" width="44" height="24"/>
+          <rect x="908" y="866" width="44" height="24"/><rect x="978" y="866" width="44" height="24"/>
+        </g>
+        <g class="tm ctr">
+          <text x="790" y="787">1</text><text x="860" y="787">2</text><text x="930" y="787">3</text><text x="1000" y="787">A</text>
+          <text x="790" y="819">4</text><text x="860" y="819">5</text><text x="930" y="819">6</text><text x="1000" y="819">B</text>
+          <text x="790" y="851">7</text><text x="860" y="851">8</text><text x="930" y="851">9</text><text x="1000" y="851">C</text>
+          <text x="790" y="883">*</text><text x="860" y="883">0</text><text x="930" y="883">#</text><text x="1000" y="883">D</text>
+        </g>
+        <g class="tmu end">
+          <text x="756" y="787">P2.0</text><text x="756" y="819">P2.1</text>
+          <text x="756" y="851">P2.2</text><text x="756" y="883">P2.3</text>
+        </g>
+
+        <text x="570" y="930" class="tmu ctr">Rows P2.0&#8211;P2.3 are driven low one at a time; columns P2.4&#8211;P2.7 are read back, held high by P2's internal pull-ups.</text>
+        <text x="570" y="952" class="tmu ctr">Pins 29 and 30 (PSEN, ALE) are unconnected &#8212; they matter only with external code memory. P0 (pins 32&#8211;39) is unconnected too.</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;2 &mdash; Complete board schematic. Green wires carry LCD and keypad traffic; both
+    buses are drawn as 8-wire bundles. Every port in the b.1 table appears here, so the drawing and the table
+    agree line for line. The keypad needs no components at all &mdash; the sixteen switches are the whole
+    circuit.</figcaption>
+  </figure>
+</section>
+
+<section id="b4">
+  <h3><span class="num">b.4</span>Program considerations</h3>
+  <p class="sub">The circuit decided what the software has to cope with: a controller that cannot be asked
+  whether it is ready, a screen with no memory of what the program meant, and 128 bytes of RAM to hold it all.</p>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>1 &middot; A blind driver, and the timing that replaces the busy flag</div>
+    <div class="slide-b">
+      <p>Because RW never goes high, the driver cannot ask the HD44780 whether it has finished. Every write
+      is therefore followed by a delay long enough to cover the controller's worst case. There are exactly two
+      primitives, and they differ only in RS and in how long they wait.</p>
+<pre><code>LCD_WCMD:  MOV LCD_BUS,A       LCD_WDATA: MOV LCD_BUS,A
+           CLR LCD_RS                     SETB LCD_RS
+           CLR LCD_RW                     CLR LCD_RW
+           SETB LCD_EN                    SETB LCD_EN
+           NOP                            NOP
+           NOP                            NOP
+           CLR LCD_EN                     CLR LCD_EN
+           LCALL DELAY_2MS                LCALL DELAY_50US
+           RET                            RET</code></pre>
+      <div class="tw">
+      <table>
+        <thead><tr><th>Moment</th><th class="m">Time</th><th>Why that number</th></tr></thead>
+        <tbody>
+          <tr><td>Power-up, before the first command</td><td class="m">20 ms</td>
+            <td>The datasheet requires more than 15&nbsp;ms after V<sub>CC</sub> reaches 4.5&nbsp;V before the
+            controller will accept anything.</td></tr>
+          <tr><td>E held high</td><td class="m">2 &times; NOP</td>
+            <td>Two machine cycles at 11.0592&nbsp;MHz &asymp; 2&nbsp;&micro;s, comfortably over the 450&nbsp;ns
+            minimum enable pulse width.</td></tr>
+          <tr><td>After a command</td><td class="m">2 ms</td>
+            <td>Sized for the slowest instruction in the set &mdash; <em>clear display</em> and <em>return
+            home</em> take up to 1.64&nbsp;ms. One figure for all commands means one code path.</td></tr>
+          <tr><td>After a data byte</td><td class="m">50 &micro;s</td>
+            <td>A DDRAM or CGRAM write completes in about 43&nbsp;&micro;s.</td></tr>
+        </tbody>
+      </table>
+      </div>
+  <figure>
+    <div class="fig-box">
+      <svg viewBox="0 0 780 320" role="img" aria-label="Write timing: the data bus, RS, RW and the E strobe against the two delays the firmware inserts in place of a busy-flag read">
+        <text x="150" y="20" class="lbl">MOV P1,A</text>
+        <text x="316" y="20" class="lbl">SETB LCD_EN</text>
+        <text x="404" y="20" class="lbl">CLR LCD_EN</text>
+        <text x="560" y="20" class="lbl">LCALL DELAY_&hellip;</text>
+
+        <path d="M 150 28 L 150 222 M 310 28 L 310 222 M 400 28 L 400 222" class="wire" stroke-dasharray="3 4"/>
+
+        <text x="122" y="86" class="tm end">D0&#8211;D7 (P1)</text>
+        <path d="M 132 82 L 150 70 L 720 70" class="wire-a"/>
+        <path d="M 132 82 L 150 94 L 720 94" class="wire-a"/>
+        <text x="230" y="86" class="tmu ctr">byte on P1</text>
+
+        <text x="122" y="126" class="tm end">RS (P3.5)</text>
+        <path d="M 132 134 L 150 134" class="wire-a"/>
+        <rect x="150" y="110" width="570" height="24" rx="2" class="bx-plain"/>
+        <text x="500" y="126" class="tmu ctr">0 = command &#183; 1 = data</text>
+
+        <text x="122" y="170" class="tm end">RW (P3.6)</text>
+        <path d="M 132 166 L 720 166" class="wire"/>
+        <text x="500" y="156" class="tmu ctr">held LOW for the entire program</text>
+
+        <text x="122" y="204" class="tm end">E (P3.7)</text>
+        <path d="M 132 210 L 310 210 L 310 186 L 400 186 L 400 210 L 720 210" class="wire-a"/>
+
+        <path d="M 310 230 L 310 244 M 400 230 L 400 244 M 310 237 L 400 237" class="wire"/>
+        <text x="355" y="260" class="tmu ctr">2 &#215; NOP &#8776; 2 &#181;s (min 450 ns)</text>
+
+        <path d="M 400 268 L 400 282 M 720 268 L 720 282 M 400 275 L 720 275" class="wire"/>
+        <text x="560" y="298" class="tmu ctr">DELAY_50US after data &#183; DELAY_2MS after a command</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;3 &mdash; One write, drawn against time. The address, the byte and RS are all set up before E rises; the high&#8594;low edge is what the controller latches on. Everything after that edge is the firmware counting instead of asking &mdash; which is the whole consequence of tying RW low.</figcaption>
+  </figure>
+      <div class="why"><span class="lab">The trade-off, stated plainly</span>
+      <p>Blind writing costs speed: a full 16-character line takes about 0.8&nbsp;ms of pure waiting. That is
+      invisible to a person, and it buys a driver with no port-direction changes, no read path, and no way to
+      hang if the module never releases the busy flag.</p></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>2 &middot; Initialisation, and why the function set is sent three times</div>
+    <div class="slide-b">
+<pre><code>LCD_INIT:  20 ms delay
+           38H  function set   ; 8-bit, 2 lines, 5x8 font
+           38H  function set   ; sent three times: the controller may
+           38H  function set   ; still be in its 4-bit power-up state
+           0CH  display on, cursor off, blink off
+           06H  entry mode: increment address, no display shift
+           01H  clear display</code></pre>
+      <ul>
+        <li><strong>Three function sets is the datasheet's own reset ritual.</strong> If the supply rose too
+        slowly for the internal power-on reset to fire, the controller can be sitting in 4-bit mode, where it
+        reads each of our bytes as a single nibble. Repeating the command drives it into 8-bit mode from any
+        starting state.</li>
+        <li><strong>Entry mode 06H</strong> auto-increments the address counter, so the whole program can write
+        a string as a run of <code>LCD_WDATA</code> calls with no address arithmetic between characters.</li>
+        <li><strong>Cursor off.</strong> The visible underscore on line&nbsp;1 is a printed <code>'_'</code>
+        character, not the hardware cursor &mdash; so it can be placed deliberately after the text rather than
+        wherever the address counter happens to have stopped.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>3 &middot; Addressing: 80H and C0H</div>
+    <div class="slide-b">
+      <p>A 16&times;2 module is really one 80-byte DDRAM with a split: line&nbsp;1 starts at 00H, line&nbsp;2 at
+      40H, and setting bit&nbsp;7 turns the byte into a <em>set DDRAM address</em> command. Hence the two
+      constants the whole program uses:</p>
+      <div class="tw">
+      <table>
+        <thead><tr><th class="m">EQU</th><th class="m">Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="m">LINE1</td><td class="m">080H</td><td>Set DDRAM address 00H &mdash; home, top left</td></tr>
+          <tr><td class="m">LINE2</td><td class="m">0C0H</td><td>Set DDRAM address 40H &mdash; start of the second row</td></tr>
+          <tr><td class="m">LCD_COLS</td><td class="m">16</td><td>Columns actually visible; addresses past column 16 exist but are off-screen</td></tr>
+          <tr><td class="m">EQ_WIN</td><td class="m">15</td><td>Characters of the equation shown, leaving one column for the <code>'_'</code> cursor</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Nothing in the program ever uses a DDRAM address other than these two. Every screen is drawn by
+      seeking to the start of a line and writing exactly sixteen characters &mdash; which is what makes leftover
+      text from a previous screen impossible.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>4 &middot; The two-buffer model &mdash; the core of the display design</div>
+    <div class="slide-b">
+      <p>The LCD is treated as a dumb window onto two RAM buffers. Nothing on screen is ever recomputed; it is
+      re-rendered from the buffer that owns it.</p>
+      <div class="tw">
+      <table>
+        <thead><tr><th>Buffer</th><th class="m">RAM</th><th>Owns</th><th>Rendered by</th></tr></thead>
+        <tbody>
+          <tr><td><strong>EQ_BUF</strong></td><td class="m">44H&ndash;57H<br>20 B</td>
+            <td>Line&nbsp;1 &mdash; the equation as it is typed</td>
+            <td><code>SHOW_EQUATION</code> &mdash; shows the <em>last</em> 15 characters plus a cursor, so a long
+            sum scrolls itself while you type</td></tr>
+          <tr><td><strong>OUT_BUF</strong></td><td class="m">58H&ndash;77H<br>32 B</td>
+            <td>Line&nbsp;2 &mdash; the answer, or an error message</td>
+            <td><code>RENDER_OUT</code> &mdash; shows 16 characters starting at <code>VIEW_POS</code>, padding
+            with spaces past the end</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul>
+        <li><strong>Why two buffers and not one screen image?</strong> The two lines behave differently.
+        Line&nbsp;1 always tracks the end of the text; line&nbsp;2 has a window the user can move. A single
+        32-byte screen image could express neither.</li>
+        <li><strong>Why 32 bytes for the answer?</strong> The worst case is binary: <code>b</code> plus sixteen
+        digits. Decimal needs six, hexadecimal five. 32 leaves headroom and still fits under the RAM ceiling.</li>
+        <li><strong>Everything stays in the lower 128 bytes (00H&ndash;7FH)</strong> &mdash; the model taught in the
+        lecture notes &mdash; so no 8052-only upper-RAM indirect addressing appears anywhere in the program.</li>
+      </ul>
+<pre><code>00H..07H  register bank 0        20H       eight bit flags (bit addressable)
+08H..1FH  stack, SP starts 07H   21H..43H  scalar variables
+44H..57H  EQ_BUF   (line 1)      58H..77H  OUT_BUF  (line 2)
+78H..7CH  DIGBUF   (scratch)     7DH       PW_TRIES (0..3 wrong tries)
+7EH       PW_STATE               7FH       PW_MIRROR = NOT PW_STATE</code></pre>
+      <p>Every byte of the lower 128 is accounted for above. 78H..7CH does double duty: it is the decimal
+      conversion scratch, and it is also where <code>EQ_PARK</code> hides the equation while the lock screen
+      borrows <code>EQ_BUF</code> &mdash; five bytes either way, which is why the two can share.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>5 &middot; Strings in ROM, and the padding rule</div>
+    <div class="slide-b">
+      <p>Fixed text is stored zero-terminated in code memory and read with <code>MOVC A,@A+DPTR</code>.
+      <code>SHOW_LINE1</code> and <code>SHOW_LINE2</code> seek to the line, print until the terminator, then
+      <em>pad the rest of the sixteen columns with spaces</em>:</p>
+<pre><code>SHOW_TEXT:  MOV R2,#LCD_COLS
+ST_NEXT:    CLR A
+            MOVC A,@A+DPTR     ; fetch next character
+            JZ ST_PAD          ; terminator: blank the rest of the line
+            LCALL LCD_WDATA
+            INC DPTR
+            DJNZ R2,ST_NEXT
+            RET
+ST_PAD:     MOV A,#' '
+            LCALL LCD_WDATA
+            DJNZ R2,ST_PAD
+            RET</code></pre>
+      <p>That single <code>ST_PAD</code> loop is why the program almost never issues a <em>clear display</em>:
+      a 2&nbsp;ms command is replaced by writing spaces we would have had to skip past anyway. Writing a short
+      message over a longer one can never leave a tail behind.</p>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>6 &middot; Custom characters, and the one constant that differs between the two builds</div>
+    <div class="slide-b">
+      <ul>
+        <li><strong>The HD44780 holds eight user-defined characters in CGRAM</strong>, and the datasheet gives
+        them <em>two</em> character codes each: <code>00H&ndash;07H</code> and <code>08H&ndash;0FH</code> are the
+        same eight slots seen twice, because the controller ignores bit&nbsp;3 when the top four bits are zero.</li>
+        <li><strong>The hardware build uses 08H&ndash;0FH.</strong> That is the choice in
+        <code>combined_calculator.asm</code> &mdash; <code>CH_SQRT EQU 008H</code> through
+        <code>CH_HEART EQU 00FH</code> &mdash; and the reason is the string terminator. Every fixed message in
+        this program is zero-terminated and printed by <code>SHOW_TEXT</code>, so a glyph numbered
+        <code>00H</code> would silently cut its own string in half. Using the upper window means all eight
+        custom characters, the smiling face and the heart included, can be embedded straight into a
+        <code>DB</code> string.</li>
+        <li><strong>The simulation build uses 00H&ndash;07H, and has to.</strong> MCU&nbsp;8051&nbsp;IDE's LCD
+        model only decodes <code>00H&ndash;07H</code>; anything printed as <code>08H&ndash;0FH</code> comes out
+        blank there &mdash; no root sign, no superscript two, no faces on the splash screen. The simulation
+        screenshots are a graded deliverable, so <code>simulation_output.asm</code> renumbers the eight
+        constants into the lower window.</li>
+        <li><strong>What that renumbering costs, and how it is paid.</strong> In the lower window one slot must
+        take code&nbsp;<code>00H</code>, so it goes to the one glyph that never appears inside a string &mdash;
+        the shortest bar of the loading animation (<code>CH_BAR1 EQU 000H</code>), which <code>JOKE_DEMO</code>
+        fetches by index from <code>BARTAB</code> and writes with <code>LCD_WDATA</code> directly. The eight
+        rows of <code>CG_DATA</code> are the same eight patterns in both builds, but <em>not</em> in the same
+        order: <code>LCD_CGRAM</code> loads slot&nbsp;<em>n</em> from the <em>n</em>th row of the table, so
+        moving <code>CH_BAR1</code> to code&nbsp;<code>00H</code> also moves its pixel row to the top and
+        pushes the root sign and the superscript two down one place each. Rows 3 to 7 are untouched, and not
+        one pixel value changes.</li>
+      </ul>
+      <div class="tw">
+      <table>
+        <thead><tr><th>Glyph</th><th class="m">Hardware build<br>combined_calculator.asm</th><th class="m">Simulation build<br>simulation_output.asm</th><th>Appears inside a string?</th></tr></thead>
+        <tbody>
+          <tr><td>Square root</td><td class="m">CH_SQRT = 008H</td><td class="m">001H</td><td>yes &mdash; <code>SYM_SQRT</code>, A&nbsp;menu</td></tr>
+          <tr><td>Superscript two</td><td class="m">CH_SQ2 = 009H</td><td class="m">002H</td><td>yes &mdash; A&nbsp;menu</td></tr>
+          <tr><td>Bar, 1 row</td><td class="m">CH_BAR1 = 00AH</td><td class="m">000H</td><td>no &mdash; written by index only</td></tr>
+          <tr><td>Bar, 3 rows</td><td class="m">CH_BAR3 = 00BH</td><td class="m">003H</td><td>no</td></tr>
+          <tr><td>Bar, 5 rows</td><td class="m">CH_BAR5 = 00CH</td><td class="m">004H</td><td>no</td></tr>
+          <tr><td>Bar, 7 rows</td><td class="m">CH_BAR7 = 00DH</td><td class="m">005H</td><td>no</td></tr>
+          <tr><td>Smiling face</td><td class="m">CH_SMILE = 00EH</td><td class="m">006H</td><td>yes &mdash; home screen</td></tr>
+          <tr><td>Heart</td><td class="m">CH_HEART = 00FH</td><td class="m">007H</td><td>yes &mdash; home screen</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="why"><span class="lab">A general lesson worth one sentence on the slide</span>
+      <p>A simulator is a model, not the part. The two disagreed here, so rather than crippling the board to
+      match the tool, the eight glyph codes were isolated into one block of <code>EQU</code>s. Everything the
+      two builds differ in is a constant or a delay &mdash; these eight codes, the seven timing constants in
+      &sect;7, and the four delay routines the simulation build stubs out to a bare <code>RET</code>. Not one
+      line of display logic differs, which is what makes a screenshot from the simulator evidence about the
+      board.</p></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>7 &middot; Register discipline and call depth</div>
+    <div class="slide-b">
+      <ul>
+        <li><strong>The delays own R5, R6 and R7 &mdash; but not equally, and that is the useful part.</strong>
+        <code>DELAY_MS</code> destroys all three; <code>DELAY_2MS</code> touches only R6 and R7, and
+        <code>DELAY_50US</code> only R7. <code>LCD_WCMD</code> and <code>LCD_WDATA</code> call those last two
+        and never <code>DELAY_MS</code>, so <strong>R5 survives an LCD write</strong> &mdash; which is why
+        <code>SHOW_EQUATION</code> can load its trailing character into R5 in its very first instruction and
+        still have it sixteen writes later. Only a value that must outlive an <code>LCALL DELAY_MS</code> has
+        to be parked in R0&ndash;R4.</li>
+        <li><strong>Only register bank 0 is used</strong>, so the stack growing upward from 08H can never
+        collide with banks 1&ndash;3.</li>
+        <li><strong>Only @R0 and @R1</strong> serve as pointers &mdash; the 8051 has no other indirect registers.</li>
+        <li><strong>LCALL everywhere, never ACALL.</strong> ACALL is one byte shorter but can only reach inside
+        a single 2&nbsp;kB page, and this program assembles to <strong>5171 bytes, the last opcode byte at
+        1432H</strong>
+        &mdash; two and a half pages &mdash; so ACALL would have broken silently as the code grew. That still leaves
+        about a third of the 8&nbsp;kB ROM free, so the extra byte per call costs nothing that matters.</li>
+        <li><strong>The build switch is seven constants, not one.</strong> Everything that differs between
+        <code>combined_calculator.asm</code> and <code>simulation_output.asm</code>, apart from the eight glyph
+        codes of &sect;6, is in the table below &mdash; plus <code>DELAY_50US</code>, <code>DELAY_2MS</code>,
+        <code>DELAY_MS</code> and <code>DELAY_500MS</code>, which the simulation build reduces to a bare
+        <code>RET</code> so that a four-second splash does not cost minutes of wall-clock time.</li>
+      </ul>
+      <div class="tw">
+      <table>
+        <thead><tr><th class="m">Constant</th><th class="m">Hardware</th><th class="m">Simulation</th><th>What it controls, and why it has to move</th></tr></thead>
+        <tbody>
+          <tr><td class="m">MS_LOOPS</td><td class="m">20</td><td class="m">1</td>
+            <td>the inner count of <code>DELAY_MS</code> &mdash; the one millisecond everything else is built from</td></tr>
+          <tr><td class="m">US50_LOOPS</td><td class="m">23</td><td class="m">1</td>
+            <td>the 50&nbsp;&micro;s after every data byte</td></tr>
+          <tr><td class="m">MS2_LOOPS</td><td class="m">40</td><td class="m">1</td>
+            <td>the 2&nbsp;ms after every command byte</td></tr>
+          <tr><td class="m">SPLASH_TIME</td><td class="m">8</td><td class="m">1</td>
+            <td>half-second units the home screen is held &mdash; 4&nbsp;s on the board</td></tr>
+          <tr><td class="m">PW_LOCK_SECS</td><td class="m">5</td><td class="m">2</td>
+            <td>the cooling-off wait after three wrong passwords</td></tr>
+          <tr><td class="m">IDLE_LIMIT_H:L</td><td class="m">2710H</td><td class="m">0400H</td>
+            <td>scan-loop passes before power-save: 10&nbsp;000 (about 10&nbsp;s) against 1024, so the screen
+            is reachable inside a screenshot session</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="why"><span class="lab">Say this if asked whether the simulation proves anything</span>
+      <p>It proves the logic, not the timing &mdash; and it is honest about which. Every difference above is a
+      loop count or a stubbed delay; no branch, no buffer and no LCD command differs, so a screenshot showing
+      the right characters in the right places is evidence about the board. A screenshot could never have been
+      evidence that the 450&nbsp;ns enable pulse is long enough, and it is not offered as such.</p></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <div class="slide-h"><span class="dot"></span>8 &middot; Where the display code actually sits in ROM</div>
+    <div class="slide-b">
+      <p>Taken from the symbol table of <code>combined_calculator.lst</code>, so every address can be
+      checked against the listing during Q&amp;A. It is also the evidence for the ACALL argument in
+      &sect;7 &mdash; the program crosses the 0800H and 1000H page boundaries, which is exactly where a
+      2&nbsp;kB-limited ACALL would have started jumping to the wrong place.</p>
+      <div class="tw">
+      <table>
+        <thead><tr><th class="m">Address</th><th class="m">Symbol</th><th>What lives there</th><th class="m">Here</th></tr></thead>
+        <tbody>
+          <tr><td class="m">0030H</td><td class="m">MAIN</td><td>power-up, port and LCD bring-up, the key loop</td><td class="m">Fig 4</td></tr>
+          <tr><td class="m">02C6H</td><td class="m">PW_LOCK</td><td>lock screen and the wrong-password lockout</td><td class="m">c.7</td></tr>
+          <tr><td class="m">067CH</td><td class="m">MENU_SCROLL</td><td>the one scrolling engine behind the A, B and C menus</td><td class="m">c.6</td></tr>
+          <tr><td class="m">06DEH</td><td class="m">RENDER_SCROLL</td><td>the same window, but fetching from ROM with MOVC</td><td class="m">c.6</td></tr>
+          <tr><td class="m">08D9H</td><td class="m">EVALUATE</td><td>the arithmetic and logic itself (Topic&nbsp;1)</td><td class="m">&mdash;</td></tr>
+          <tr><td class="m">0BDDH</td><td class="m">BUILD_ANS_TEXT</td><td>the answer into OUT_BUF as DEC, HEX or BIN</td><td class="m">c.5</td></tr>
+          <tr><td class="m">0C58H</td><td class="m">RENDER_OUT</td><td>16 characters of OUT_BUF from VIEW_POS onto line 2</td><td class="m">c.3, c.4</td></tr>
+          <tr><td class="m">0C7CH</td><td class="m">SCROLL_VIEW</td><td>the dispatcher: fits, manual, or automatic</td><td class="m">c.3, c.4</td></tr>
+          <tr><td class="m">0C8DH</td><td class="m">AUTO_VIEW</td><td>the window steps itself, ~250&nbsp;ms a step</td><td class="m">c.3</td></tr>
+          <tr><td class="m">0CB5H</td><td class="m">MANUAL_VIEW</td><td>the window steps on * and D</td><td class="m">c.4</td></tr>
+          <tr><td class="m">0D78H</td><td class="m">SHOW_EQUATION</td><td>line 1, the last 15 characters typed plus a cursor</td><td class="m">b.4</td></tr>
+          <tr><td class="m">0DC3H</td><td class="m">SHOW_SLEEP</td><td>the power-save screen</td><td class="m">c.7</td></tr>
+          <tr><td class="m">0DDAH</td><td class="m">SPLASH</td><td>the home screen, held four seconds</td><td class="m">c.7</td></tr>
+          <tr><td class="m">0E12H</td><td class="m">SHOW_TEXT</td><td>print until the terminator, then pad to 16 columns</td><td class="m">Fig 5</td></tr>
+          <tr><td class="m">0E27H</td><td class="m">STRING_DEMO</td><td>the one-line / two-line string screen</td><td class="m">c.1</td></tr>
+          <tr><td class="m">0E93H</td><td class="m">JOKE_DEMO</td><td>the animated loading bar and the reveal</td><td class="m">c.2</td></tr>
+          <tr><td class="m">0F06H</td><td class="m">GET_KEY</td><td>blocking key read, and the idle counter with it</td><td class="m">c.7</td></tr>
+          <tr><td class="m">0F8DH</td><td class="m">SCAN_ONCE</td><td>one non-blocking pass over the 4&times;4 matrix</td><td class="m">c.3</td></tr>
+          <tr><td class="m">0FD3H</td><td class="m">LCD_INIT</td><td>20&nbsp;ms, 38H&times;3, 0CH, 06H, 01H</td><td class="m">b.4</td></tr>
+          <tr><td class="m">0FF7H</td><td class="m">LCD_CGRAM</td><td>the 64 pixel bytes into character generator RAM</td><td class="m">c.2</td></tr>
+          <tr><td class="m">100FH</td><td class="m">LCD_WCMD</td><td>one command byte, then 2&nbsp;ms</td><td class="m">Fig 3</td></tr>
+          <tr><td class="m">101FH</td><td class="m">LCD_WDATA</td><td>one data byte, then 50&nbsp;&micro;s</td><td class="m">Fig 3</td></tr>
+          <tr><td class="m">105BH</td><td class="m">KEYMAP</td><td>16 bytes, row-major: 123A / 456B / 789C / *0#D</td><td class="m">Fig 2</td></tr>
+          <tr><td class="m">107FH</td><td class="m">CG_DATA</td><td>64 bytes &mdash; the eight custom characters</td><td class="m">Fig 8</td></tr>
+          <tr><td class="m">1432H</td><td class="m">&mdash;</td><td>the last byte of the program; 0BCDH &mdash; 3021 bytes &mdash; of the 8&nbsp;kB left</td><td class="m">&sect;7</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="b5">
+  <h3><span class="num">b.5</span>Program flowchart</h3>
+  <p class="sub">Three levels: what happens from power-up, how a single byte reaches the controller, and how a
+  finished answer is laid out.</p>
+
+  <figure>
+    <div class="fig-box">
+      <svg id="dia-boot" viewBox="0 0 760 700" role="img" aria-label="Flowchart of power-up and the main display loop">
+        <defs><marker id="arw-boot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="ar"/></marker></defs>
+        <rect x="290" y="14" width="180" height="34" rx="17" class="bx-alt"/>
+        <text x="380" y="36" class="t ctr">POWER ON / RESET</text>
+        <path d="M 380 48 L 380 72" class="flow"/>
+
+        <rect x="270" y="74" width="220" height="46" rx="3" class="bx"/>
+        <text x="380" y="93" class="t ctr">PORT_INIT, then SETB P3.3 (blue)</text>
+        <text x="380" y="110" class="tmu ctr">P1=00H  P2=FFH  P3=00H</text>
+        <path d="M 380 120 L 380 144" class="flow"/>
+
+        <rect x="270" y="146" width="220" height="46" rx="3" class="bx"/>
+        <text x="380" y="165" class="t ctr">LCD_INIT</text>
+        <text x="380" y="182" class="tmu ctr">20 ms, 38H &#215;3, 0CH, 06H, 01H</text>
+        <path d="M 380 192 L 380 216" class="flow"/>
+
+        <rect x="270" y="218" width="220" height="46" rx="3" class="bx"/>
+        <text x="380" y="237" class="t ctr">LCD_CGRAM</text>
+        <text x="380" y="254" class="tmu ctr">64 bytes &#8594; 8 custom characters</text>
+        <path d="M 380 264 L 380 288" class="flow"/>
+
+        <rect x="270" y="290" width="220" height="46" rx="3" class="bx"/>
+        <text x="380" y="309" class="t ctr">SPLASH</text>
+        <text x="380" y="326" class="tmu ctr">home screen, held 4 s</text>
+        <path d="M 380 336 L 380 360" class="flow"/>
+
+        <path d="M 380 362 L 490 396 L 380 430 L 270 396 z" class="bx-alt"/>
+        <text x="380" y="392" class="t ctr">Password</text>
+        <text x="380" y="409" class="t ctr">enabled?</text>
+        <path d="M 270 396 L 170 396 L 170 508" class="flow"/>
+        <text x="258" y="388" class="lbl end">no</text>
+        <path d="M 490 396 L 590 396 L 590 450" class="flow"/>
+        <text x="502" y="388" class="lbl">yes</text>
+
+        <rect x="500" y="452" width="180" height="40" rx="3" class="bx"/>
+        <text x="590" y="477" class="t ctr">PW_LOCK screen</text>
+        <path d="M 590 492 L 590 512 L 494 512" class="flow"/>
+        <path d="M 170 508 L 170 512 L 266 512" class="flow"/>
+
+        <rect x="270" y="512" width="220" height="46" rx="3" class="bx"/>
+        <text x="380" y="531" class="t ctr">FRESH_SCREEN</text>
+        <text x="380" y="548" class="tmu ctr">equation on line 1, line 2 blank</text>
+        <path d="M 380 558 L 380 582" class="flow"/>
+
+        <rect x="240" y="584" width="280" height="80" rx="3" class="bx"/>
+        <text x="380" y="606" class="tt ctr">MAIN_LOOP</text>
+        <text x="380" y="626" class="tmu ctr">GET_KEY &#8594; digit / operator / menu key</text>
+        <text x="380" y="644" class="tmu ctr">EQ_APPEND &#8594; SHOW_EQUATION</text>
+        <path d="M 240 624 L 190 624 L 190 686 L 380 686 L 380 668" class="flow"/>
+        <text x="196" y="678" class="lbl">redraw on every key</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;4 &mdash; Power-up to the entry screen. Everything the display needs is configured
+    before the first character is ever printed.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-box">
+      <svg id="dia-write" viewBox="0 0 780 400" role="img" aria-label="Flowchart of one LCD write and of the SHOW_TEXT string loop">
+        <defs><marker id="arw-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="ar"/></marker></defs>
+        <text x="180" y="18" class="tt ctr">One byte to the controller</text>
+        <rect x="90" y="30" width="180" height="30" rx="15" class="bx-alt"/>
+        <text x="180" y="50" class="t ctr">byte in A</text>
+        <path d="M 180 60 L 180 84" class="flow"/>
+        <rect x="80" y="86" width="200" height="32" rx="3" class="bx"/>
+        <text x="180" y="107" class="tm ctr">MOV P1,A</text>
+        <path d="M 180 118 L 180 138" class="flow"/>
+        <rect x="80" y="140" width="200" height="46" rx="3" class="bx"/>
+        <text x="180" y="159" class="tm ctr">RS = 0 command / 1 data</text>
+        <text x="180" y="177" class="tm ctr">RW = 0</text>
+        <path d="M 180 186 L 180 206" class="flow"/>
+        <rect x="80" y="208" width="200" height="46" rx="3" class="bx"/>
+        <text x="180" y="227" class="tm ctr">E = 1, NOP, NOP, E = 0</text>
+        <text x="180" y="245" class="tmu ctr">the high&#8594;low edge latches the byte</text>
+        <path d="M 180 254 L 180 274" class="flow"/>
+        <path d="M 180 276 L 285 306 L 180 336 L 75 306 z" class="bx-alt"/>
+        <text x="180" y="302" class="t ctr">was it a</text>
+        <text x="180" y="319" class="t ctr">command?</text>
+        <path d="M 285 306 L 322 306 L 322 368 L 234 368" class="flow"/>
+        <text x="298" y="298" class="lbl">yes</text>
+        <text x="328" y="342" class="tmu">wait 2 ms</text>
+        <path d="M 75 306 L 38 306 L 38 368 L 126 368" class="flow"/>
+        <text x="66" y="298" class="lbl end">no</text>
+        <text x="44" y="342" class="tmu">wait 50 &#181;s</text>
+        <rect x="130" y="352" width="100" height="32" rx="16" class="bx-alt"/>
+        <text x="180" y="373" class="t ctr">RET</text>
+
+        <text x="580" y="18" class="tt ctr">One line of text</text>
+        <rect x="490" y="30" width="180" height="30" rx="15" class="bx-alt"/>
+        <text x="580" y="50" class="t ctr">DPTR = string</text>
+        <path d="M 580 60 L 580 84" class="flow"/>
+        <rect x="480" y="86" width="200" height="46" rx="3" class="bx"/>
+        <text x="580" y="105" class="tm ctr">WCMD 80H or C0H</text>
+        <text x="580" y="123" class="tmu ctr">seek to the start of the line</text>
+        <path d="M 580 132 L 580 152" class="flow"/>
+        <rect x="480" y="154" width="200" height="32" rx="3" class="bx"/>
+        <text x="580" y="175" class="tm ctr">R2 = 16 columns left</text>
+        <path d="M 580 186 L 580 206" class="flow"/>
+        <path d="M 580 208 L 685 238 L 580 268 L 475 238 z" class="bx-alt"/>
+        <text x="580" y="234" class="t ctr">next byte</text>
+        <text x="580" y="251" class="t ctr">= 0 ?</text>
+        <path d="M 475 238 L 420 238 L 420 300 L 476 300" class="flow"/>
+        <text x="464" y="230" class="lbl end">no</text>
+        <rect x="480" y="284" width="200" height="32" rx="3" class="bx"/>
+        <text x="580" y="305" class="tm ctr">WDATA, INC DPTR, DJNZ</text>
+        <path d="M 680 300 L 726 300 L 726 200 L 630 200 L 630 220" class="flow"/>
+        <path d="M 685 238 L 745 238 L 745 350 L 684 350" class="flow"/>
+        <text x="698" y="230" class="lbl">yes</text>
+        <rect x="480" y="334" width="200" height="32" rx="3" class="bx"/>
+        <text x="580" y="355" class="tm ctr">pad the rest with spaces</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;5 &mdash; Left: <code>LCD_WCMD</code> and <code>LCD_WDATA</code>, identical except for
+    RS and the length of the wait. Right: <code>SHOW_TEXT</code>, which always leaves exactly sixteen columns
+    written.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-box">
+      <svg id="dia-result" viewBox="0 0 780 480" role="img" aria-label="Flowchart of how a finished answer is laid out across one or two lines">
+        <defs><marker id="arw-result" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="ar"/></marker></defs>
+        <rect x="300" y="14" width="180" height="34" rx="17" class="bx-alt"/>
+        <text x="390" y="36" class="t ctr">RESULT_EXIT</text>
+        <path d="M 390 48 L 390 70" class="flow"/>
+        <rect x="270" y="72" width="240" height="44" rx="3" class="bx"/>
+        <text x="390" y="91" class="t ctr">store answer, set F_ANS</text>
+        <text x="390" y="108" class="tmu ctr">sign kept separately in F_ANSNEG</text>
+        <path d="M 390 116 L 390 136" class="flow"/>
+
+        <path d="M 390 138 L 522 174 L 390 210 L 258 174 z" class="bx-alt"/>
+        <text x="390" y="170" class="t ctr">LINE_MODE = 1</text>
+        <text x="390" y="187" class="t ctr">and base = DEC ?</text>
+
+        <path d="M 258 174 L 150 174 L 150 246" class="flow"/>
+        <text x="246" y="166" class="lbl end">no</text>
+        <path d="M 522 174 L 632 174 L 632 246" class="flow"/>
+        <text x="534" y="166" class="lbl">yes</text>
+
+        <rect x="532" y="248" width="200" height="62" rx="3" class="bx"/>
+        <text x="632" y="270" class="t ctr">EQ_APPEND_ANS</text>
+        <text x="632" y="288" class="tmu ctr">line 1 becomes  1 + 1 = 2</text>
+        <text x="632" y="304" class="tmu ctr">line 2 stays blank</text>
+        <path d="M 532 290 L 252 290" class="flow" stroke-dasharray="4 4"/>
+        <text x="416" y="284" class="tmu ctr">does not fit on 16 columns &#8594; use line 2</text>
+
+        <rect x="50" y="248" width="200" height="62" rx="3" class="bx"/>
+        <text x="150" y="270" class="t ctr">BUILD_ANS_TEXT</text>
+        <text x="150" y="288" class="tmu ctr">DEC / HEX / BIN into OUT_BUF</text>
+        <text x="150" y="304" class="tmu ctr">two&#8217;s complement if negative</text>
+        <path d="M 150 310 L 150 336" class="flow"/>
+        <rect x="50" y="338" width="200" height="46" rx="3" class="bx"/>
+        <text x="150" y="357" class="t ctr">CALC_SCRMAX</text>
+        <text x="150" y="374" class="tmu ctr">SCR_MAX = OUT_LEN &#8722; 16</text>
+        <path d="M 150 384 L 150 410" class="flow"/>
+        <rect x="50" y="412" width="200" height="46" rx="3" class="bx"/>
+        <text x="150" y="431" class="t ctr">RENDER_OUT</text>
+        <text x="150" y="448" class="tmu ctr">16 characters from VIEW_POS</text>
+
+        <path d="M 250 435 L 322 435" class="flow"/>
+        <rect x="324" y="412" width="240" height="46" rx="3" class="bx-alt"/>
+        <text x="444" y="431" class="t ctr">SCROLL_VIEW</text>
+        <text x="444" y="448" class="tmu ctr">manual, auto, or nothing if it all fits</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;6 &mdash; <code>RESULT_EXIT</code>. One-line versus two-line layout is not a cosmetic
+    tweak applied at the end; it decides which routine formats the answer at all.</figcaption>
+  </figure>
+
+  <h4>The same answer, three layouts</h4>
+  <div class="lcdwrap">
+    <div class="lcd"><span class="cap">LINE_MODE = 1 &#183; base DEC</span>1 + 1 = 2
+                </div>
+    <div class="lcd"><span class="cap">LINE_MODE = 2</span>1 + 1 =
+2               </div>
+    <div class="lcd"><span class="cap">base BIN &#183; 16-bit</span>18 - 50 =
+b1111111111100000</div>
+  </div>
+</section>
+
+<!-- ============================ PART C ============================ -->
+<div class="part-head"><span class="tag">c</span><h2>Additional functions</h2></div>
+<p class="part-sub">Topic&nbsp;2 asks for a minimum of two additional functions. Seven were built. Each one
+below is given the three headings the brief asks for &mdash; design considerations, schematic diagram, program
+considerations &mdash; and each states honestly whether it cost any hardware at all.</p>
+
+<div class="tw">
+<table>
+  <thead><tr><th>#</th><th>Function</th><th>Brief calls it</th><th>Routine</th><th>Hardware cost</th></tr></thead>
+  <tbody>
+    <tr><td class="m">c.1</td><td>String of symbols on 1 or 2 lines, switched at the controller</td>
+      <td>Listed extra</td><td class="m">STRING_DEMO</td><td>none</td></tr>
+    <tr><td class="m">c.2</td><td>Patterns &mdash; custom glyphs and an animated bar</td>
+      <td>Listed extra</td><td class="m">LCD_CGRAM, JOKE_DEMO</td><td>none</td></tr>
+    <tr><td class="m">c.3</td><td>Auto scrolling</td><td>Listed extra</td><td class="m">AUTO_VIEW</td><td>none</td></tr>
+    <tr><td class="m">c.4</td><td>Manual scrolling</td><td>Listed extra</td><td class="m">MANUAL_VIEW</td><td>none</td></tr>
+    <tr><td class="m">c.5</td><td>Answer shown in decimal, hex or binary</td>
+      <td>Own idea</td><td class="m">BUILD_ANS_TEXT</td><td>none</td></tr>
+    <tr><td class="m">c.6</td><td>Scrolling menu engine shared by all three menus</td>
+      <td>Own idea</td><td class="m">MENU_SCROLL</td><td>none</td></tr>
+    <tr><td class="m">c.7</td><td>Home screen, power-save, lock screen, status LEDs</td>
+      <td>Own idea</td><td class="m">SHOW_SLEEP, PW_LOCK</td><td>4 LEDs + 4 &times; 330 &Omega;</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="why"><span class="lab">The design rule behind that last column</span>
+<p>Six of the seven additional functions were deliberately chosen so that they cost nothing on the breadboard.
+A display feature that needs no new component cannot introduce a new wiring fault, and on a board that has to
+survive being carried to a demonstration that is worth more than the feature itself. The one exception, the
+status LEDs, earns its four components by making the board's state readable when the LCD is showing something
+else.</p></div>
+
+<section id="c1">
+  <h3><span class="num">c.1</span>A string of symbols on two lines</h3>
+  <p class="sub">The brief's basic function is a string on <em>one</em> line; the string on <em>two</em> lines
+  is listed as an additional function. What makes this version additional rather than cosmetic is that the two
+  are a genuine controller reconfiguration, not one screen with a row left blank.</p>
+  <div class="pills"><span class="pill">C then 9 &rarr; one line</span><span class="pill">C then 0 &rarr; two lines</span><span class="pill">STRING_DEMO</span></div>
+
+  <h4>Design considerations</h4>
+  <ul>
+    <li><strong>The easy version would have been a lie.</strong> Writing to line&nbsp;1 and leaving line&nbsp;2
+    blank looks the same in a photograph but the module is still a two-line display. The real distinction is
+    bit&nbsp;N of the <em>function set</em> command: <code>38H</code> is 8-bit / 2 lines, <code>30H</code> is
+    8-bit / 1 line. With N&nbsp;=&nbsp;0 the HD44780 stops multiplexing the bottom row altogether and C0H
+    ceases to be a legal cursor address.</li>
+    <li><strong>The choice had to mean something afterwards.</strong> <code>LINE_MODE</code> does not only pick
+    the demonstration screen &mdash; it picks the layout of every answer from then on (see Figure&nbsp;6). One
+    setting, two visible consequences, so the menu option and its effect can never drift apart.</li>
+    <li><strong>Sixteen columns cannot hold the example.</strong> <code>Example: 1 + 1 = 2</code> is eighteen
+    characters. Cropping it would throw away the answer, which is the whole point of the screen. So the
+    one-line demonstration alternates every second between the sum up to the <code>=</code> (exactly sixteen)
+    and an offer: press&nbsp;D and the same sum is redrawn across two rows with nothing hidden.</li>
+  </ul>
+
+  <div class="lcdwrap">
+    <div class="lcd"><span class="cap">one line, N = 0 &#183; frame A</span>Example: 1 + 1 =</div>
+    <div class="lcd"><span class="cap">one line, N = 0 &#183; frame B</span>Press D: 2 lines</div>
+    <div class="lcd"><span class="cap">two lines, N = 1</span>Example: 1 + 1 =
+2               </div>
+  </div>
+
+  <h4>Schematic diagram</h4>
+  <p><strong>Hardware added: none.</strong> The circuit is Figure&nbsp;2 unchanged; the lines this function actually uses are <strong>D0&ndash;D7 (P1, pins 1&ndash;8)</strong> carrying the function-set byte,
+  with <strong>RS&nbsp;=&nbsp;0</strong> (P3.5, pin&nbsp;15) marking it a command and <strong>E</strong>
+  (P3.7, pin&nbsp;17) strobing it in. <code>30H</code> and <code>38H</code> differ only in bit&nbsp;3 of that
+  one byte, so the entire feature lives inside <code>LCD_WCMD</code> and touches no other wire.</p>
+
+  <figure>
+    <div class="fig-box">
+      <svg viewBox="0 0 700 300" role="img" aria-label="Excerpt of Figure 2: the wires the one-line / two-line string screen actually uses">
+        <rect x="24" y="52" width="150" height="200" rx="3" class="bx"/>
+        <text x="99" y="44" class="tt ctr">AT89S52</text>
+        <rect x="456" y="40" width="214" height="150" rx="3" class="bx"/>
+        <text x="563" y="32" class="tt ctr">16 &#215; 2 LCD &#183; HD44780</text>
+        <path d="M 174 82 L 456 82" class="wire-a" stroke-width="3"/>
+        <text x="166" y="86" class="tm end">1&#8211;8 P1</text>
+        <text x="466" y="86" class="tm">7&#8211;14 D0&#8211;D7</text>
+        <text x="315" y="74" class="tmu ctr">38H = 2 lines &#183; 30H = 1 line</text>
+        <path d="M 174 118 L 456 118" class="wire-a"/>
+        <text x="166" y="122" class="tm end">15 P3.5</text>
+        <text x="466" y="122" class="tm">4 RS</text>
+        <text x="315" y="110" class="tmu ctr">0 &#8212; a function set is a command</text>
+        <path d="M 174 148 L 456 148" class="wire-a"/>
+        <text x="166" y="152" class="tm end">16 P3.6</text>
+        <text x="466" y="152" class="tm">5 RW</text>
+        <text x="315" y="140" class="tmu ctr">held LOW &#8212; the board never reads back</text>
+        <path d="M 174 178 L 456 178" class="wire-a"/>
+        <text x="166" y="182" class="tm end">17 P3.7</text>
+        <text x="466" y="182" class="tm">6 E</text>
+        <text x="315" y="170" class="tmu ctr">high&#8594;low latches the byte</text>
+        <path d="M 174 240 L 456 240" class="wire-a" stroke-width="3"/>
+        <text x="166" y="244" class="tm end">21&#8211;28 P2</text>
+        <rect x="456" y="210" width="214" height="62" rx="3" class="bx"/>
+        <text x="563" y="236" class="t ctr">4 &#215; 4 matrix keypad</text>
+        <text x="315" y="232" class="tmu ctr">SD_WAIT polls it; any key leaves the screen</text>
+        <text x="563" y="256" class="tmu ctr">read by SCAN_ONCE</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;7 &mdash; The wires &sect;c.1 actually moves &mdash; all of them, because the string screen needs the display and the keypad both. The whole feature is bit&nbsp;3 of one byte on D0&ndash;D7, which is why the drawing is Figure&nbsp;2 with nothing added. In Figures&nbsp;10 and 14 the lines a function leaves idle are shown dashed instead.</figcaption>
+  </figure>
+
+  <h4>Program considerations</h4>
+  <ul>
+    <li><strong>A function set is not enough on its own.</strong> It does not touch display on/off or the entry
+    mode, but some modules come back from an N change with them scrambled. <code>SD_RECONFIG</code> therefore
+    always sends the four-command group <code>function set &rarr; 0CH &rarr; 06H &rarr; 01H</code>.</li>
+    <li><strong>CGRAM survives the reconfiguration</strong>, so the custom symbols still print afterwards and do
+    not have to be reloaded.</li>
+    <li><strong>The hold loop uses <code>SCAN_ONCE</code>, not <code>GET_KEY</code>.</strong> This is the subtle
+    one: <code>GET_KEY</code> drops into the power-save screen after ten idle seconds, and the power-save screen
+    writes a second line &mdash; which, in one-line mode, does not exist. Polling the keypad directly avoids
+    calling code that assumes two rows.</li>
+    <li><strong>Two lines are always restored on the way out.</strong> The calculator's own screen is an
+    equation over an answer and needs both rows, so <code>SD_OUT</code> re-sends <code>38H</code>
+    unconditionally, whichever branch was taken.</li>
+  </ul>
+</section>
+
+<section id="c2">
+  <h3><span class="num">c.2</span>Patterns &mdash; custom characters and an animated bar</h3>
+  <div class="pills"><span class="pill">LCD_CGRAM</span><span class="pill">JOKE_DEMO</span><span class="pill">8 glyphs, 64 bytes</span></div>
+
+  <h4>Design considerations</h4>
+  <ul>
+    <li><strong>A character LCD can only show patterns two ways:</strong> arrange the built-in glyphs, or define
+    your own in CGRAM. Only the second is a real pattern, so all eight slots were used.</li>
+    <li><strong>The glyphs were chosen to earn their slots</strong>, not to fill them. Two are notation the
+    calculator genuinely needs and the ROM font does not have &mdash; the square-root sign and superscript two.
+    Two are decoration on the home screen. <strong>Four are one animation:</strong> the same bar at 1, 3, 5 and
+    7 rows tall.</li>
+    <li><strong>Why four bar heights instead of one?</strong> A loading bar that advances a whole cell at a time
+    jumps in sixteen visible steps. Growing the leading cell through four sub-heights before moving on gives
+    64&nbsp;steps and reads as continuous motion &mdash; sub-character animation out of a character display.</li>
+  </ul>
+
+  <figure>
+    <div class="fig-box">
+      <svg viewBox="0 0 700 300" role="img" aria-label="The eight custom characters drawn cell by cell from the 64 bytes of CG_DATA, with the source byte beside every row">
+        <text x="30" y="20" class="lbl">SQUARE ROOT</text>
+        <text x="30" y="34" class="tmu">CH_SQRT = 008H</text>
+        <rect x="30" y="40" width="60" height="96" class="px-off"/>
+        <g class="px-on">
+          <rect x="66" y="40" width="12" height="12"/>
+          <rect x="78" y="40" width="12" height="12"/>
+          <rect x="66" y="52" width="12" height="12"/>
+          <rect x="66" y="64" width="12" height="12"/>
+          <rect x="30" y="76" width="12" height="12"/>
+          <rect x="66" y="76" width="12" height="12"/>
+          <rect x="42" y="88" width="12" height="12"/>
+          <rect x="66" y="88" width="12" height="12"/>
+          <rect x="42" y="100" width="12" height="12"/>
+          <rect x="66" y="100" width="12" height="12"/>
+          <rect x="54" y="112" width="12" height="12"/>
+        </g>
+        <path d="M 42 40 L 42 136 M 54 40 L 54 136 M 66 40 L 66 136 M 78 40 L 78 136 M 30 52 L 90 52 M 30 64 L 90 64 M 30 76 L 90 76 M 30 88 L 90 88 M 30 100 L 90 100 M 30 112 L 90 112 M 30 124 L 90 124" class="px-grid"/>
+        <text x="98" y="48" class="tmu">03H</text>
+        <text x="98" y="60" class="tmu">02H</text>
+        <text x="98" y="72" class="tmu">02H</text>
+        <text x="98" y="84" class="tmu">12H</text>
+        <text x="98" y="96" class="tmu">0AH</text>
+        <text x="98" y="108" class="tmu">0AH</text>
+        <text x="98" y="120" class="tmu">04H</text>
+        <text x="98" y="132" class="tmu">00H</text>
+        <text x="195" y="20" class="lbl">SUPERSCRIPT 2</text>
+        <text x="195" y="34" class="tmu">CH_SQ2 = 009H</text>
+        <rect x="195" y="40" width="60" height="96" class="px-off"/>
+        <g class="px-on">
+          <rect x="195" y="40" width="12" height="12"/>
+          <rect x="207" y="40" width="12" height="12"/>
+          <rect x="219" y="52" width="12" height="12"/>
+          <rect x="207" y="64" width="12" height="12"/>
+          <rect x="195" y="76" width="12" height="12"/>
+          <rect x="207" y="76" width="12" height="12"/>
+          <rect x="219" y="76" width="12" height="12"/>
+        </g>
+        <path d="M 207 40 L 207 136 M 219 40 L 219 136 M 231 40 L 231 136 M 243 40 L 243 136 M 195 52 L 255 52 M 195 64 L 255 64 M 195 76 L 255 76 M 195 88 L 255 88 M 195 100 L 255 100 M 195 112 L 255 112 M 195 124 L 255 124" class="px-grid"/>
+        <text x="263" y="48" class="tmu">18H</text>
+        <text x="263" y="60" class="tmu">04H</text>
+        <text x="263" y="72" class="tmu">08H</text>
+        <text x="263" y="84" class="tmu">1CH</text>
+        <text x="263" y="96" class="tmu">00H</text>
+        <text x="263" y="108" class="tmu">00H</text>
+        <text x="263" y="120" class="tmu">00H</text>
+        <text x="263" y="132" class="tmu">00H</text>
+        <text x="360" y="20" class="lbl">BAR, 1 ROW</text>
+        <text x="360" y="34" class="tmu">CH_BAR1 = 00AH</text>
+        <rect x="360" y="40" width="60" height="96" class="px-off"/>
+        <g class="px-on">
+          <rect x="360" y="124" width="12" height="12"/>
+          <rect x="372" y="124" width="12" height="12"/>
+          <rect x="384" y="124" width="12" height="12"/>
+          <rect x="396" y="124" width="12" height="12"/>
+          <rect x="408" y="124" width="12" height="12"/>
+        </g>
+        <path d="M 372 40 L 372 136 M 384 40 L 384 136 M 396 40 L 396 136 M 408 40 L 408 136 M 360 52 L 420 52 M 360 64 L 420 64 M 360 76 L 420 76 M 360 88 L 420 88 M 360 100 L 420 100 M 360 112 L 420 112 M 360 124 L 420 124" class="px-grid"/>
+        <text x="428" y="48" class="tmu">00H</text>
+        <text x="428" y="60" class="tmu">00H</text>
+        <text x="428" y="72" class="tmu">00H</text>
+        <text x="428" y="84" class="tmu">00H</text>
+        <text x="428" y="96" class="tmu">00H</text>
+        <text x="428" y="108" class="tmu">00H</text>
+        <text x="428" y="120" class="tmu">00H</text>
+        <text x="428" y="132" class="tmu">1FH</text>
+        <text x="525" y="20" class="lbl">BAR, 3 ROWS</text>
+        <text x="525" y="34" class="tmu">CH_BAR3 = 00BH</text>
+        <rect x="525" y="40" width="60" height="96" class="px-off"/>
+        <g class="px-on">
+          <rect x="525" y="100" width="12" height="12"/>
+          <rect x="537" y="100" width="12" height="12"/>
+          <rect x="549" y="100" width="12" height="12"/>
+          <rect x="561" y="100" width="12" height="12"/>
+          <rect x="573" y="100" width="12" height="12"/>
+          <rect x="525" y="112" width="12" height="12"/>
+          <rect x="537" y="112" width="12" height="12"/>
+          <rect x="549" y="112" width="12" height="12"/>
+          <rect x="561" y="112" width="12" height="12"/>
+          <rect x="573" y="112" width="12" height="12"/>
+          <rect x="525" y="124" width="12" height="12"/>
+          <rect x="537" y="124" width="12" height="12"/>
+          <rect x="549" y="124" width="12" height="12"/>
+          <rect x="561" y="124" width="12" height="12"/>
+          <rect x="573" y="124" width="12" height="12"/>
+        </g>
+        <path d="M 537 40 L 537 136 M 549 40 L 549 136 M 561 40 L 561 136 M 573 40 L 573 136 M 525 52 L 585 52 M 525 64 L 585 64 M 525 76 L 585 76 M 525 88 L 585 88 M 525 100 L 585 100 M 525 112 L 585 112 M 525 124 L 585 124" class="px-grid"/>
+        <text x="593" y="48" class="tmu">00H</text>
+        <text x="593" y="60" class="tmu">00H</text>
+        <text x="593" y="72" class="tmu">00H</text>
+        <text x="593" y="84" class="tmu">00H</text>
+        <text x="593" y="96" class="tmu">00H</text>
+        <text x="593" y="108" class="tmu">1FH</text>
+        <text x="593" y="120" class="tmu">1FH</text>
+        <text x="593" y="132" class="tmu">1FH</text>
+        <text x="30" y="172" class="lbl">BAR, 5 ROWS</text>
+        <text x="30" y="186" class="tmu">CH_BAR5 = 00CH</text>
+        <rect x="30" y="192" width="60" height="96" class="px-off"/>
+        <g class="px-on">
+          <rect x="30" y="228" width="12" height="12"/>
+          <rect x="42" y="228" width="12" height="12"/>
+          <rect x="54" y="228" width="12" height="12"/>
+          <rect x="66" y="228" width="12" height="12"/>
+          <rect x="78" y="228" width="12" height="12"/>
+          <rect x="30" y="240" width="12" height="12"/>
+          <rect x="42" y="240" width="12" height="12"/>
+          <rect x="54" y="240" width="12" height="12"/>
+          <rect x="66" y="240" width="12" height="12"/>
+          <rect x="78" y="240" width="12" height="12"/>
+          <rect x="30" y="252" width="12" height="12"/>
+          <rect x="42" y="252" width="12" height="12"/>
+          <rect x="54" y="252" width="12" height="12"/>
+          <rect x="66" y="252" width="12" height="12"/>
+          <rect x="78" y="252" width="12" height="12"/>
+          <rect x="30" y="264" width="12" height="12"/>
+          <rect x="42" y="264" width="12" height="12"/>
+          <rect x="54" y="264" width="12" height="12"/>
+          <rect x="66" y="264" width="12" height="12"/>
+          <rect x="78" y="264" width="12" height="12"/>
+          <rect x="30" y="276" width="12" height="12"/>
+          <rect x="42" y="276" width="12" height="12"/>
+          <rect x="54" y="276" width="12" height="12"/>
+          <rect x="66" y="276" width="12" height="12"/>
+          <rect x="78" y="276" width="12" height="12"/>
+        </g>
+        <path d="M 42 192 L 42 288 M 54 192 L 54 288 M 66 192 L 66 288 M 78 192 L 78 288 M 30 204 L 90 204 M 30 216 L 90 216 M 30 228 L 90 228 M 30 240 L 90 240 M 30 252 L 90 252 M 30 264 L 90 264 M 30 276 L 90 276" class="px-grid"/>
+        <text x="98" y="200" class="tmu">00H</text>
+        <text x="98" y="212" class="tmu">00H</text>
+        <text x="98" y="224" class="tmu">00H</text>
+        <text x="98" y="236" class="tmu">1FH</text>
+        <text x="98" y="248" class="tmu">1FH</text>
+        <text x="98" y="260" class="tmu">1FH</text>
+        <text x="98" y="272" class="tmu">1FH</text>
+        <text x="98" y="284" class="tmu">1FH</text>
+        <text x="195" y="172" class="lbl">BAR, 7 ROWS</text>
+        <text x="195" y="186" class="tmu">CH_BAR7 = 00DH</text>
+        <rect x="195" y="192" width="60" height="96" class="px-off"/>
+        <g class="px-on">
+          <rect x="195" y="204" width="12" height="12"/>
+          <rect x="207" y="204" width="12" height="12"/>
+          <rect x="219" y="204" width="12" height="12"/>
+          <rect x="231" y="204" width="12" height="12"/>
+          <rect x="243" y="204" width="12" height="12"/>
+          <rect x="195" y="216" width="12" height="12"/>
+          <rect x="207" y="216" width="12" height="12"/>
+          <rect x="219" y="216" width="12" height="12"/>
+          <rect x="231" y="216" width="12" height="12"/>
+          <rect x="243" y="216" width="12" height="12"/>
+          <rect x="195" y="228" width="12" height="12"/>
+          <rect x="207" y="228" width="12" height="12"/>
+          <rect x="219" y="228" width="12" height="12"/>
+          <rect x="231" y="228" width="12" height="12"/>
+          <rect x="243" y="228" width="12" height="12"/>
+          <rect x="195" y="240" width="12" height="12"/>
+          <rect x="207" y="240" width="12" height="12"/>
+          <rect x="219" y="240" width="12" height="12"/>
+          <rect x="231" y="240" width="12" height="12"/>
+          <rect x="243" y="240" width="12" height="12"/>
+          <rect x="195" y="252" width="12" height="12"/>
+          <rect x="207" y="252" width="12" height="12"/>
+          <rect x="219" y="252" width="12" height="12"/>
+          <rect x="231" y="252" width="12" height="12"/>
+          <rect x="243" y="252" width="12" height="12"/>
+          <rect x="195" y="264" width="12" height="12"/>
+          <rect x="207" y="264" width="12" height="12"/>
+          <rect x="219" y="264" width="12" height="12"/>
+          <rect x="231" y="264" width="12" height="12"/>
+          <rect x="243" y="264" width="12" height="12"/>
+          <rect x="195" y="276" width="12" height="12"/>
+          <rect x="207" y="276" width="12" height="12"/>
+          <rect x="219" y="276" width="12" height="12"/>
+          <rect x="231" y="276" width="12" height="12"/>
+          <rect x="243" y="276" width="12" height="12"/>
+        </g>
+        <path d="M 207 192 L 207 288 M 219 192 L 219 288 M 231 192 L 231 288 M 243 192 L 243 288 M 195 204 L 255 204 M 195 216 L 255 216 M 195 228 L 255 228 M 195 240 L 255 240 M 195 252 L 255 252 M 195 264 L 255 264 M 195 276 L 255 276" class="px-grid"/>
+        <text x="263" y="200" class="tmu">00H</text>
+        <text x="263" y="212" class="tmu">1FH</text>
+        <text x="263" y="224" class="tmu">1FH</text>
+        <text x="263" y="236" class="tmu">1FH</text>
+        <text x="263" y="248" class="tmu">1FH</text>
+        <text x="263" y="260" class="tmu">1FH</text>
+        <text x="263" y="272" class="tmu">1FH</text>
+        <text x="263" y="284" class="tmu">1FH</text>
+        <text x="360" y="172" class="lbl">SMILING FACE</text>
+        <text x="360" y="186" class="tmu">CH_SMILE = 00EH</text>
+        <rect x="360" y="192" width="60" height="96" class="px-off"/>
+        <g class="px-on">
+          <rect x="372" y="204" width="12" height="12"/>
+          <rect x="396" y="204" width="12" height="12"/>
+          <rect x="372" y="216" width="12" height="12"/>
+          <rect x="396" y="216" width="12" height="12"/>
+          <rect x="360" y="240" width="12" height="12"/>
+          <rect x="408" y="240" width="12" height="12"/>
+          <rect x="372" y="252" width="12" height="12"/>
+          <rect x="384" y="252" width="12" height="12"/>
+          <rect x="396" y="252" width="12" height="12"/>
+        </g>
+        <path d="M 372 192 L 372 288 M 384 192 L 384 288 M 396 192 L 396 288 M 408 192 L 408 288 M 360 204 L 420 204 M 360 216 L 420 216 M 360 228 L 420 228 M 360 240 L 420 240 M 360 252 L 420 252 M 360 264 L 420 264 M 360 276 L 420 276" class="px-grid"/>
+        <text x="428" y="200" class="tmu">00H</text>
+        <text x="428" y="212" class="tmu">0AH</text>
+        <text x="428" y="224" class="tmu">0AH</text>
+        <text x="428" y="236" class="tmu">00H</text>
+        <text x="428" y="248" class="tmu">11H</text>
+        <text x="428" y="260" class="tmu">0EH</text>
+        <text x="428" y="272" class="tmu">00H</text>
+        <text x="428" y="284" class="tmu">00H</text>
+        <text x="525" y="172" class="lbl">HEART</text>
+        <text x="525" y="186" class="tmu">CH_HEART = 00FH</text>
+        <rect x="525" y="192" width="60" height="96" class="px-off"/>
+        <g class="px-on">
+          <rect x="537" y="204" width="12" height="12"/>
+          <rect x="561" y="204" width="12" height="12"/>
+          <rect x="525" y="216" width="12" height="12"/>
+          <rect x="537" y="216" width="12" height="12"/>
+          <rect x="549" y="216" width="12" height="12"/>
+          <rect x="561" y="216" width="12" height="12"/>
+          <rect x="573" y="216" width="12" height="12"/>
+          <rect x="525" y="228" width="12" height="12"/>
+          <rect x="537" y="228" width="12" height="12"/>
+          <rect x="549" y="228" width="12" height="12"/>
+          <rect x="561" y="228" width="12" height="12"/>
+          <rect x="573" y="228" width="12" height="12"/>
+          <rect x="537" y="240" width="12" height="12"/>
+          <rect x="549" y="240" width="12" height="12"/>
+          <rect x="561" y="240" width="12" height="12"/>
+          <rect x="549" y="252" width="12" height="12"/>
+        </g>
+        <path d="M 537 192 L 537 288 M 549 192 L 549 288 M 561 192 L 561 288 M 573 192 L 573 288 M 525 204 L 585 204 M 525 216 L 585 216 M 525 228 L 585 228 M 525 240 L 585 240 M 525 252 L 585 252 M 525 264 L 585 264 M 525 276 L 585 276" class="px-grid"/>
+        <text x="593" y="200" class="tmu">00H</text>
+        <text x="593" y="212" class="tmu">0AH</text>
+        <text x="593" y="224" class="tmu">1FH</text>
+        <text x="593" y="236" class="tmu">1FH</text>
+        <text x="593" y="248" class="tmu">0EH</text>
+        <text x="593" y="260" class="tmu">04H</text>
+        <text x="593" y="272" class="tmu">00H</text>
+        <text x="593" y="284" class="tmu">00H</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;8 &mdash; All eight custom characters, drawn cell by cell straight from the 64 bytes of <code>CG_DATA</code>. The byte beside each row is the source line itself: five bits wide, so bit&nbsp;4 is the leftmost pixel and bits 5&ndash;7 are always zero. Four of the eight slots are the one animation of Figure&nbsp;9.</figcaption>
+  </figure>
+  <figure>
+    <div class="fig-box">
+      <svg viewBox="0 0 720 276" role="img" aria-label="The four bar heights that make the loading bar appear to grow smoothly">
+        <g>
+          <text x="60" y="24" class="lbl ctr">CH_BAR1</text>
+          <text x="200" y="24" class="lbl ctr">CH_BAR3</text>
+          <text x="340" y="24" class="lbl ctr">CH_BAR5</text>
+          <text x="480" y="24" class="lbl ctr">CH_BAR7</text>
+        </g>
+        <g class="bx-plain">
+          <rect x="30" y="34" width="60" height="96"/><rect x="170" y="34" width="60" height="96"/>
+          <rect x="310" y="34" width="60" height="96"/><rect x="450" y="34" width="60" height="96"/>
+        </g>
+        <g fill="var(--accent)">
+          <rect x="30" y="118" width="60" height="12"/>
+          <rect x="170" y="94" width="60" height="36"/>
+          <rect x="310" y="70" width="60" height="60"/>
+          <rect x="450" y="46" width="60" height="84"/>
+        </g>
+        <text x="60" y="150" class="tmu ctr">1 row</text>
+        <text x="200" y="150" class="tmu ctr">3 rows</text>
+        <text x="340" y="150" class="tmu ctr">5 rows</text>
+        <text x="480" y="150" class="tmu ctr">7 rows</text>
+        <text x="600" y="88" class="tmu">CNT2 steps 0&#8594;3</text>
+        <text x="600" y="106" class="tmu">inside one cell,</text>
+        <text x="600" y="124" class="tmu">then CNT1 moves on.</text>
+
+        <text x="30" y="188" class="lbl">MID-ANIMATION, CNT1 = 5, CNT2 = 2</text>
+        <g class="bx-plain">
+          <rect x="30" y="198" width="34" height="44"/><rect x="66" y="198" width="34" height="44"/>
+          <rect x="102" y="198" width="34" height="44"/><rect x="138" y="198" width="34" height="44"/>
+          <rect x="174" y="198" width="34" height="44"/><rect x="210" y="198" width="34" height="44"/>
+          <rect x="246" y="198" width="34" height="44"/><rect x="282" y="198" width="34" height="44"/>
+          <rect x="318" y="198" width="34" height="44"/><rect x="354" y="198" width="34" height="44"/>
+        </g>
+        <g fill="var(--accent)">
+          <rect x="30" y="204" width="34" height="38"/><rect x="66" y="204" width="34" height="38"/>
+          <rect x="102" y="204" width="34" height="38"/><rect x="138" y="204" width="34" height="38"/>
+          <rect x="174" y="204" width="34" height="38"/>
+          <rect x="210" y="216" width="34" height="26"/>
+        </g>
+        <text x="119" y="258" class="tmu ctr">full cells</text>
+        <text x="227" y="258" class="tmu ctr">growing edge</text>
+        <text x="317" y="258" class="tmu ctr">still empty</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;9 &mdash; Four CGRAM slots spent on one animation. <code>CNT1</code> counts whole
+    filled cells, <code>CNT2</code> counts the four sub-heights of the cell still growing.</figcaption>
+  </figure>
+
+  <h4>Schematic diagram</h4>
+  <p><strong>Hardware added: none.</strong> The circuit is Figure&nbsp;2 unchanged; the lines this function actually uses are the same <strong>D0&ndash;D7</strong> and <strong>RS / RW / E</strong> lines
+  as ordinary text. The only difference is which memory inside the module the bytes land in:
+  <code>LCD_CGRAM</code> first sends command <code>40H</code> on D0&ndash;D7 to aim the address counter at
+  character generator RAM instead of display RAM. Nothing outside the HD44780 can tell the difference &mdash;
+  which is exactly why no wire changes.</p>
+
+  <figure>
+    <div class="fig-box">
+      <svg viewBox="0 0 700 300" role="img" aria-label="Excerpt of Figure 2: loading CGRAM uses the same wires as ordinary text, only the destination inside the module changes">
+        <rect x="24" y="52" width="150" height="200" rx="3" class="bx"/>
+        <text x="99" y="44" class="tt ctr">AT89S52</text>
+        <rect x="456" y="40" width="214" height="150" rx="3" class="bx"/>
+        <text x="563" y="32" class="tt ctr">16 &#215; 2 LCD &#183; HD44780</text>
+        <rect x="546" y="62" width="112" height="32" rx="2" class="bx-plain"/>
+        <text x="602" y="82" class="tmu ctr">DDRAM 80 B</text>
+        <rect x="546" y="104" width="112" height="32" rx="2" class="bx-alt"/>
+        <text x="602" y="124" class="tmu ctr">CGRAM 64 B</text>
+        <path d="M 174 82 L 456 82" class="wire-a" stroke-width="3"/>
+        <text x="166" y="86" class="tm end">1&#8211;8 P1</text>
+        <text x="466" y="86" class="tm">7&#8211;14 D0&#8211;D7</text>
+        <text x="315" y="74" class="tmu ctr">40H, then the 64 bytes of CG_DATA</text>
+        <path d="M 174 118 L 456 118" class="wire-a"/>
+        <text x="166" y="122" class="tm end">15 P3.5</text>
+        <text x="466" y="122" class="tm">4 RS</text>
+        <text x="315" y="110" class="tmu ctr">0 for 40H, then 1 for the 64 bytes</text>
+        <path d="M 174 148 L 456 148" class="wire-a"/>
+        <text x="166" y="152" class="tm end">16 P3.6</text>
+        <text x="466" y="152" class="tm">5 RW</text>
+        <text x="315" y="140" class="tmu ctr">held LOW &#8212; the board never reads back</text>
+        <path d="M 174 178 L 456 178" class="wire-a"/>
+        <text x="166" y="182" class="tm end">17 P3.7</text>
+        <text x="466" y="182" class="tm">6 E</text>
+        <text x="315" y="170" class="tmu ctr">high&#8594;low latches the byte</text>
+        <path d="M 174 240 L 456 240" class="wire-off"/>
+        <text x="166" y="244" class="tm end dim">21&#8211;28 P2</text>
+        <rect x="456" y="210" width="214" height="62" rx="3" class="bx-plain"/>
+        <text x="563" y="236" class="t ctr dim">4 &#215; 4 matrix keypad</text>
+        <text x="563" y="256" class="tmu ctr dim">idle in this function</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;10 &mdash; The same eight data lines and the same three control lines as ordinary text. The one command <code>40H</code> is what redirects the bytes into CGRAM instead of DDRAM, and that decision is made entirely inside the module.</figcaption>
+  </figure>
+
+  <h4>Program considerations</h4>
+  <ul>
+    <li><strong>64 bytes, eight characters, eight rows each</strong>, five bits wide &mdash; loaded once at
+    start-up straight after <code>LCD_INIT</code> and never touched again:
+    <code>MOV A,#CMD_CGRAM &rarr; MOVC loop &rarr; MOV A,#LINE1</code>. That last command matters: without
+    seeking back to DDRAM, the first ordinary character printed would land in CGRAM.</li>
+    <li><strong>No custom glyph may collide with the string terminator.</strong> The hardware build sidesteps
+    that entirely by numbering the eight slots <code>08H&ndash;0FH</code>, so the heart and the smiling face can
+    sit inside a <code>DB</code> string &mdash; <code>MSG_HOME1</code> and <code>MSG_HOME2</code> do exactly
+    that. The simulation build has to use <code>00H&ndash;07H</code>, and there code&nbsp;00H is given to
+    <code>CH_BAR1</code>, the one glyph the program only ever writes by index. See b.4&nbsp;&sect;6 for the
+    full mapping.</li>
+    <li><strong>The bar is drawn by comparison, not by a lookup of the whole row.</strong> For each of the
+    sixteen cells, the cell index is compared with <code>CNT1</code>: below it, print the full bar; equal to
+    it, index <code>BARTAB</code> with <code>CNT2</code>; above it, print a space. Sixteen blocks, four
+    sub-steps each, and the whole sixteen-cell row redrawn for every sub-step at 30&nbsp;ms a frame &mdash;
+    roughly two seconds of animation, with no frame buffer at all.</li>
+  </ul>
+</section>
+
+<section id="c3">
+  <h3><span class="num">c.3</span>Auto scrolling</h3>
+  <div class="pills"><span class="pill">AUTO_VIEW</span><span class="pill">C then 2</span><span class="pill">~250 ms per step</span></div>
+
+  <h4>Design considerations</h4>
+  <ul>
+    <li><strong>The problem is real, not invented.</strong> A 16-bit answer in binary is
+    <code>b1111111111100000</code> &mdash; seventeen characters on a sixteen-column line. Text longer than the
+    screen has to be reachable somehow.</li>
+    <li><strong>The HD44780's own <em>display shift</em> command was rejected.</strong> It shifts both rows
+    together, so the equation on line&nbsp;1 would march off the screen alongside the answer. Scrolling a
+    software window over a RAM buffer moves one line and leaves the other alone.</li>
+    <li><strong>Scrolling cannot be switched off</strong>, only handed to a different driver. There is no
+    honest "off" setting for text that does not fit, so the C menu offers manual or automatic and nothing else.</li>
+    <li><strong>It must never trap the user.</strong> The keypad is polled between every step, so the first key
+    press stops the scroll &mdash; and that key is kept, not swallowed.</li>
+  </ul>
+
+  <h4>Schematic diagram</h4>
+  <p><strong>Hardware added: none.</strong> The circuit is Figure&nbsp;2 unchanged; the lines this function actually uses are <strong>D0&ndash;D7</strong> plus <strong>RS&nbsp;=&nbsp;1</strong> for the
+  sixteen characters, preceded by one <strong>RS&nbsp;=&nbsp;0</strong> command byte <code>C0H</code> to seek
+  line&nbsp;2. Scrolling changes <em>which</em> sixteen bytes of <code>OUT_BUF</code> are sent, never how they
+  are sent, so the wiring cannot tell a scrolled frame from a static one.</p>
+
+  <figure>
+    <div class="fig-box">
+      <svg viewBox="0 0 700 300" role="img" aria-label="Excerpt of Figure 2: auto scrolling drives the LCD outward and polls the keypad inward">
+        <rect x="24" y="52" width="150" height="200" rx="3" class="bx"/>
+        <text x="99" y="44" class="tt ctr">AT89S52</text>
+        <rect x="456" y="40" width="214" height="150" rx="3" class="bx"/>
+        <text x="563" y="32" class="tt ctr">16 &#215; 2 LCD &#183; HD44780</text>
+        <path d="M 174 82 L 456 82" class="wire-a" stroke-width="3"/>
+        <text x="166" y="86" class="tm end">1&#8211;8 P1</text>
+        <text x="466" y="86" class="tm">7&#8211;14 D0&#8211;D7</text>
+        <text x="315" y="74" class="tmu ctr">C0H, then 16 bytes of OUT_BUF</text>
+        <path d="M 174 118 L 456 118" class="wire-a"/>
+        <text x="166" y="122" class="tm end">15 P3.5</text>
+        <text x="466" y="122" class="tm">4 RS</text>
+        <text x="315" y="110" class="tmu ctr">0 for C0H, then 1 for the 16 characters</text>
+        <path d="M 174 148 L 456 148" class="wire-a"/>
+        <text x="166" y="152" class="tm end">16 P3.6</text>
+        <text x="466" y="152" class="tm">5 RW</text>
+        <text x="315" y="140" class="tmu ctr">held LOW &#8212; the board never reads back</text>
+        <path d="M 174 178 L 456 178" class="wire-a"/>
+        <text x="166" y="182" class="tm end">17 P3.7</text>
+        <text x="466" y="182" class="tm">6 E</text>
+        <text x="315" y="170" class="tmu ctr">high&#8594;low latches the byte</text>
+        <path d="M 174 240 L 456 240" class="wire-a" stroke-width="3"/>
+        <text x="166" y="244" class="tm end">21&#8211;28 P2</text>
+        <rect x="456" y="210" width="214" height="62" rx="3" class="bx"/>
+        <text x="563" y="236" class="t ctr">4 &#215; 4 matrix keypad</text>
+        <text x="315" y="232" class="tmu ctr">polled 5&#215; a step; first key stops the scroll</text>
+        <text x="563" y="256" class="tmu ctr">read by SCAN_ONCE</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;11 &mdash; Auto scrolling is the first additional function that uses the board in both directions at once: characters out to the LCD, the keypad polled in between frames so the first key press can stop it.</figcaption>
+  </figure>
+
+  <h4>Program considerations</h4>
+<pre><code>AUTO_VIEW:  MOV VIEW_POS,#0
+AV_FRAME:   LCALL RENDER_OUT        ; 16 chars starting at VIEW_POS
+            MOV R4,#5               ; 5 x 50 ms between steps
+AV_WAIT:    LCALL SCAN_ONCE
+            JC AV_KEY               ; a key stops the scroll at once
+            MOV R5,#50
+            LCALL DELAY_MS
+            DJNZ R4,AV_WAIT
+            MOV A,VIEW_POS
+            CJNE A,SCR_MAX,AV_STEP
+            MOV VIEW_POS,#0         ; reached the end: wrap round
+            SJMP AV_FRAME
+AV_STEP:    INC VIEW_POS
+            SJMP AV_FRAME
+AV_KEY:     LCALL FINISH_KEY
+            MOV PEND_KEY,A          ; the key is kept, not thrown away
+            RET</code></pre>
+  <ul>
+    <li><strong><code>SCR_MAX</code> is computed once</strong> by <code>CALC_SCRMAX</code> as
+    <code>OUT_LEN &minus; 16</code>, clamped at zero. If the answer fits, <code>SCR_MAX</code> is 0 and
+    <code>SCROLL_VIEW</code> returns immediately &mdash; short answers never animate.</li>
+    <li><strong>The delay is split into five 50&nbsp;ms pieces</strong> rather than one 250&nbsp;ms wait, so the
+    keypad is sampled five times per step. A single long delay would make the calculator feel unresponsive
+    exactly when the user has finished reading.</li>
+    <li><strong><code>PEND_KEY</code> is the mechanism that makes this feel right.</strong> The key that stopped
+    the scroll is handed to <code>GET_KEY</code> as the next key press, so pressing <code>7</code> to leave a
+    scrolling answer also starts typing <code>7</code>. Nothing is lost.</li>
+  </ul>
+</section>
+
+<section id="c4">
+  <h3><span class="num">c.4</span>Manual scrolling</h3>
+  <div class="pills"><span class="pill">MANUAL_VIEW</span><span class="pill">C then 1 &mdash; the default</span><span class="pill">* left &#183; D right</span></div>
+
+  <h4>Design considerations</h4>
+  <ul>
+    <li><strong>Manual is the power-up default</strong> because a reader who controls the window can take as
+    long as they like, which matters during a demonstration and during marking.</li>
+    <li><strong>No new keys were added.</strong> <code>*</code> and <code>D</code> already mean <em>clear</em>
+    and <em>Ans</em> on the entry screen; while a result is being scrolled they mean left and right. The mode
+    the calculator is in decides, so the keypad legend stays honest.</li>
+    <li><strong>It stops at the ends rather than wrapping.</strong> Auto scrolling wraps because it is a moving
+    display and a hard stop would look broken; manual scrolling stops because a wrap under the user's own
+    thumb feels like a lost position. Same window, two deliberately different edge behaviours.</li>
+    <li><strong>Any other key leaves</strong> &mdash; and again is kept via <code>PEND_KEY</code>, so leaving the
+    view and starting the next calculation are one keystroke.</li>
+  </ul>
+
+  <figure>
+    <div class="fig-box">
+      <svg id="dia-window" viewBox="0 0 740 210" role="img" aria-label="The 16-character window sliding over a longer answer buffer">
+        <defs><marker id="arw-window" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="ar"/></marker></defs>
+        <text x="20" y="22" class="lbl">OUT_BUF &#8212; 17 characters</text>
+        <g class="bx-plain">
+          <rect x="20" y="34" width="38" height="40"/><rect x="60" y="34" width="38" height="40"/>
+          <rect x="100" y="34" width="38" height="40"/><rect x="140" y="34" width="38" height="40"/>
+          <rect x="180" y="34" width="38" height="40"/><rect x="220" y="34" width="38" height="40"/>
+          <rect x="260" y="34" width="38" height="40"/><rect x="300" y="34" width="38" height="40"/>
+          <rect x="340" y="34" width="38" height="40"/><rect x="380" y="34" width="38" height="40"/>
+          <rect x="420" y="34" width="38" height="40"/><rect x="460" y="34" width="38" height="40"/>
+          <rect x="500" y="34" width="38" height="40"/><rect x="540" y="34" width="38" height="40"/>
+          <rect x="580" y="34" width="38" height="40"/><rect x="620" y="34" width="38" height="40"/>
+          <rect x="660" y="34" width="38" height="40"/>
+        </g>
+        <g class="tm ctr">
+          <text x="39" y="60">b</text><text x="79" y="60">1</text><text x="119" y="60">1</text>
+          <text x="159" y="60">1</text><text x="199" y="60">1</text><text x="239" y="60">1</text>
+          <text x="279" y="60">1</text><text x="319" y="60">1</text><text x="359" y="60">1</text>
+          <text x="399" y="60">1</text><text x="439" y="60">1</text><text x="479" y="60">1</text>
+          <text x="519" y="60">0</text><text x="559" y="60">0</text><text x="599" y="60">0</text>
+          <text x="639" y="60">0</text><text x="679" y="60">0</text>
+        </g>
+        <g class="tmu ctr">
+          <text x="39" y="88">0</text><text x="319" y="88">7</text><text x="639" y="88">15</text><text x="679" y="88">16</text>
+        </g>
+
+        <rect x="16" y="112" width="646" height="46" rx="3" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <text x="339" y="140" class="t ctr">VIEW_POS = 0 &#8212; sixteen columns of screen</text>
+        <path d="M 662 135 L 700 135" class="flow"/>
+        <text x="706" y="139" class="tm">D</text>
+
+        <rect x="56" y="166" width="646" height="40" rx="3" fill="none" stroke="var(--copper)" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="379" y="192" class="t ctr">VIEW_POS = 1 = SCR_MAX &#8212; the last useful position</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;12 &mdash; The window, not the text, is what moves. <code>SCR_MAX</code> is
+    <code>OUT_LEN &minus; 16</code>, so on a 17-character answer there is exactly one step to take.</figcaption>
+  </figure>
+
+  <h4>Schematic diagram</h4>
+  <p><strong>Hardware added: none.</strong> The circuit is Figure&nbsp;2 unchanged; the lines this function actually uses are the same <strong>D0&ndash;D7</strong> and <strong>RS / RW / E</strong> lines
+  on the way out, plus the <strong>keypad matrix on P2 (pins 21&ndash;28)</strong> on the way in &mdash;
+  <code>*</code> sits on row&nbsp;P2.3 / column&nbsp;P2.4 and <code>D</code> on row&nbsp;P2.3 /
+  column&nbsp;P2.7, both already drawn in Figure&nbsp;2. This function is the reason the keypad appears on the
+  display sheet at all: it is the only one that reads an input to drive the screen.</p>
+
+  <figure>
+    <div class="fig-box">
+      <svg viewBox="0 0 700 300" role="img" aria-label="Excerpt of Figure 2: manual scrolling reads the star and D keys and redraws line 2">
+        <rect x="24" y="52" width="150" height="200" rx="3" class="bx"/>
+        <text x="99" y="44" class="tt ctr">AT89S52</text>
+        <rect x="456" y="40" width="214" height="150" rx="3" class="bx"/>
+        <text x="563" y="32" class="tt ctr">16 &#215; 2 LCD &#183; HD44780</text>
+        <path d="M 174 82 L 456 82" class="wire-a" stroke-width="3"/>
+        <text x="166" y="86" class="tm end">1&#8211;8 P1</text>
+        <text x="466" y="86" class="tm">7&#8211;14 D0&#8211;D7</text>
+        <text x="315" y="74" class="tmu ctr">C0H, then 16 bytes of OUT_BUF</text>
+        <path d="M 174 118 L 456 118" class="wire-a"/>
+        <text x="166" y="122" class="tm end">15 P3.5</text>
+        <text x="466" y="122" class="tm">4 RS</text>
+        <text x="315" y="110" class="tmu ctr">0 for C0H, then 1 for the 16 characters</text>
+        <path d="M 174 148 L 456 148" class="wire-a"/>
+        <text x="166" y="152" class="tm end">16 P3.6</text>
+        <text x="466" y="152" class="tm">5 RW</text>
+        <text x="315" y="140" class="tmu ctr">held LOW &#8212; the board never reads back</text>
+        <path d="M 174 178 L 456 178" class="wire-a"/>
+        <text x="166" y="182" class="tm end">17 P3.7</text>
+        <text x="466" y="182" class="tm">6 E</text>
+        <text x="315" y="170" class="tmu ctr">high&#8594;low latches the byte</text>
+        <path d="M 174 240 L 456 240" class="wire-a" stroke-width="3"/>
+        <text x="166" y="244" class="tm end">21&#8211;28 P2</text>
+        <rect x="456" y="210" width="214" height="62" rx="3" class="bx"/>
+        <text x="563" y="236" class="t ctr">4 &#215; 4 matrix keypad</text>
+        <text x="315" y="232" class="tmu ctr">* row P2.3/col P2.4 &#183; D row P2.3/col P2.7</text>
+        <text x="563" y="256" class="tmu ctr">read by SCAN_ONCE</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;13 &mdash; Manual scrolling reads two keys that already exist. Both sit on row&nbsp;P2.3, so the same row drive that reads <code>*</code> reads <code>D</code> &mdash; no new wire, no new switch.</figcaption>
+  </figure>
+
+  <h4>Program considerations</h4>
+  <ul>
+    <li><strong><code>MANUAL_VIEW</code> and <code>AUTO_VIEW</code> share <code>RENDER_OUT</code> entirely.</strong>
+    The two modes differ only in what advances <code>VIEW_POS</code>: a timer, or a key. One rendering routine,
+    two drivers &mdash; which is why adding the second mode cost about twenty instructions.</li>
+    <li><strong><code>MANUAL_VIEW</code> calls <code>GET_KEY</code> and blocks</strong>, where
+    <code>AUTO_VIEW</code> polls <code>SCAN_ONCE</code> and must not. Blocking is correct here: nothing needs to
+    happen until the user acts, and <code>GET_KEY</code> brings power-save with it for free.</li>
+    <li><strong>Both are entered from one place.</strong> <code>SCROLL_VIEW</code> reads
+    <code>SCR_MODE</code> and dispatches, after returning immediately if <code>SCR_MAX</code> is zero. The
+    calling code in <code>RESULT_EXIT</code> knows nothing about scroll modes at all.</li>
+  </ul>
+</section>
+
+<section id="c5">
+  <h3><span class="num">c.5</span>Own idea &mdash; the answer in decimal, hexadecimal or binary</h3>
+  <div class="pills"><span class="pill">BUILD_ANS_TEXT</span><span class="pill">C 3 bin &#183; C 4 dec &#183; C 5 hex</span><span class="pill">two&#8217;s complement</span></div>
+
+  <h4>Design considerations</h4>
+  <ul>
+    <li><strong>It makes the calculator show what a microcontroller actually holds.</strong> A logic answer is a
+    bit pattern; printing it only as a decimal number hides the very thing the AND was performed on. This is
+    the additional function that fits the subject of the course rather than the subject of arithmetic.</li>
+    <li><strong>One base at a time, not three switches.</strong> Early versions allowed several bases at once
+    and the answer line became unreadable. <code>FMT_MODE</code> now holds exactly one set bit, and each menu
+    key <em>replaces</em> it rather than toggling &mdash; which also removes an entire class of "all three turned
+    off" bug.</li>
+    <li><strong>Decimal and the machine bases are treated differently on purpose.</strong> Decimal is the human
+    form: a minus sign, no leading zeros. Hexadecimal and binary are machine forms, so they print the full-width
+    two's complement pattern &mdash; a bit pattern with its leading zeros or its sign stripped out is not the
+    pattern the machine is holding.</li>
+    <li><strong>Width follows the operation.</strong> An arithmetic answer prints 16 bits, a logic answer 8,
+    because that is the width the operation was actually carried out in.</li>
+  </ul>
+
+  <div class="lcdwrap">
+    <div class="lcd"><span class="cap">18 &#8722; 50, base DEC &#183; power-up one-line layout</span>18 - 50 = -32
+                </div>
+    <div class="lcd"><span class="cap">the same, base HEX</span>18 - 50 =
+hFFE0           </div>
+    <div class="lcd"><span class="cap">NOT 12, base HEX &#183; 8-bit</span>NOT 12
+hF3             </div>
+  </div>
+
+  <h4>Schematic diagram</h4>
+  <p><strong>Hardware added: none.</strong> The circuit is Figure&nbsp;2 unchanged; the lines this function actually uses are <strong>D0&ndash;D7</strong> with <strong>RS&nbsp;=&nbsp;1</strong>, and
+  nothing else. The base changes which ASCII codes are placed on those eight lines &mdash; <code>'-'</code>,
+  <code>'3'</code>, <code>'2'</code> for decimal against <code>'h'</code>, <code>'F'</code>, <code>'F'</code>,
+  <code>'E'</code>, <code>'0'</code> for hex &mdash; but the count of wires, their direction and their timing
+  are identical. A formatting decision applied to bytes that were going to the LCD anyway.</p>
+
+  <figure>
+    <div class="fig-box">
+      <svg viewBox="0 0 700 300" role="img" aria-label="Excerpt of Figure 2: changing the base changes only which ASCII codes ride the same eight wires">
+        <rect x="24" y="52" width="150" height="200" rx="3" class="bx"/>
+        <text x="99" y="44" class="tt ctr">AT89S52</text>
+        <rect x="456" y="40" width="214" height="150" rx="3" class="bx"/>
+        <text x="563" y="32" class="tt ctr">16 &#215; 2 LCD &#183; HD44780</text>
+        <path d="M 174 82 L 456 82" class="wire-a" stroke-width="3"/>
+        <text x="166" y="86" class="tm end">1&#8211;8 P1</text>
+        <text x="466" y="86" class="tm">7&#8211;14 D0&#8211;D7</text>
+        <text x="315" y="74" class="tmu ctr">'-','3','2'  or  'h','F','F','E','0'</text>
+        <path d="M 174 118 L 456 118" class="wire-a"/>
+        <text x="166" y="122" class="tm end">15 P3.5</text>
+        <text x="466" y="122" class="tm">4 RS</text>
+        <text x="315" y="110" class="tmu ctr">1 &#8212; every byte here is data</text>
+        <path d="M 174 148 L 456 148" class="wire-a"/>
+        <text x="166" y="152" class="tm end">16 P3.6</text>
+        <text x="466" y="152" class="tm">5 RW</text>
+        <text x="315" y="140" class="tmu ctr">held LOW &#8212; the board never reads back</text>
+        <path d="M 174 178 L 456 178" class="wire-a"/>
+        <text x="166" y="182" class="tm end">17 P3.7</text>
+        <text x="466" y="182" class="tm">6 E</text>
+        <text x="315" y="170" class="tmu ctr">high&#8594;low latches the byte</text>
+        <path d="M 174 240 L 456 240" class="wire-off"/>
+        <text x="166" y="244" class="tm end dim">21&#8211;28 P2</text>
+        <rect x="456" y="210" width="214" height="62" rx="3" class="bx-plain"/>
+        <text x="563" y="236" class="t ctr dim">4 &#215; 4 matrix keypad</text>
+        <text x="563" y="256" class="tmu ctr dim">idle in this function</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;14 &mdash; Choosing a base changes the ASCII codes placed on D0&ndash;D7 and nothing else. RS stays high for the whole answer, and the keypad is not involved at all &mdash; this is a formatting decision applied to bytes that were going to the LCD anyway.</figcaption>
+  </figure>
+
+  <h4>Program considerations</h4>
+  <ul>
+    <li><strong>The answer is stored as magnitude plus a sign flag</strong> (<code>ANS_HI:ANS_LO</code> and
+    <code>F_ANSNEG</code>), because that is what the arithmetic routines produce. The two's complement pattern
+    therefore has to be <em>rebuilt</em> for display &mdash; <code>ANS_TWOS</code> does exactly what the
+    definition says: <code>CPL</code> both bytes, then <code>ADD A,#1</code> with the carry taken up into the
+    high byte.</li>
+    <li><strong>Width is decided without storing extra state.</strong> <code>ANS_IS_8BIT</code> reads
+    <code>OPCODE</code>, which still holds the operation that produced the answer, and returns carry set for
+    <code>AND</code>&hellip;<code>XNOR</code> and for the <code>NOT</code> prefix. No "last answer width"
+    variable exists to fall out of step.</li>
+    <li><strong>Three converters, one output buffer.</strong> <code>OUT_DEC16</code> (repeated division by ten
+    into <code>DIGBUF</code>, then unwound), <code>OUT_HEXB</code> (two <code>HEXTAB</code> lookups per byte)
+    and <code>OUT_BINB</code> (eight <code>RLC</code> shifts per byte) all append through
+    <code>OUT_CHAR</code>, so scrolling, length calculation and rendering are identical whichever base is chosen.</li>
+    <li><strong>The base also decides the layout.</strong> In one-line mode, hex and binary force the answer down
+    to line&nbsp;2 &mdash; <code>h</code> and <code>b</code> prefixes make forms that line&nbsp;1 has no room for.
+    That test is the <code>JNB ACC.2</code> at the top of <code>RX_ONE</code>.</li>
+  </ul>
+</section>
+
+<section id="c6">
+  <h3><span class="num">c.6</span>Own idea &mdash; one scrolling menu engine for all three menus</h3>
+  <div class="pills"><span class="pill">MENU_SCROLL</span><span class="pill">RENDER_SCROLL</span><span class="pill">A / B / C menus</span></div>
+
+  <h4>Design considerations</h4>
+  <ul>
+    <li><strong>Static menu screens did not fit.</strong> The B menu alone needs 61 characters once the options
+    are spaced out, and two rows hold 32. The choice was to abbreviate the options into something unreadable,
+    or to remove the limit.</li>
+    <li><strong>Reusing the scroll window removed it.</strong> Each menu is one long line of text seen through
+    the same sixteen-column window as an answer, driven by the same <code>*</code> and <code>D</code> keys and
+    honouring the same <code>SCR_MODE</code>. A user who has learned to scroll an answer already knows how to
+    scroll a menu.</li>
+    <li><strong>It doubles as the demonstration of the scroll modes.</strong> An answer only outgrows the screen
+    once binary or hex is switched on; the C menu is 154 characters and <em>always</em> scrolls, so the
+    difference between manual and automatic is visible on demand.</li>
+    <li><strong>Three menus became one routine.</strong> The saving is not only bytes; it is that a scrolling
+    bug can only exist in one place.</li>
+  </ul>
+
+  <h4>Schematic diagram</h4>
+  <p><strong>Hardware added: none.</strong> The circuit is Figure&nbsp;2 unchanged; the lines this function actually uses are <strong>D0&ndash;D7</strong> and <strong>RS / RW / E</strong> outward for
+  the sixteen visible characters, and the <strong>keypad on P2</strong> inward for the <code>*</code> and
+  <code>D</code> keys that move the window. Identical to c.4 &mdash; deliberately so, because the menu engine
+  reuses the answer scroller rather than adding a second one.</p>
+
+  <figure>
+    <div class="fig-box">
+      <svg viewBox="0 0 700 300" role="img" aria-label="Excerpt of Figure 2: the menu engine renders straight out of on-chip code memory">
+        <rect x="24" y="52" width="150" height="200" rx="3" class="bx"/>
+        <text x="99" y="44" class="tt ctr">AT89S52</text>
+        <rect x="456" y="40" width="214" height="150" rx="3" class="bx"/>
+        <text x="563" y="32" class="tt ctr">16 &#215; 2 LCD &#183; HD44780</text>
+        <path d="M 174 82 L 456 82" class="wire-a" stroke-width="3"/>
+        <text x="166" y="86" class="tm end">1&#8211;8 P1</text>
+        <text x="466" y="86" class="tm">7&#8211;14 D0&#8211;D7</text>
+        <text x="315" y="74" class="tmu ctr">16 bytes fetched from ROM by MOVC</text>
+        <path d="M 174 118 L 456 118" class="wire-a"/>
+        <text x="166" y="122" class="tm end">15 P3.5</text>
+        <text x="466" y="122" class="tm">4 RS</text>
+        <text x="315" y="110" class="tmu ctr">0 for C0H, then 1 for the 16 characters</text>
+        <path d="M 174 148 L 456 148" class="wire-a"/>
+        <text x="166" y="152" class="tm end">16 P3.6</text>
+        <text x="466" y="152" class="tm">5 RW</text>
+        <text x="315" y="140" class="tmu ctr">held LOW &#8212; the board never reads back</text>
+        <path d="M 174 178 L 456 178" class="wire-a"/>
+        <text x="166" y="182" class="tm end">17 P3.7</text>
+        <text x="466" y="182" class="tm">6 E</text>
+        <text x="315" y="170" class="tmu ctr">high&#8594;low latches the byte</text>
+        <path d="M 174 240 L 456 240" class="wire-a" stroke-width="3"/>
+        <text x="166" y="244" class="tm end">21&#8211;28 P2</text>
+        <rect x="456" y="210" width="214" height="62" rx="3" class="bx"/>
+        <text x="563" y="236" class="t ctr">4 &#215; 4 matrix keypad</text>
+        <text x="315" y="232" class="tmu ctr">A / B / C open a menu; * and D move it</text>
+        <text x="563" y="256" class="tmu ctr">read by SCAN_ONCE</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;15 &mdash; Identical to Figure&nbsp;13 on purpose. The menu engine reuses the answer scroller rather than adding a second one; the only difference is that the 16 characters come from code memory through <code>MOVC</code> instead of from <code>OUT_BUF</code>.</figcaption>
+  </figure>
+
+  <h4>Program considerations</h4>
+  <ul>
+    <li><strong>The menu text is rendered straight out of ROM.</strong> <code>RENDER_SCROLL</code> is
+    <code>RENDER_OUT</code>'s twin, except that it fetches with <code>MOVC A,@A+DPTR</code> instead of reading
+    a RAM buffer. A 154-character list could not be copied into the 32 bytes of <code>OUT_BUF</code>, and it
+    never changes, so there is nothing to copy it for.</li>
+    <li><strong>DPTR has to be parked on the stack.</strong> <code>FINISH_KEY</code> loads DPTR with
+    <code>KEYMAP</code> to translate the key, so <code>MENU_SCROLL</code> pushes DPH/DPL on entry and restores
+    them around every frame. This is the kind of detail that only shows up on hardware, as a menu that turns to
+    rubbish the moment a key is pressed.</li>
+    <li><strong>The list lengths are hand-counted <code>EQU</code>s</strong> (<code>AMENU_LEN</code>,
+    <code>BMENU_LEN</code>, <code>CMENU_LEN</code>) because the MCU&nbsp;8051&nbsp;IDE assembler will not
+    evaluate <code>$-LABEL</code> in an <code>EQU</code>. Edit a list and the length must be edited with it, or
+    the menu scrolls into rubbish or hides its last options. Worth saying aloud: it is a known, documented
+    limitation being worked around, not an oversight.</li>
+    <li><strong>The menu has its own ten-second idle timeout</strong> (<code>CNT1</code>, 200 ticks of 50&nbsp;ms).
+    On expiry it resets SP and jumps to <code>MAIN_LOOP</code> rather than returning &mdash; abandoning the menu
+    the same way <code>RESULT_EXIT</code> abandons whatever called it. The half-typed sum underneath is untouched.</li>
+  </ul>
+</section>
+
+<section id="c7">
+  <h3><span class="num">c.7</span>Own idea &mdash; home screen, power-save, lock screen and status LEDs</h3>
+  <div class="pills"><span class="pill">SHOW_SLEEP</span><span class="pill">PW_LOCK</span><span class="pill hw">4 LEDs + 4 &#215; 330 &Omega;</span></div>
+
+  <h4>Design considerations</h4>
+  <ul>
+    <li><strong>The display should say what state the board is in, the way a phone does.</strong> The power-save
+    screen is deliberately the same two lines as the start-up banner, so the calculator has exactly one "home"
+    face &mdash; seeing it always means the same thing.</li>
+    <li><strong>Waking should not lose your work.</strong> Ten idle seconds swap the screen, not the state. The
+    next key press redraws the equation exactly as it was.</li>
+    <li><strong>The LEDs exist because the LCD is often busy saying something else.</strong> Blue for powered,
+    green for a correct result, red for an error, orange for a lockout. This is the one additional function
+    that spends components, and it earns them: during the demonstration the board's state is readable from
+    across the room and in a photograph.</li>
+    <li><strong>The lock screen is a display problem as much as a security one.</strong> It has to show progress
+    without showing the password &mdash; <code>PW_SHOW</code> prints one <code>*</code> per digit entered and a
+    <code>_</code> per digit still expected, so the field is always four characters wide.</li>
+  </ul>
+
+  <div class="lcdwrap">
+    <div class="lcd"><span class="cap">home / power-save</span>  &#9786; Group A &#9786;
+   Calculator &#9829;</div>
+    <div class="lcd"><span class="cap">lock screen, 2 of 4 typed</span>ENTER PASSWORD
+**__            </div>
+    <div class="lcd"><span class="cap">lockout, orange blinking</span>TOO MANY TRIES
+Wait 3s         </div>
+  </div>
+
+  <h4>Schematic diagram</h4>
+  <p>This is the only additional function that changes the drawing, and Figure&nbsp;2 already shows it: four
+  LEDs on P3.0&ndash;P3.3, each <span class="mono">pin &rarr; LED &rarr; 330&nbsp;&Omega; &rarr; GND</span>. All
+  four are the same polarity on purpose &mdash; see b.1&nbsp;&sect;6 for the current figure and the answer to
+  give if asked about it.</p>
+
+  <figure>
+    <div class="fig-box">
+      <svg viewBox="0 0 700 320" role="img" aria-label="The four indicator LEDs: every port pin feeds an LED then a 330 ohm resistor down to ground">
+        <rect x="24" y="40" width="150" height="230" rx="3" class="bx"/>
+        <text x="99" y="32" class="tt ctr">AT89S52</text>
+        <text x="99" y="64" class="tmu ctr">sourcing, not sinking</text>
+        <text x="166" y="104" class="tm end">10 P3.0</text>
+        <path d="M 174 100 L 214 100" class="wire"/>
+        <path d="M 214 91 L 236 100 L 214 109 z" class="bx-alt"/>
+        <path d="M 238 91 L 238 109" class="wire" stroke-width="2"/>
+        <path d="M 238 100 L 262 100" class="wire"/>
+        <rect x="262" y="91" width="46" height="18" class="bx-plain"/>
+        <text x="285" y="86" class="tmu ctr">330 &#937;</text>
+        <path d="M 308 100 L 372 100" class="wire"/>
+        <text x="392" y="97" class="tm">RED</text>
+        <text x="392" y="112" class="tmu">error &#8212; ERROR_SIGNAL blinks it 3&#215;</text>
+        <text x="166" y="150" class="tm end">11 P3.1</text>
+        <path d="M 174 146 L 214 146" class="wire"/>
+        <path d="M 214 137 L 236 146 L 214 155 z" class="bx-alt"/>
+        <path d="M 238 137 L 238 155" class="wire" stroke-width="2"/>
+        <path d="M 238 146 L 262 146" class="wire"/>
+        <rect x="262" y="137" width="46" height="18" class="bx-plain"/>
+        <text x="285" y="132" class="tmu ctr">330 &#937;</text>
+        <path d="M 308 146 L 372 146" class="wire"/>
+        <text x="392" y="143" class="tm">ORANGE</text>
+        <text x="392" y="158" class="tmu">lockout &#8212; one blink per second</text>
+        <text x="166" y="196" class="tm end">12 P3.2</text>
+        <path d="M 174 192 L 214 192" class="wire"/>
+        <path d="M 214 183 L 236 192 L 214 201 z" class="bx-alt"/>
+        <path d="M 238 183 L 238 201" class="wire" stroke-width="2"/>
+        <path d="M 238 192 L 262 192" class="wire"/>
+        <rect x="262" y="183" width="46" height="18" class="bx-plain"/>
+        <text x="285" y="178" class="tmu ctr">330 &#937;</text>
+        <path d="M 308 192 L 372 192" class="wire"/>
+        <text x="392" y="189" class="tm">GREEN</text>
+        <text x="392" y="204" class="tmu">success &#8212; SUCCESS_SIGNAL, about 1 s</text>
+        <text x="166" y="242" class="tm end">13 P3.3</text>
+        <path d="M 174 238 L 214 238" class="wire"/>
+        <path d="M 214 229 L 236 238 L 214 247 z" class="bx-alt"/>
+        <path d="M 238 229 L 238 247" class="wire" stroke-width="2"/>
+        <path d="M 238 238 L 262 238" class="wire"/>
+        <rect x="262" y="229" width="46" height="18" class="bx-plain"/>
+        <text x="285" y="224" class="tmu ctr">330 &#937;</text>
+        <path d="M 308 238 L 372 238" class="wire"/>
+        <text x="392" y="235" class="tm">BLUE</text>
+        <text x="392" y="250" class="tmu">power &#8212; set at start-up, stays on</text>
+        <path d="M 372 100 L 372 292" class="wire"/>
+        <path d="M 358 292 L 386 292 M 362 298 L 382 298 M 366 304 L 378 304" class="wire"/>
+        <text x="99" y="294" class="tmu ctr">PORT_INIT idles all four</text>
+        <text x="99" y="310" class="tmu ctr">with MOV P3,#000H</text>
+      </svg>
+    </div>
+    <figcaption>Figure&nbsp;16 &mdash; The only additional function that adds components. All four LEDs are wired the same way round, so <code>SETB</code> lights and <code>CLR</code> darkens with no exceptions &mdash; and one <code>MOV P3,#000H</code> idles the lot. See &sect;b.1&nbsp;&sect;6 for why the pin, not the 330&nbsp;&Omega;, sets the current.</figcaption>
+  </figure>
+
+  <h4>Program considerations</h4>
+  <ul>
+    <li><strong>The idle counter is the scan loop itself.</strong> <code>GK_LOOP</code> scans the keypad, waits
+    a deliberate <code>MOV R5,#1 / LCALL DELAY_MS</code>, then increments the 16-bit counter
+    <code>IDLE_HI:IDLE_LO</code>. That 1&nbsp;ms is what fixes the rate: at 2710H = 10&nbsp;000 passes the loop
+    calls <code>SHOW_SLEEP</code>, which is 10&nbsp;seconds. No timer and no interrupt &mdash; the polling loop is
+    made into the clock by giving it a known period.</li>
+    <li><strong>Waking is not the same as unlocking.</strong> <code>GK_HIT</code> throws away the key
+    that woke the board, and if the password is switched on it runs <code>PW_LOCK</code> before anything is
+    redrawn &mdash; so the power-save screen locks the calculator exactly the way a phone does. The lock
+    screen writes into <code>EQ_BUF</code>, which is where the half-typed sum lives, so
+    <code>EQ_PARK</code> copies <code>EQ_LEN</code> and <code>EQ_BUF[0..3]</code> into the five spare bytes
+    of <code>DIGBUF</code> first and <code>EQ_UNPARK</code> puts them back. Five bytes is exactly enough,
+    because <code>PW_LOCK</code> stops accepting digits at four.</li>
+    <li><strong><code>F_SLEEP</code> stops the screen being redrawn twice.</strong> It records that the home
+    screen is already up, so <code>GK_WAKE</code> knows to restore the equation rather than assume the entry
+    screen is still showing.</li>
+    <li><strong>The password state survives a reset but not a power cut</strong>, and the program can tell the
+    difference: it is stored twice, as <code>PW_STATE</code> and its ones complement <code>PW_MIRROR</code>. If
+    the two still agree at start-up it was a warm reset and the value is genuine; if not, the board was just
+    powered on and the bytes are random, so the built-in default is loaded. A running lockout is also served out
+    before the calculator opens, so the reset button cannot be used to skip it.</li>
+    <li><strong>The LED routines are deliberately blocking</strong> &mdash; <code>ERROR_SIGNAL</code> blinks red
+    three times, <code>SUCCESS_SIGNAL</code> holds green for about a second. Both run after the screen has
+    already been updated, so the user is reading the result while the LED plays, and no timer interrupt is needed
+    for either.</li>
+  </ul>
+</section>
+
+<footer>
+  <p><strong>Source of every claim on this page:</strong>
+  <code>my-group-one-board/combined_calculator.asm</code>, 2856 lines, assembled with MCU&nbsp;8051&nbsp;IDE for
+  the AT89S52 at 11.0592&nbsp;MHz. Routine names are given exactly as they appear in the listing so that any
+  statement here can be checked against the code during Q&amp;A.</p>
+  <p><strong>Sixteen figures, all inline SVG.</strong> Nothing on this page is a bitmap, so every
+  schematic, flowchart, timing chart and pixel map stays sharp when the page is printed to A4 or projected.
+  Figures&nbsp;7, 10, 11, 13, 14, 15 and 16 are excerpts of Figure&nbsp;2 &mdash; the same drawing with the
+  wires that a given additional function does not touch shown dashed &mdash; so item&nbsp;(c)&rsquo;s
+  &ldquo;schematic diagram&rdquo; is answered with a drawing for every function, not a cross-reference.</p>
+  <p>Sections map to the assignment brief: item&nbsp;(b) &mdash; circuit considerations, block diagram, schematic
+  diagram, program considerations, program flowchart; item&nbsp;(c) &mdash; design considerations, schematic
+  diagram, program considerations, for each additional function. Own topic: Topic&nbsp;2, Calculator (Display).</p>
+</footer>
+</div>
