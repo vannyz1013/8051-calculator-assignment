@@ -13,6 +13,12 @@ As an extra, I also made a **single-board version** that runs everything on one 
 It is not the main design.
 
 <p>
+  <img src="photos/two-board-two-chips.jpg" width="100%" alt="The two-board calculator from above: two AT89S52 chips, each with its own 11.0592 MHz crystal, LCD showing ACCESS GRANTED / Welcome back">
+</p>
+<p><em>The real circuit, with <strong>two AT89S52 chips</strong>. Left chip: Board B, which drives the LCD and the four LEDs.
+Right chip, beside the keypad: Board A, which reads the keypad and does the maths. Each chip has its own 11.0592 MHz crystal.</em></p>
+
+<p>
   <img src="photos/two-board-35x5.jpg" width="49%" alt="Two-board calculator showing 35x5=175 on the LCD">
   <img src="photos/single-board-welcome.jpg" width="49%" alt="Single-board calculator showing ACCESS GRANTED / WELCOME BACK">
 </p>
