@@ -3,9 +3,37 @@
 UGEA2633 Microprocessor & Microcontroller System, June 2026 session (UTAR), Group 19.
 
 A keypad-and-LCD calculator for the **AT89S52** (8051 family) at **11.0592 MHz**,
-written in 8051 assembly for the MCU 8051 IDE assembler. It does arithmetic,
-bitwise logic, number-base display (decimal / hex / binary), menus, password lock,
-power saving, and a few extras.
+written from scratch in 8051 assembly (about 8,000 lines across three programs)
+and built on breadboards.
+
+<p>
+  <img src="photos/two-board-35x5.jpg" width="49%" alt="Two-board calculator showing 35x5=175 on the LCD">
+  <img src="photos/single-board-welcome.jpg" width="49%" alt="Single-board calculator showing ACCESS GRANTED / WELCOME BACK">
+</p>
+
+## Features
+
+- **Two-board design**: a keypad/compute board and a display board, linked over a
+  two-wire **UART** (one wire each way)
+- **16-bit arithmetic**: + − × ÷, modulus, x<sup>y</sup>, square, square root, 10<sup>x</sup>,
+  with overflow and divide-by-zero checks
+- **Bitwise logic**: AND, OR, XOR, NAND, NOR, XNOR, NOT
+- **Number bases**: answers shown in decimal, hexadecimal or binary
+- **Scrolling menus** on a 16×2 LCD, with custom CGRAM characters
+- **Password lock**, a lockout after three wrong tries, and a power-save sleep
+- **Status LEDs** and eight specific error messages
+- A **single-board version** that runs everything on one AT89S52
+
+## My role
+
+Group project with one teammate. My part:
+
+- Assembly code development, and integrating the input and
+  output programs into the two-board system
+- Debugging and bug fixing across both boards
+- Output circuit design and construction; combined circuit construction
+- Simulation in MCU 8051 IDE, screenshots and demo video
+- Slide deck design, documentation and appendices
 
 These are the final versions of the programs printed in **Appendix (iii)** of the
 submitted slides.
@@ -64,6 +92,6 @@ the `.bin`: the IDE's `.bin` export is not reliable.
 | [`docs/two-board/combined_actual_circuit.pdf`](docs/two-board/combined_actual_circuit.pdf) | Photos of the real two-board circuit |
 | [`docs/single-board/display_design.html`](docs/single-board/display_design.html) | Display design notes |
 | [`docs/single-board/output-circuit-diagram.pdf`](docs/single-board/output-circuit-diagram.pdf) | Photos of the real single-board circuit |
-| [`photos/`](photos/) | Hand-written pin maps for the input and output boards |
+| [`photos/`](photos/) | Hardware photos, and hand-written pin maps for the input and output boards |
 
 HTML docs are self-contained: download and open them in a browser.
