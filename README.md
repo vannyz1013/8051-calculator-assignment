@@ -42,8 +42,8 @@ Right chip, beside the keypad: Board A, which reads the keypad and does the math
 Group project with one teammate. My part:
 
 - Came up with the calculator's features and how they work
-- Designed and built the output (display) circuit, and built the combined two-board circuit
-- Tested both boards on real hardware and in MCU 8051 IDE, and reported the bugs I found
+- Designed, built and tested both boards (keypad input and display), and wired them into the combined two-board circuit
+- Tested on real hardware and in MCU 8051 IDE, and reported the bugs I found
 
 The assembly code and the HTML docs were produced with AI coding tools (Claude Code)
 under my direction.
